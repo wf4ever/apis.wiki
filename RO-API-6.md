@@ -185,4 +185,114 @@ What do you get when you ask for an RO? This implementation is related to the pa
 | ROs/ro1/                         | application/rdf+xml            | 303 See Other      |ROs/ro1/.ro/manifest.rdf         |
 |ROs/ro1/                          |text/turtle                     | 303 See Other      |ROs/ro1/.ro/manifest.ttl?original=manifest.rdf  | 
 |ROs/ro1/                          | -                              | 303 See Other      |zippedROs/ro1/                   |
-  
+
+Links to all 3 formats available are included as link headers or HTML links described in the ?RO dereferencing.
+
+This example assumes retrieving the RO metadata, i.e. the manifest.
+```
+C: GET /ROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Accept: text/turtle
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/ROs/ro_id/.ro/manifest.ttl?original=manifest.rdf
+
+C: GET /ROs/ro_id/.ro/manifest.ttl?original=manifest.rdf HTTP/1.1
+C: Host: example.com
+C: Accept: text/turtle
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S: Content-Length: ...
+S:
+S: <http://example.com/ROs/ro_id/.ro/manifest.rdf> a <http://purl.org/wf4ever/ro#Manifest> ;
+(...)
+```
+This example assumes retrieving a zip file.
+```
+C: GET /ROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Accept: application/zip
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/zippedROs/ro_id/
+
+C: GET /zippedROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Accept: application/zip
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/zip
+S: Content-Length: ...
+S:
+S: (content here)
+```
+###Delete a Research Object
+```
+C: DELETE /ROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 204 No Content
+```
+###Aggregate a resource
+Each resource aggregated in the research object has an associated proxy. Proxies are references to the resource in the context of the research object and in the case of external resources, their representations in the RO API. The structure of a proxy is described by ORE.
+
+The API design here uses similar patterns to AtomPub, with an RO being analogous to an Atom feed, a proxy for an Atom item,
+and resource content for an Atom media resource. The Slug: header field is defined by AtomPub (http://tools.ietf.org/html/rfc5023).
+
+Aggregating resources involves 2 steps, though in most cases one of them can be omitted:
+
+1. Creating a proxy for a resource.
+1. Uploading a resource.
+
+The first step is recognized by making a request with MIME type application/vnd.wf4ever.proxy and using a resource URI not pointed to by an existing proxy. When a proxy is created, the proxy target is automatically aggregated in the research object.
+
+The resource URI is indicated either using the Slug: header if a new internal resource is being aggregated (in which it is a relative URI reference), or in the request body otherwise. If the resource URI is not indicated in the Slug: header nor in the request body, the server should generate any URI it sees fit, i.e. using a random UUID. The server will return 409 Conflict if the resulting URI has already been aggregated in this research object. Client applications should not, however, make assumptions about the URI of the resulting resource but should, instead, use the ore:proxyFor link value returned by the service. 
+
+Resources are aggregated in the following ways:
+
+1. External resources: only create a proxy, pointing to the external resource.
+1. Internal resources: only upload a resource. The service will create the proxy automatically and will return the URI of the proxy rather than the URI of the resource itself.
+1. Internal resources, the long way: create a proxy and then upload the resource. This is the only method to add a proxy as an aggregated resource (a rare case).
+
+The example below demonstrates aggregating an external resource. The URI of the external resource is given in the supplied proxy description. The content type application/vnd.wf4ever.proxy signals to the RO service that a new proxy is being created.
+
+A application/vnd.wf4ever.proxy entity is an RDF/XML expression that describes just one ore:Proxy resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one ore:Proxy resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
+```
+C: POST /ROs/ro1/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/vnd.wf4ever.proxy
+C: Content-Length: ...
+C: Authorization: Bearer h480djs93hd8
+C:
+C: <rdf:RDF
+C:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+C:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+C:   <ore:Proxy>
+C:     <ore:proxyFor rdf:resource="http://external.example.com/resource.uri" />
+C:   </ore:Proxy>
+C: </rdf:RDF>
+
+S: HTTP/1.1 201 Created
+S: Location: https://sandbox/rodl/ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34
+S: Link: <http://external.example.com/resource.uri>; rel="http://www.openarchives.org/ore/terms/proxyFor"
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34">
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/Proxy"/>
+S:    <ore:proxyIn rdf:resource="https://sandbox/rodl/ROs/ro1/"/>
+S:    <ore:proxyFor rdf:resource="http://external.example.com/resource.uri" />
+S:  </rdf:Description>
+S: </rdf:RDF>
+```
+
+ 
