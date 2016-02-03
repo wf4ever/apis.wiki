@@ -90,6 +90,12 @@ An example:
 		<!-- here goes the notification message -->
 		<summary type="html">&lt;p&gt;Lorem ipsum&lt;/p&gt;</summary>
 	</entry>
-</feed>```
+</feed>
+```
+##References
+* Atom format spec: http://www.atomenabled.org/developers/syndication/atom-format-spec.php
+* Atom RFC: http://tools.ietf.org/html/rfc5023
+* ISO 8601 date time standard: Numeric representation of Dates and Time
+
 
 
