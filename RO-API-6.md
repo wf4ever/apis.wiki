@@ -394,7 +394,8 @@ The example below demonstrates updating an internal resource. Updating external 
 Clients may use the proxy URI or, for internal resources, the resource URI.
 
 Trying to create new content in this way or trying to update the manifest will result in 403 Forbidden.
-```C: PUT /ROs/ro1/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66 HTTP/1.1
+```
+C: PUT /ROs/ro1/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
 C: Content-Length: ...
