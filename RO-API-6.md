@@ -263,7 +263,7 @@ Resources are aggregated in the following ways:
 The example below demonstrates aggregating an external resource. The URI of the external resource is given in the supplied proxy description. The content type application/vnd.wf4ever.proxy signals to the RO service that a new proxy is being created.
 
 A application/vnd.wf4ever.proxy entity is an RDF/XML expression that describes just one ore:Proxy resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one ore:Proxy resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
-```
+```xml
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.proxy
