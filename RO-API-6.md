@@ -17,3 +17,24 @@ The RO API is based heavily on the Research Object model, version 0.1 at the mom
 
 > The following functions are missing
 >* Specify RDF classes of resources that are added via API (i.e. query parameters)
+
+##API usage
+
+###Authorization
+Authorization and access control policy is out of scope of this document but for simplicity, the use of OAuth 2.0 with the Bearer authorization schema will be assumed.
+
+###Get a list of Research Objects
+```
+C: GET /ROs/ HTTP/1.1
+C: Host: example.com
+C: Accept: text/plain
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/uri-list
+S: Content-Length: ...
+S:
+S: http://example.com/ROs/ro1/
+S: http://example.com/ROs/ro2/
+S: ...
+```
