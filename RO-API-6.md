@@ -2,6 +2,12 @@
 
 > <sub>The API name has changed from Research Object Storage and Retrieval API (ROSR API) to Research Object API (RO API).</sub>
 
+<div class="alert tip">
+
+<p><strong>Tip:</strong> To preserve your formatting within a list, make sure to indent non-fenced code blocks by eight spaces.</p>
+
+</div>
+
 ## API function overview
 The Research Object API allows:
 
