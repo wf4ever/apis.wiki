@@ -388,7 +388,34 @@ S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+###Update an aggregated resource
+The example below demonstrates updating an internal resource. Updating external resources is out of control of the service.
 
+Clients may use the proxy URI or, for internal resources, the resource URI.
+
+Trying to create new content in this way or trying to update the manifest will result in 403 Forbidden.
+```C: PUT /ROs/ro1/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66 HTTP/1.1
+C: Host: example.com
+C: Content-Type: text/plain
+C: Content-Length: ...
+C: Authorization: Bearer h480djs93hd8
+C:
+C: Lorem ipsum dolor sit amet
+
+S: HTTP/1.1 307 Temporary Redirect
+S: Location: http://example.com/ROs/ro_id/foo/bar.txt
+
+C: PUT /ROs/ro_id/foo/bar.txt HTTP/1.1
+C: Host: example.com
+C: Content-Type: text/plain
+C: Content-Length: ...
+C: Authorization: Bearer h480djs93hd8
+C:
+C: Lorem ipsum dolor sit amet
+
+S: HTTP/1.1 200 OK
+```
+When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for **PUT**:
 
 
  
