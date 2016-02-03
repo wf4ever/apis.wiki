@@ -54,8 +54,8 @@ If neither "from", "to" nor "limit" are set, the service should return no more t
 The notifications are available as an Atom feed.
 
 An example:
-
-```
+<sub>
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<title>Notifications for Research Object "myGenes"</title>
@@ -92,6 +92,7 @@ An example:
 	</entry>
 </feed>
 ```
+</sub>
 ##References
 * Atom format spec: http://www.atomenabled.org/developers/syndication/atom-format-spec.php
 * Atom RFC: http://tools.ietf.org/html/rfc5023
