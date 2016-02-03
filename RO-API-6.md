@@ -178,10 +178,11 @@ What do you get when you ask for an RO? This implementation is related to the pa
 * If any RDF type is requested, the response is a 303 redirection to the manifest.
 * If "application/zip", "multipart/related" or anything else (or nothing in particular) is requested, the response is a 303 redirection to a URI /zippedROs/:roid/. This is a specific resource only for downloading ROs as ZIP files. Requests to this resource will return a ZIP file regardless of the Accept header, which in case of web browsers is out of control of the user
 
-| **RO requested (example)**       |    **Accept HTTP header**      | **Response code**  | **Response Location HTTP header (example)**
+|<sub>**RO requested (example)**<>/sub       |    **Accept HTTP header**      | **Response code**  | **Response Location HTTP header (example)**
 | ---------------------------------|:------------------------------:| ------------------:|--------------------------------:|
 | ROs/ro1/                         | application/zip                | 303 See Other      |zippedROs/ro1/                   |
 | ROs/ro1/                         | text/html                      | 303 See Other      |sandbox.../portal?ro=...ROs/ro1/ |
 | ROs/ro1/                         | application/rdf+xml            | 303 See Other      |ROs/ro1/.ro/manifest.rdf         |
 |ROs/ro1/                          |text/turtle                     | 303 See Other      |ROs/ro1/.ro/manifest.ttl?original=manifest.rdf  | 
-|ROs/ro1/                          | -                              | 303 See Other      |zippedROs/ro1/                   |   
+|ROs/ro1/                          | -                              | 303 See Other      |zippedROs/ro1/                   |
+  
