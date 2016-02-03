@@ -259,7 +259,7 @@ Resources are aggregated in the following ways:
 1. Internal resources: only upload a resource. The service will create the proxy automatically and will return the URI of the proxy rather than the URI of the resource itself.
 1. Internal resources, the long way: create a proxy and then upload the resource. This is the only method to add a proxy as an aggregated resource (a rare case).
 
-The example below demonstrates aggregating an external resource. The URI of the external resource is given in the supplied proxy description. The content type application/vnd.wf4ever.proxy signals to the RO service that a new proxy is being created.
+The example below demonstrates aggregating an external resource. The URI of the external resource is given in the supplied proxy description. The content type <application/vnd.wf4ever.proxy> signals to the RO service that a new proxy is being created.
 
 A application/vnd.wf4ever.proxy entity is an RDF/XML expression that describes just one ore:Proxy resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one ore:Proxy resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
 ```xml
@@ -293,7 +293,7 @@ S:    <ore:proxyFor rdf:resource="http://external.example.com/resource.uri" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
-The example below demonstrates adding a proxy for an internal resource, and then putting the new resource content at the server-indicated URI. The RO-internal name for the new resource is indicated using a Slug: header (following AtomPub). The supplied entity body is a Proxy description from which the proxyFor property is omitted.
+The example below demonstrates adding a proxy for an internal resource, and then putting the new resource content at the server-indicated URI. The RO-internal name for the new resource is indicated using a `Slug: header` (following AtomPub). The supplied entity body is a Proxy description from which the proxyFor property is omitted.
 ```xml
 C: POST /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
@@ -353,5 +353,42 @@ S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+The example below demonstrates the short-cut mechanism aggregating an internal resource by simply posting its content to the RO. The `Slug: header` is used to indicate the desired path within the RO. The server responds with the proxy description.
+```xml
+C: POST /ROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: text/plain
+C: Content-Length: ...
+C: Slug: foo/bar.txt
+C: Authorization: Bearer h480djs93hd8
+C:
+C: Lorem ipsum
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.org/ROs/ro_id/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66
+S: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://www.openarchives.org/ore/terms/proxyFor"
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+S:   xmlns:dct="http://purl.org/dc/terms/"
+S:   xmlns:ro="http://purl.org/wf4ever/ro#"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="http://example.org/ROs/ro_id/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66">
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/Proxy"/>
+S:    <ore:proxyIn rdf:resource="http://example.org/ROs/ro_id/"/>
+S:    <ore:proxyFor rdf:resource="http://example.org/ROs/ro_id/foo/bar.txt" />
+S:  </rdf:Description>
+S:  <rdf:Description rdf:about="http://example.com/ROs/ro_id/foo/bar.txt">
+S:    <dct:creator rdf:resource="http://test2.myopenid.com"/>
+S:    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2011-12-02T15:02:11Z</dct:created>
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/AggregatedResource"/>
+S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
+S:  </rdf:Description>
+S: </rdf:RDF>
+```
+
+
 
  
