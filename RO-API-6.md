@@ -180,7 +180,8 @@ What do you get when you ask for an RO? This implementation is related to the pa
 
 | **RO requested (example)**       |    **Accept HTTP header**      | **Response code**  | **Response Location HTTP header (example)**
 | ---------------------------------|:------------------------------:| ------------------:|--------------------------------:|
-| ROs/ro1/                         | application/zip                | 303 See Other      |zippedROs/ro1/                  |
+| ROs/ro1/                         | application/zip                | 303 See Other      |zippedROs/ro1/                   |
 | ROs/ro1/                         | text/html                      | 303 See Other      |sandbox.../portal?ro=...ROs/ro1/ |
 | ROs/ro1/                         | application/rdf+xml            | 303 See Other      |ROs/ro1/.ro/manifest.rdf         |
 |ROs/ro1/                          |text/turtle                     | 303 See Other      |ROs/ro1/.ro/manifest.ttl?original=manifest.rdf  | 
+|ROs/ro1/                          | -                              | 303 See Other      |zippedROs/ro1/                   |   
