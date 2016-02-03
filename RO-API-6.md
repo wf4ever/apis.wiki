@@ -24,7 +24,7 @@ The RO API is based heavily on the Research Object model, version 0.1 at the mom
 Authorization and access control policy is out of scope of this document but for simplicity, the use of OAuth 2.0 with the Bearer authorization schema will be assumed.
 
 ###Get a list of Research Objects
-```
+```xml
 C: GET /ROs/ HTTP/1.1
 C: Host: example.com
 C: Accept: text/plain
@@ -41,8 +41,7 @@ S: ...
 The response format may be an RDF file or a list of URIs.
 ###Create a new Research Object
 The Research Object id can be any string. If this id is already in use, 409 Conflict will be returned.
-```
-
+```xml
 C: POST /ROs/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -61,7 +60,7 @@ S: (the initial manifest)
 ###Create a new or upload an existing RO as a zip file.
 It's possible to create a completely new RO from a set of different files and folders collected in a one zip file. RO service aggregates all sent resources including folders and maintains their structure. The operation is performed in the background. User receives link to the operation status object as a server response. Status object contains information about the process status, the final uri of processed RO, possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
 
-```
+```xml
 C: POST /zip/create HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/zip
@@ -98,7 +97,7 @@ S:   "processed_resources": "8"
 S: }
 ```
 Get a job status (finished)
-```
+```xml
 C: GET [http://example.com/zip/create/12345] HTTP/1.1
 C: Accept: application/json
 
@@ -120,7 +119,7 @@ It's possible to upload to a server an existing RO. Once server receives a zip w
 1. If there is anything else in the zip which was not aggregated, log it but don't return error.
 
 User receives link to the operation status object as a server response. Status object contains information about process status, the final uri of processed RO and possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
-```
+```xml
 C: POST /zip/upload HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/zip
@@ -142,7 +141,7 @@ S:   "processed_resources": "3"
 S: }
 ```
 Get a job status (running).
-```
+```xml
 C: GET http://example.com/zip/upload/12345 HTTP/1.1
 C: Accept: application/json
 
@@ -157,7 +156,7 @@ S:   "processed_resources": "10"
 S: }
 ```
 Get a copy job status (finished).
-```
+```xml
 C: GET http://example.com/zip/upload/12345 HTTP/1.1
 C: Accept: application/json
 
