@@ -53,5 +53,12 @@ If neither "from", "to" nor "limit" are set, the service should return no more t
 ###Notifications
 The notifications are available as an Atom feed.
 
+An example:
+
+
+
+
+
+
 
 
