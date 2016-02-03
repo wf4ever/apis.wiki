@@ -293,5 +293,65 @@ S:    <ore:proxyFor rdf:resource="http://external.example.com/resource.uri" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+The example below demonstrates adding a proxy for an internal resource, and then putting the new resource content at the server-indicated URI. The RO-internal name for the new resource is indicated using a Slug: header (following AtomPub). The supplied entity body is a Proxy description from which the proxyFor property is omitted.
+```xml
+C: POST /ROs/ro_id/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/vnd.wf4ever.proxy
+C: Slug: foo/bar.txt
+C: Authorization: Bearer h480djs93hd8
+C:
+C: <rdf:RDF
+C:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+C:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+C:   <ore:Proxy>
+C:   </ore:Proxy>
+C: </rdf:RDF>
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.org/ROs/ro_id/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66
+S: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://www.openarchives.org/ore/terms/proxyFor"
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="http://example.org/ROs/ro_id/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66">
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/Proxy"/>
+S:    <ore:proxyIn rdf:resource="http://example.org/ROs/ro_id/"/>
+S:    <ore:proxyFor rdf:resource="http://example.org/ROs/ro_id/foo/bar.txt" />
+S:  </rdf:Description>
+S: </rdf:RDF>
+
+C: GET /ROs/ro_id/foo/bar.txt HTTP/1.1
+C: Host: example.com
+
+S: HTTP/1.1 404 Not Found
+
+C: PUT /ROs/ro_id/foo/bar.txt HTTP/1.1
+C: Host: example.com
+C: Content-Type: text/plain
+C: 
+C: This is the important note
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/ROs/ro_id/foo/bar.txt
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+S:   xmlns:dct="http://purl.org/dc/terms/"
+S:   xmlns:ro="http://purl.org/wf4ever/ro#"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="http://example.com/ROs/ro_id/foo/bar.txt">
+S:    <dct:creator rdf:resource="http://test2.myopenid.com"/>
+S:    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2011-12-02T15:02:11Z</dct:created>
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/AggregatedResource"/>
+S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
+S:  </rdf:Description>
+S: </rdf:RDF>
+```
 
  
