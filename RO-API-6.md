@@ -119,6 +119,61 @@ It's possible to upload to a server an existing RO. Once server receives a zip w
 1. Scan for each resource aggregated in the RO and add it to the RO.
 1. If there is anything else in the zip which was not aggregated, log it but don't return error.
 
-User receives link to the operation status object as a server response. Status object contains information about process status, the final uri of processed RO and possible error messages if an error occured. Status object knows how many resources were submitted and how many of them were already processed by server.
+User receives link to the operation status object as a server response. Status object contains information about process status, the final uri of processed RO and possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
+```
+C: POST /zip/upload HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/zip
+C: Content-Length: ...
+C: Accept: text/turtle
+C: Slug: ro_id
+C: Authorization: Bearer h480djs93hd8
+C:
+C: (the zip with manifest and resources)
 
+S: HTTP/1.1 201 Created
+S: Location: [http://example.com/zip/upload/12345]
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "running",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "3"
+S: }
+```
+Get a job status (running).
+```
+C: GET http://example.com/zip/upload/12345 HTTP/1.1
+C: Accept: application/json
 
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "running",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "10"
+S: }
+```
+Get a copy job status (finished).
+```
+C: GET http://example.com/zip/upload/12345 HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "done",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "15"
+S: }
+```
+###Get a Research Object
+What do you get when you ask for an RO? This implementation is related to the page ??RO dereferencing:
+
+* If "text/html" is requested, the response is a 303 redirection to an HTML page representing the RO.
+* If any RDF type is requested, the response is a 303 redirection to the manifest.
+* If "application/zip", "multipart/related" or anything else (or nothing in particular) is requested, the response is a 303 redirection to a URI /zippedROs/:roid/. This is a specific resource only for downloading ROs as ZIP files. Requests to this resource will return a ZIP file regardless of the Accept header, which in case of web browsers is out of control of the user
