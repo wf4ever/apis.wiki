@@ -36,4 +36,22 @@ Used in the feed entry (i.e. the notification) to link the feed with the Researc
 
 Used in the feed entry (i.e. the notification) to link the feed with the checklist evaluation result that is related to it.
 
+## HTTP Methods
+GET can be used to get the notifications. Notifications are read only, and no other method is available.
+
+##Resources and formats
+###Service description
+This document is available in RDF/XML or Turtle format and contains the URI template for the notification resource. The client may create the notification URI by building the template with the following parameters:
+
+ro - the research object URI. If set, only notifications related to this RO will be returned.
+from - the timestamp of the oldest notification that should be returned.
+to - the timestamp of the most recent notification that should be returned.
+source - URI of the producer of notifications.
+limit - the maximum number of results to be returned.
+If neither "from", "to" nor "limit" are set, the service should return no more than 10 notifications.
+
+###Notifications
+The notifications are available as an Atom feed.
+
+
 
