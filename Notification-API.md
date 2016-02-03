@@ -64,8 +64,8 @@ An example:
 	</subtitle>
 	<!-- link to this feed -->
 	<link
-		href="http://example.org/rodl/notifications?ro=/rodl/ROs/myGenes/&from=2000-06-13T16:20:02Z&to=2006-06-13T16:20:02Z"
-		rel="self" />
+	href="http://example.org/rodl/notifications?ro=/rodl/ROs/myGenes/&from=2000-06-13T16:20:02Z&to=2006-06-13T16:20:02Z"
+	="self" />
 	<!-- link to RO -->
 	<link href="http://example.org/rodl/ROs/myGenes/" rel="http://www.openarchives.org/ore/terms/describes" />
 	<!-- id is the feed URI -->
