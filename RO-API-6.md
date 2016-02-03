@@ -38,3 +38,87 @@ S: http://example.com/ROs/ro1/
 S: http://example.com/ROs/ro2/
 S: ...
 ```
+The response format may be an RDF file or a list of URIs.
+###Create a new Research Object
+The Research Object id can be any string. If this id is already in use, 409 Conflict will be returned.
+```
+
+C: POST /ROs/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: text/plain
+C: Content-Length: ...
+C: Accept: text/turtle
+C: Slug: ro_id
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/ROs/ro_id/
+S: Content-Type: text/turtle
+S: Content-Length: ...
+S:
+S: (the initial manifest)
+```
+###Create a new or upload an existing RO as a zip file.
+It's possible to create a completely new RO from a set of different files and folders collected in a one zip file. RO service aggregates all sent resources including folders and maintains their structure. The operation is performed in the background. User receives link to the operation status object as a server response. Status object contains information about the process status, the final uri of processed RO, possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
+
+```
+C: POST /zip/create HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/zip
+C: Content-Length: ...
+C: Accept: text/turtle
+C: Slug: ro_id
+C: Authorization: Bearer h480djs93hd8
+C:
+C: (the zip file with some files or/and directories)
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/zip/create/12345
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "running",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "3"
+S: }
+```
+Get a copy of job status (running).
+```
+C: GET [http://example.com/zip/create/12345] HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "running",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "8"
+S: }
+```
+Get a job status (finished)
+```
+C: GET [http://example.com/zip/create/12345] HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/ro_id/",
+S:   "status": "done",
+S:   "submitted_resources": "15",
+S:   "processed_resources": "15"
+S: }
+```
+It's possible to upload to a server an existing RO. Once server receives a zip with an existing RO, server unpacks and processes the given artifact in a background process  in a few simple steps:
+
+1. Look for the .ro/manifest.rdf. If not found, 400 Bad Request is returned.
+1. Create the RO.
+1. Scan for each resource aggregated in the RO and add it to the RO.
+1. If there is anything else in the zip which was not aggregated, log it but don't return error.
+
+User receives link to the operation status object as a server response. Status object contains information about process status, the final uri of processed RO and possible error messages if an error occured. Status object knows how many resources were submitted and how many of them were already processed by server.
+
+
