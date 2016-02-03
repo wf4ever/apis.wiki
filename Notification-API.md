@@ -22,11 +22,18 @@ If neither "from", "to" nor "limit" are set, the service should return no more t
 Each notification is an Atom feed entry, which may have multiple link fields. Depending on the topic of the notification, the links may reference related research objects, checklist evaluation results, etc. Clients should follow them to obtain more data in machine-friendly formats (XML, JSON, RDF, etc). 
 
 ##Link relations
-http://purl.org/ro/service/notifications
+* http://purl.org/ro/service/notifications
 
 Used in the service description to point to the notification resource URI template.
 
 Also used in the Research Object resource in the ?RO API 6 as a Link header to point to the notification resource of that particular RO.
 
+* http://www.openarchives.org/ore/terms/describes
+
+Used in the feed entry (i.e. the notification) to link the feed with the Research Object it describes.
+
+* http://purl.org/ro/service/evaluate/checklist
+
+Used in the feed entry (i.e. the notification) to link the feed with the checklist evaluation result that is related to it.
 
 
