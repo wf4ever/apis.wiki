@@ -1,6 +1,6 @@
 > <sub>:warning:**The API name has been changed**</sub>
 
-> The API name has changed from Research Object Storage and Retrieval API (ROSR API) to Research Object API (RO API).
+> <sub>The API name has changed from Research Object Storage and Retrieval API (ROSR API) to Research Object API (RO API).</sub>
 
 ## API function overview
 The Research Object API allows:
