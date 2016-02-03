@@ -18,6 +18,8 @@ The clients can poll the notifications resource to get notifications. In order t
 * limit - the maximum number of results to be returned.
 
 If neither "from", "to" nor "limit" are set, the service should return no more than 10 notifications.
+###Finding related resources
+Each notification is an Atom feed entry, which may have multiple link fields. Depending on the topic of the notification, the links may reference related research objects, checklist evaluation results, etc. Clients should follow them to obtain more data in machine-friendly formats (XML, JSON, RDF, etc). 
 
 
 
