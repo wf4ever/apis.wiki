@@ -711,7 +711,7 @@ client.executeMethod(method);
 ```
 </pre>
 The example below demonstrates adding an annotation body and then creating the annotation. Note that the use of the resource URI is recommended over using the proxy URI.
-<pre>
+
 ```xml
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Content-Type: text/turtle
@@ -776,4 +776,3 @@ S:     <ao:body rdf:resource="http://example.com/external.txt" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
-</pre>
