@@ -777,3 +777,29 @@ S:  </rdf:Description>
 S: </rdf:RDF>
 ```
 </pre>
+
+=== Update an annotation ===
+The example below demonstrates updating an existing annotation. Trying to create a new annotation in this way will result in <code>403 Forbidden.</code>
+<pre>
+```xml
+C: PUT /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/vnd.wf4ever.annotation
+C: Content-Length: ...
+C: Authorization: Bearer h480djs93hd8
+C:
+C: <rdf:RDF
+C:   xmlns:ro="http://purl.org/wf4ever/ro#"
+C:   xmlns:ao="http://purl.org/ao/"
+C:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+C:   <ro:AggregatedAnnotation>
+C:     <ao:annotatesResource rdf:resource="http://example.com/ROs/ro_id/foo/bar.txt" />
+C:     <ao:body rdf:resource="http://example.com/external.txt" />
+C:   </ro:AggregatedAnnotation>
+C: </rdf:RDF>
+
+S: HTTP/1.1 200 OK
+S: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
+S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
+```
+</pre>
