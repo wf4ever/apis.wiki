@@ -986,7 +986,7 @@ A resource can be added to a folder only if it is already aggregated by the RO. 
 
 The <code>ore:proxyFor</code> is mandatory. The <code>ro:entryName</code> is optional, and server SHOULD generate it arbitrarily if missing.
 <pre>
-```xml
+```HTTP
 C: POST /ROs/ro1/myfolder/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.folderentry
@@ -1010,18 +1010,20 @@ S: Link: <https://sandbox/rodl/ROs/ro1/myfolder/file1.txt>; rel="http://www.open
 </pre>
 === Delete a resource from a folder ===
 Deleting a resource from a folder means to de-aggregate it from the folder and leave the resource intact, and is analogous to deleting a resource proxy from a Research Object.
-```java
+<pre>
+```HTTP
 C: DELETE /ROs/ro_id/.ro/myfolder/entries/4 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
 ```
-== Link Relations ==
-<sub> :warning: '''A missing link ''' </sub>
-<pre>
-As Graham pointed out below, we miss a link from the ROs collection (/ROs/) to individual ROs (/ROs/ro_id/). For simplicity, I'd suggest using ore:aggregates for that.
 </pre>
+== Link Relations ==
+<blockquote>
+<sub> :warning: '''A missing link ''' <br/>
+As Graham pointed out below, we miss a link from the ROs collection (/ROs/) to individual ROs (/ROs/ro_id/). For simplicity, I'd suggest using ore:aggregates for that.</sub>
+</blockquote>
 
 === service:ros ===
 Full URI is http://purl.org/ro/service/ro/ros. It links the service (service description) with the collection of ROs.
