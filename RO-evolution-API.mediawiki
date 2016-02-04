@@ -147,6 +147,7 @@ S: }
 </pre>
 The copy job may get deleted by the service after any time after completion but it is recommended to keep it for enough time for the client to check back.
 
+
 '''Finalise a copy operation'''
 
 Finalize a copy operation. Can only be executed on research objects in transient state, created as a result of a (not finalized) copy operation.
@@ -197,3 +198,72 @@ S:   "reason": "Please annotate foo/bar.txt"
 S: }
 ```
 </pre>
+===Cancel a copy operation===
+In order to cancel the copy operation after the copying finished but before it was finalized, the client must simply delete the transient research object.
+<pre>
+```HTTP
+C: DELETE http://example.com/ROs/copy-1/ HTTP/1.1
+
+S: HTTP/1.1 204 No Content
+```
+</pre>
+===Get evolution information of RO===
+A separate but linked resource can be used to query for evolution information of a research object. The resource URI is obtained via a link relation returned when querying the RO itself.
+
+@@ Option to include this link in the RO manifest?
+
+An example for a Live RO.
+<pre>
+```HTTP
+C: HEAD http://example.com/ROs/ro-id/ HTTP/1.1
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/rdf+xml
+S: Link: <http://example.com/evo/info?ro=/ROs/ro-id/>;rel="ro:roevo-info"
+
+C: GET http://example.com/evo/info?ro=/ROs/ro-id/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix roevo: <http://purl.org/wf4ever/roevo#> .
+S: @prefix prov: <http://www.w3.org/ns/prov#> .
+S:
+S: <http://example.com/ROs/ro-id/> a roevo:LiveRO;
+S:        roevo:hasSnapshot <http://example.com/ROs/ro-id/roevo/copy-1/> ;
+S:        prov:hadOriginalSource <http://www.myexperiment.org/packs/258> .
+S:
+S: <http://example.com/ROs/ro-id/roevo/copy-1> roevo:snapshotedAtTime "2012-05-07T09:18:48.056Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+```
+</pre>
+An example for a Snapshot RO.
+<pre>
+```HTTP
+C: HEAD http://example.com/ROs/copy-1/ HTTP/1.1
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/rdf+xml
+S: Link: <http://example.com/evo/info?ro=/ROs/copy-1/>;rel="ro:roevo-info"
+
+C: GET http://example.com/evo/info?ro=/ROs/copy-1/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix roevo: <http://purl.org/wf4ever/roevo#> .
+S: @prefix prov: <http://www.w3.org/ns/prov#> .
+S: @prefix dcterms: <http://purl.org/dc/terms/> .
+S:
+S: <http://example.com/ROs/ro-id/roevo/copy-1/> a roevo:SnapshotRO;
+S:        roevo:isSnapshotOf <http://example.com/ROs/ro-id/> ;
+S:        roevo:snapshotedAtTime "2012-05-07T09:18:48.056Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+```
+</pre>
+<blockquote>
+<sub> :white_check_mark: '''Notes''' <br/>
+*Getting evolution information of an RO in transient state is not allowed? 
+*Copies are not having all the evolution information, such as previousVersion. Only a link to the RO from which it was copied, is kept.
+</sub>
+</blockquote>
