@@ -510,7 +510,7 @@ S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
 When retrieving resources that are RDF RO metadata, content negotiation is allowed.
 
-* Specific RDF format can be asked using content negotiation, i.e. adding an `"Accept: text/turtle"` header to the request.
+* Specific RDF format can be asked using content negotiation, i.e. adding an <code>"Accept: text/turtle"</code> header to the request.
 * If the URI has no extension or has an extension that does not match the requested format, the server will return 302 Found redirecting the client to the format-specific resource. See below.
 * The format-specific resource can be used by clients to access the resource directly in a specific format without content negotiation. Note the "original" query param that identifies the format-specific version of another resource.
 
