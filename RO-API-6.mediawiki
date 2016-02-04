@@ -846,3 +846,81 @@ S: Content-Type: text/turtle
 S:
 S: <http://example.com/ROs/ro_id/foo/bar.txt> dcterm:description "How great!" .
 ```
+=== Create a folder ===
+Creating a folder is like creating any RO resource, only with a special MIME type: <code>application/vnd.wf4ever.folder.</code> When the folder is created, an RDF/XML graph must be supplied with initial content defined according to the RO model. The folder may aggregate no content initially, in which case an empty aggregation must be sent.
+
+The RDF/XML graph may define <code>ro:FolderEntries</code> for the aggregated resources. If they are not defined, then the service must create them with arbitrary ro:EntryNames (the names under which resources are visible in the <code>ro:Folder</code>). The full RDF description of the folder is returned in response.
+
+A folder will have its proxy created, as any RO resource.
+
+The first folder created in the RO becomes the rootFolder of the RO. If it's deleted, then the next one that is created becomes the new root folder.
+<pre>
+```xml
+C: POST /ROs/ro1/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/vnd.wf4ever.folder
+C: Content-Length: ...
+C: Slug: myfolder/
+C: Authorization: Bearer h480djs93hd8
+C:
+C: <rdf:RDF
+C:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+C:   xmlns:ro="http://purl.org/wf4ever/ro#"
+C:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+C:   <ro:Folder>
+C:     <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+C:     <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/anotherfolder/file2.txt" />
+C:     <ore:aggregates rdf:resource="http://example.org" />
+C:   </ro:Folder>
+C:   <ro:FolderEntry>
+C:     <ro:entryName>the main file.txt</ro:entryName>
+C:     <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+C:   </ro:FolderEntry>
+C: </rdf:RDF>
+
+S: HTTP/1.1 201 Created
+S: Location: https://sandbox/rodl/ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34
+S: Content-Type: application/vnd.wf4ever.folder
+S: Link: <https://sandbox/rodl/ROs/ro1/myfolder/>; rel="http://www.openarchives.org/ore/terms/proxyFor"
+S: Link: <https://sandbox/rodl/ROs/ro1/myfolder/myfolder.rdf>; rel="http://www.openarchives.org/ore/terms/isDescribedBy"
+S:
+S: <rdf:RDF
+S:   xmlns:ore="http://www.openarchives.org/ore/terms/"
+S:   xmlns:ro="http://purl.org/wf4ever/ro#"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:   <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34">
+S:     <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/Proxy"/>
+S:     <ore:proxyIn rdf:resource="https://sandbox/rodl/ROs/ro1/"/>
+S:     <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/" />
+S:   </rdf:Description>
+S:   <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/myfolder/">
+S:     <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Folder"/>
+S:     <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+S:     <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/anotherfolder/file2.txt" />
+S:     <ore:aggregates rdf:resource="http://example.org" />
+S:     <dct:creator rdf:resource="http://test2.myopenid.com"/>
+S:     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2011-12-02T15:02:11Z</dct:created>
+S:     <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/AggregatedResource"/>
+S:     <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
+S:   </rdf:Description>
+S:   <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/myfolder/entries/1">
+S:     <rdf:type rdf:resource="http://purl.org/wf4ever/ro#FolderEntry"/>
+S:     <ro:entryName>the main file</ro:entryName>
+S:     <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+S:     <ore:proxyIn rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/" />
+S:   </rdf:Description>
+S:   <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/myfolder/entries/2">
+S:     <rdf:type rdf:resource="http://purl.org/wf4ever/ro#FolderEntry"/>
+S:     <ro:entryName>file2.txt</ro:entryName>
+S:     <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/anotherfolder/file2.txt" />
+S:     <ore:proxyIn rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/" />
+S:   </rdf:Description>
+S:   <rdf:Description rdf:about="https://sandbox/rodl/ROs/ro1/myfolder/entries/3">
+S:     <rdf:type rdf:resource="http://purl.org/wf4ever/ro#FolderEntry"/>
+S:     <ro:entryName>example_org</ro:entryName>
+S:     <ore:proxyFor rdf:resource="http://example.org" />
+S:     <ore:proxyIn rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/" />
+S:   </rdf:Description>
+S: </rdf:RDF>
+```
+</pre>
