@@ -519,7 +519,8 @@ When a resource that is RO metadata is modified, different formats can be used b
 
 === Get an aggregated resource ===
 The default response when dereferencing the resource URI is the resource content. Resource metadata can be found in the manifest.
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro1/foo/bar.txt HTTP/1.1
 C: Host: example.com
 C: Accept: text/plain
@@ -531,8 +532,10 @@ S: Content-Length: ...
 S:
 S: Lorem ipsum
 ```
+</pre>
 When dereferencing the aggregated resource proxy, the client is redirected to the resource that the proxy is for.
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -541,6 +544,7 @@ S: HTTP/1.1 303 See Other
 S: Location: http://example.com/external.txt
 S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
+</pre>
 When retrieving resources that are RDF RO metadata, content negotiation is allowed.
 
 * Specific RDF format can be asked using content negotiation, i.e. adding an <code>"Accept: text/turtle"</code> header to the request.
@@ -549,48 +553,48 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
 
-{|class="wikitable" style="text-align: center;"
-|'''Resource requested (example)'''
-|'''URI Extension'''
-| '''Accept HTTP header'''
-|'''Response code'''
-|'''Response Location HTTP header (example)'''
-|'''Response RDF format'''
+{| class="wikitable"
+! style="font-weight: bold;" | Resource requested (example)
+! style="font-weight: bold;" | URI Extension
+! style="font-weight: bold;" | Accept HTTP header
+! style="font-weight: bold;" | Response code
+! style="font-weight: bold;" | Response Location HTTP header (example)
+! style="font-weight: bold;" | Response RDF format
 |-
-| graph.rdf                
-| yes             
-| application/rdf+xml         
-| 200 OK          
-| '''-'''
-|based on URI extension and Accept HTTP header  
-|- 
-| graph.rdf                
-| yes             
-| '''-'''                          
-| 200 OK          
-| '''-'''
-| based on URI extension    
+| graph.rdf
+| yes
+| application/rdf+xml
+| 200 OK
+| -
+| based on URI extension and Accept HTTP header
 |-
-| graph.rdf                
-| yes             
-| text/turtle                 
-| 302 OK          
-| graph.ttl?original=graph.rdf 
-|based on Accept HTTP header  
+| graph.rdf
+| yes
+| -
+| 200 OK
+| -
+| based on URI extension
 |-
-| graph                    
-|no               
-| application/rdf+xml         
-| 302 OK          
-| graph.rdf?original=graph 
-| based on Accept HTTP header   
+| graph.rdf
+| yes
+| text/turtle
+| 302 Found
+| graph.ttl?original=graph.rdf
+| based on Accept HTTP header
 |-
-| graph                    
-| no              
-| '''-'''                           
-| 302 OK          
-| graph.rdf?original=graph 
-|default: RDF/XML         
+| graph
+| no
+| application/rdf+xml
+| 302 Found
+| graph.rdf?original=graph
+| based on Accept HTTP header
+|-
+| graph
+| no
+| -
+| 302 Found
+| graph.rdf?original=graph
+| default: RDF/XML
 |}
 
 === Remove an aggregated resource ===
