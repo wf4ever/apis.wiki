@@ -266,3 +266,85 @@ S:        roevo:snapshotedAtTime "2012-05-07T09:18:48.056Z"^^<http://www.w3.org/
 *Getting evolution information of an RO in transient state is not allowed? 
 *Copies are not having all the evolution information, such as previousVersion. Only a link to the RO from which it was copied, is kept.
 </blockquote>
+
+==Link relations==
+From the service description, the client may use the following links to find the service resources:
+
+*http://purl.org/ro/service/evolution/copy - the URI template of the copy resource
+*http://purl.org/ro/service/evolution/finalize - the URI template of the finalize resource
+*http://purl.org/ro/service/evolution/info - the URI template of the evolution information resource
+
+The URI template is is used to construct a resource URI by:
+
+*applying the URI template expansion procedures with caller-supplied RO URI (for the evolution information resource)
+*resolving the resulting URI-reference to an absolute URI using normal URI resolution rules (e.g. typically, using the *service document URI as a base URI)
+See also:
+
+*http://tools.ietf.org/html/rfc6570
+*http://tools.ietf.org/html/rfc3986
+==Resources and formats==
+===Service description===
+The evolution service description is an RDF file that contains URI templates for accessing RO evolution related services. The RDF syntax used may be content negotiated. In the absence of content negotiation, RDF/XML should be returned.
+
+@prefix evo: <http://purl.org/ro/service/evolution/> .
+
+. evo:copy "http://example.com/evo/copy/" ;
+   evo:finalize "http://example.com/evo/finalize/" ;
+   evo:info "http://example.com/evo/info{?ro}" .
+Copy resource
+The commands to copy a research object use a JSON object to store the operation parameters. JSON schema:
+
+copyfrom: URI of the research object that will be copied. 
+type: Type of the new research object. Allowed values are "live", "SNAPSHOT", "ARCHIVE".
+deepcopy: aggregated resources that should be copied with their content. Default is "uri-prefix": ["ro_URI"], where ro_URI is the URI of the copyfrom research object, which resolves to all resources that have the RO URI as their prefix.
+uri-list: a list of URIs of aggregated resources
+uri-prefix: a list of URI prefixes of aggregated resources
+finalize: True if the service should perform a finalization of the copy operation, false otherwise. The default value is false.
+target: The URI of the new research object.
+status: Copy job status. Allowed values are "running", "done", "failed" or "service_error".
+reason: Reason for the job status.
+The copyfrom and type MUST be provided by the client, and deepcopy and finalize MAY be provided by the client. target, status and reason are provided by the service.
+
+Finalize resource
+The commands to copy a research object use a JSON object to store the operation parameters. JSON schema:
+
+target: URI of the transient research object that will be finalized.
+status: Finalize job status. Allowed values are "running", "done", "failed" or "service_error".
+reason: Reason for the job status.
+The target MUST be provided by the client. status and reason are provided by the service.
+
+Evolution information resource
+The evolution information is an RDF graph using the ?RO evolution ontology.
+
+Security considerations
+It is assumed that the service implementing this API will share the authorization mechanism with the ROSR Service in which the copies are created.
+
+References
+?RO evolution - RO evolution model
+
+To Be discussed
+From the identification & Versioning page, would it be sensible the following approach for identification of ROs:
+
+So, for instance, the following URIs would be used for the MetabolicRO:
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/ (points  to the Live RO) - That is, by default, we work with a live RO (as it is now, so it is compatible with the existing ROSR API)
+
+Live RO
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Live/
+
+Snapshot ROs 
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/1.0/       (first version)
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/1.2/       (minor change)
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/1.5/       (minor change)      
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/2.0/       (major change & current version)
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/             (research object snapshot series; point the same as previous)
+
+Archived RO
+
+http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Archived/
