@@ -74,6 +74,5 @@ Copyfrom URI may be a research object in the same ROSR service, a research objec
 
 The copy operation may take a considerable amount of time because it may involve copying resource contents. For that reason it is realised in a form of a job that can be created and monitored by the client.
 
-<sub> :warning: '''Define the copy manifest changes''' 
-
-We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.</sub>
+<sub> :warning: '''Define the copy manifest changes'''</sub>
+<sub>We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.</sub>
