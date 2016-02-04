@@ -63,3 +63,15 @@ S: . evo:copy "http://example.com/evo/copy/" ;
 S:    evo:finalize "http://example.com/evo/finalize/" ;
 S:    evo:info "http://example.com/evo/info{?ro}" .
 ```
+===Create an RO copy===
+This operation creates a copy of a research object. The new research object is in a transient state unless the operation is immediately finalised. Transient state means it is only available to the creator. The type of the copy has to be defined because it influences the new research object URI form.
+
+A "Slug" HTTP header may be used to indicate the requested RO id.
+
+Creating and finalising a copy may be presented to the user as one operation, only the client application will use a one step or two step process.
+
+Copyfrom URI may be a research object in the same ROSR service, a research object in another ROSR service, or even an external non-RO content. It is more an implementation detail how the copy will be made in each of these cases.
+
+The copy operation may take a considerable amount of time because it may involve copying resource contents. For that reason it is realised in a form of a job that can be created and monitored by the client.
+<sub> :warning: '''Define the copy manifest changes''' </sub>
+<pre> We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.</pre>
