@@ -323,7 +323,7 @@ The evolution information is an RDF graph using the [[RO evolution |http://linke
 It is assumed that the service implementing this API will share the authorization mechanism with the ROSR Service in which the copies are created.
 
 ==References==
-[[http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution|RO evolution]]
+[[RO evolution|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution|RO evolution]] - RO evolution model
 
 ==To Be discussed==
 From the identification & Versioning page, would it be sensible the following approach for identification of ROs:
@@ -332,11 +332,11 @@ So, for instance, the following URIs would be used for the MetabolicRO:
 
 http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/ (points  to the Live RO) - That is, by default, we work with a live RO (as it is now, so it is compatible with the existing ROSR API)
 
-Live RO
+'''Live RO'''
 
 http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Live/
 
-Snapshot ROs 
+'''Snapshot ROs '''
 
 http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/1.0/       (first version)
 
@@ -348,6 +348,6 @@ http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/2.0/       (m
 
 http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Snapshot/             (research object snapshot series; point the same as previous)
 
-Archived RO
+'''Archived RO'''
 
 http://sandbox.wf4ever-project.org/rosrs5/ROs/MetabolicRO/Archived/
