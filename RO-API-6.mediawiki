@@ -1051,3 +1051,41 @@ A Research Object can have 3 different formats, as described in RO dereferencing
 
 ===Resource===
 A resource can be any file including even a proxy or an annotation. If the resource is an RDF graph that stores the RO metadata (i.e. the manifest or an annotation body), its content can be retrieved using content negotiation.
+
+===Proxy===
+MIME media <code>type: application/vnd.wf4ever.proxy @@TODO</code> registration
+
+A application/vnd.wf4ever.proxy entity contains an RDF/XML expression that describes one or more <code>ore:Proxy</code> resource. Other information present in the RDF may be ignored. In principle, any RDF data can be used to describe a proxy, but the <code>application/vnd.wf4ever.proxy</code> is currently the only mechanism used for signaling that it is intended to be interpreted as a proxy description.
+
+The <code>ore:Proxy</code> resource type is part of the ORE aggregation structure, and as such is incorporated by reference in the structure of a Research Object. It is described by the ORE abstract model specification (http://www.openarchives.org/ore/1.0/datamodel).
+
+Example:
+```xml
+<rdf:RDF
+  xmlns:ore="http://www.openarchives.org/ore/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+  <ore:Proxy>
+    <ore:proxyFor rdf:resource="http://example.com/resource.uri" />
+  </ore:Proxy>
+</rdf:RDF>
+```
+===Annotation===
+MIME media <code>type: application/vnd.wf4ever.annotation @@TODO</code> registration
+
+A <code>application/vnd.wf4ever.annotation</code> entity contains an RDF/XML expression that describes one or more <code>ro:AggregatedAnnotation resource</code>. Other information present in the RDF may be ignored. In principle, any RDF data can be used to describe a annotation, but the <code>application/vnd.wf4ever.annotation</code> is currently the only mechanism used for signaling that it is intended to be interpreted as an annotation description.
+
+The annotation gets stored in the manifest as <code>ro:AggregatedAnnotation</code> which is a specialization of the AO annotation ontology for the structure of a Research Object.  <code>ao:Annotation</code> is described by the AO model specification (http://code.google.com/p/annotation-ontology/wiki/UnderstandingAO).
+
+Example:
+```xml
+<rdf:RDF
+  xmlns:ro="http://purl.org/wf4ever/ro#"
+  xmlns:ao="http://purl.org/ao/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+  <ro:AggregatedAnnotation>
+    <ao:annotatesResource rdf:resource="http://example.com/resource.uri" />
+    <ao:annotatesResource rdf:resource="http://example.com/resource2.uri" />
+    <ao:body rdf:resource="stiansComments.ttl" />
+  </ro:AggregatedAnnotation>
+</rdf:RDF>
+```
