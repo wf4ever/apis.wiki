@@ -516,7 +516,7 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
 
-{|class="wikitable" style="text-align: center; width: 25%;"
+{|class="wikitable" style="text-align: center;"
 |'''Resource requested (example)'''
 |'''URI Extension'''
 | '''Accept HTTP header'''
