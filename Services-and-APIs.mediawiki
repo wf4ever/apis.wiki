@@ -12,6 +12,11 @@ This page collects together links to the various API descriptions.
 * Service: http://sandbox.wf4ever-project.org/rodl/
 * Code: https://github.com/wf4ever/rodl
 
+==RO evolution==   
+*API: [[RO evolution API|RO evolution API]]
+*Service: http://sandbox.wf4ever-project.org/rodl/
+*https://lists.isoco.net/pipermail/wf4ever-dev/2012-June/000365.html (comments and proposal for development; u:wf4everdev, p:DEV4iso)
+
 ==Notification API==
 * API: [[Notification API|Notification API]]
 * Service: http://sandbox.wf4ever-project.org/rodl/
