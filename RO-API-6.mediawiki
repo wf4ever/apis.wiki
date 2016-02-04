@@ -559,3 +559,38 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 | graph.rdf?original=graph 
 |default: RDF/XML         
 |}
+=== Remove an aggregated resource ===
+Removing has a slightly different meaning for internal and external resources:
+
+#*For internal resources, it means de-aggregating the resource, deleting its proxy from the manifest and deleting the resource itself.
+#*For external resources, it means de-aggregating the resource and deleting its proxy from the manifest.
+
+Clients may use the proxy URI or, for internal resources, the resource URI.
+
+For resources that have different RDF formats (i.e. RO metadata), the clients may use either resource URIs or the format-specific URIs.
+
+Trying to remove resources that are under control of the RO service (such as aggregation resource maps) will result in <code>403 Forbidden.</code>
+
+The example below demonstrated de-aggregating an external resource.
+```
+C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 204 No Content
+```
+The example below demonstrated de-aggregating an internal resource. If the internal resource has no content (i.e. only a proxy was created), there will be no redirection and the proxy will be deleted.
+```
+C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 307 Temporary Redirect
+S: Location: [http://example.com/ROs/ro_id/foo/bar.txt]
+
+C: DELETE /ROs/ro_id/.ro/foo/bar.txt HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 204 No Content
+```
