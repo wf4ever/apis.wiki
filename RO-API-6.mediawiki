@@ -279,7 +279,8 @@ S: Content-Type: application/zip
 S: Content-Length: ...
 S:
 S: (content here)
-```</pre>
+```
+</pre>
 === Delete a Research Object ===
 <pre>
 ```HTTP
@@ -315,7 +316,7 @@ The example below demonstrates aggregating an external resource. The URI of the 
 
 A <code>application/vnd.wf4ever.proxy</code> entity is an RDF/XML expression that describes just one <code>ore:Proxy</code> resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one <code>ore:Proxy</code> resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
 <pre>
-```xml
+```HTTP
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.proxy
@@ -478,42 +479,42 @@ S: HTTP/1.1 200 OK
 </pre>
 When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for '''PUT''':
 
-{|class="wikitable" style="text-align: center; "
-|'''Resource requested (example)'''
-|'''URI Extension'''
-| '''Content-Type HTTP header'''
-|'''Response code'''
-|'''Request body RDF format'''
+{| class="wikitable"
+! style="font-weight: bold;" | Resource requested (example)
+! style="font-weight: bold;" | URI Extension
+! style="font-weight: bold;" | Content-Type HTTP header
+! style="font-weight: bold;" | Response code
+! style="font-weight: bold;" | Request body RDF format
 |-
-|graph.rdf                
-|yes             
-|application/rdf+xml         
-|200 OK          
-|based on URI extension and Content-Type HTTP header
-|- 
-|graph.rdf                
-|yes             
-|'''-'''                          
-|200 OK          
-|based on URI extension   
+| graph.rdf
+| yes
+| application/rdf+xml
+| 200 OK
+| based on URI extension and Content-Type HTTP header
 |-
-|graph.rdf                
-|yes             
-|text/turtle                 
-|200 OK          
-|based on Content-Type HTTP header 
+| graph.rdf
+| yes
+| -
+| 200 OK
+| based on URI extension
 |-
-|graph                    
-|no               
-|application/rdf+xml         
-|200 OK          
-|based on Content-Type HTTP header 
+| graph.rdf
+| yes
+| text/turtle
+| 200 OK
+| based on Content-Type HTTP header
 |-
-|graph                    
-|no              
-|'''-'''                           
-|200 OK          
-|default: RDF/XML         
+| graph
+| no
+| application/rdf+xml
+| 200 OK
+| based on Content-Type HTTP header
+|-
+| graph
+| no
+| -
+| 200 OK
+| default: RDF/XML
 |}
 
 === Get an aggregated resource ===
