@@ -687,3 +687,4 @@ S:     <ao:body rdf:resource="http://example.com/external.txt" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+:white_check_mark: '''Example in Java'''
