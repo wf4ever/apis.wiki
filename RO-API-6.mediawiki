@@ -561,7 +561,7 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 ! style="font-weight: bold;" | Response Location HTTP header (example)
 ! style="font-weight: bold;" | Response RDF format
 |-
-| graph.rdf
+! style="font-size: 1%;" | graph.rdf
 | yes
 | application/rdf+xml
 | 200 OK
