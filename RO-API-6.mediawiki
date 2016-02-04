@@ -1042,3 +1042,12 @@ Example:
               "http://sandbox.wf4ever-project.org/rodl/evo/info{?ro}" .
 ```
 </pre>
+===Research Object===
+A Research Object can have 3 different formats, as described in RO dereferencing. These are:
+
+*a ZIP file with all internal resources and metadata.
+*an RDF file, i.e. its manifest.
+*an HTML page.
+
+===Resource===
+A resource can be any file including even a proxy or an annotation. If the resource is an RDF graph that stores the RO metadata (i.e. the manifest or an annotation body), its content can be retrieved using content negotiation.
