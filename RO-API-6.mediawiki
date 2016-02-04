@@ -969,8 +969,6 @@ C: Authorization: Bearer h480djs93hd8
 S: HTTP/1.1 204 No Content
 ```
 == Link Relations ==
-<pre>
-<sub> :warning: '''A missing link ''' 
-As Graham pointed out below, we miss a link from the ROs collection (/ROs/) to individual ROs (/ROs/ro_id/). For simplicity, I'd suggest using <code>ore:aggregates</code> for that.
-</sub>
+<sub> :warning: '''A missing link ''' </sub>
+<pre>As Graham pointed out below, we miss a link from the ROs collection (/ROs/) to individual ROs (/ROs/ro_id/). For simplicity, I'd suggest using <code>ore:aggregates</code> for that.
 </pre>
