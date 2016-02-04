@@ -419,5 +419,12 @@ S: HTTP/1.1 200 OK
 ```
 When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for **PUT**:
 
+|**RO requested (example)**|**URI Extension**| **Content-Type HTTP header**|**Response code**|**Request body RDF format**|
+|:------------------------:|:---------------:|:---------------------------:|:---------------:|:-------------------------:|
+| graph.rdf                | yes             | application/rdf+xml         | 200 OK          | based on URI extension and Content-Type HTTP header| 
+| graph.rdf                | yes             |  -                          | 200 OK          | based on URI extension   |
+| graph.rdf                | yes             | text/turtle                 | 200 OK          | based on Content-Type HTTP header |
+| graph                    |no               | application/rdf+xml         | 200 OK          | based on Content-Type HTTP header |
+| graph                    | no              | -                           | 200 OK          | default: RDF/XML         |
 
  
