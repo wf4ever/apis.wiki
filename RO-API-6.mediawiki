@@ -1162,5 +1162,4 @@ Access control policy, i.e. mechanisms of deciding if the request can be perform
 *http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model
 *http://www.mnot.net/cache_docs/
 See also:
-
-*http://www.wf4ever-project.org/wiki/display/docs/RO+dereferencing
+* http://www.wf4ever-project.org/wiki/display/docs/RO+dereferencing
