@@ -50,7 +50,7 @@ To check the evolution provenance of an RO, the steps are:
 
 ===Retrieve the service document===
 The client retrieves the service document to learn the URI templates for the resources.
-```
+```java
 C: GET http://example.com/evo/ HTTP/1.1
 C: Accept: text/turtle
 
