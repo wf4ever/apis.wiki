@@ -279,8 +279,7 @@ S: Content-Type: application/zip
 S: Content-Length: ...
 S:
 S: (content here)
-```
-</pre>
+```</pre>
 === Delete a Research Object ===
 <pre>
 ```HTTP
