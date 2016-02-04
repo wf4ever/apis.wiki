@@ -562,8 +562,8 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 === Remove an aggregated resource ===
 Removing has a slightly different meaning for internal and external resources:
 
-#*For internal resources, it means de-aggregating the resource, deleting its proxy from the manifest and deleting the resource itself.
-#*For external resources, it means de-aggregating the resource and deleting its proxy from the manifest.
+*For internal resources, it means de-aggregating the resource, deleting its proxy from the manifest and deleting the resource itself.
+*For external resources, it means de-aggregating the resource and deleting its proxy from the manifest.
 
 Clients may use the proxy URI or, for internal resources, the resource URI.
 
