@@ -127,3 +127,73 @@ S:   "status": "running"
 S: }
 ```
 </pre>
+Get a copy job status (finished).
+<pre>
+```HTTP
+C: GET http://example.com/evo/copy/12345 HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "copyfrom": "http://example.com/ROs/ro-id/",
+S:   "type": "SNAPSHOT",
+S:   "finalize": false,
+S:   "target": "http://example.com/ROs/copy-1/",
+S:   "status": "done"
+S: }
+```
+</pre>
+The copy job may get deleted by the service after any time after completion but it is recommended to keep it for enough time for the client to check back.
+
+'''Finalise a copy operation'''
+
+Finalize a copy operation. Can only be executed on research objects in transient state, created as a result of a (not finalized) copy operation.
+
+The finalisation operation may take a considerable amount of time because it may involve verifying the research object quality. For that reason it is realised in a form of a job that can be created and monitored by the client.
+<pre>
+```HTTP
+C: POST http://example.com/evo/finalize/ HTTP/1.1
+C: Content-Type: application/json
+C: Authorization: Bearer 47d5423c-b507-4e1c-7
+C:
+C: { 
+C:   "target": "http://example.com/ROs/copy-1/",
+C: }
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/evo/finalize/345
+```
+</pre>
+Getting a status of a successfully finished finalization.
+<pre>
+```HTTP
+C: GET http://example.com/evo/finalize/345 HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/copy-1/",
+S:   "status": "done"
+S: }
+```
+</pre>
+The finalization may perform additional verification of the research object depending on the intended status. If the verification fails, the service will answer with a status failed and an explanation in reason.
+<pre>
+```HTTP
+C: GET http://example.com/evo/finalize/345 HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "target": "http://example.com/ROs/copy-1/",
+S:   "status": "failed",
+S:   "reason": "Please annotate foo/bar.txt"
+S: }
+```
+</pre>
