@@ -16,19 +16,20 @@ RO API allows creating research objects and retrieving them in a number of forma
 
 The RO API is based heavily on the Research Object model, version 0.1 at the moment of writing. It therefore uses the Open Annotation and the Object Reuse and Exchange models. The mechanism of using proxies and annotations as gateways for aggregated resources and annotation bodies has been based on the AtomPub specification.
 
-<sub>:warning: '''Missing''' </sub>
-
-<pre>
+<blockquote>
+<sub>:warning: '''Missing''' <br/>
 The following functions are missing
+* Specify RDF classes of resources that are added via API (i.e. query parameters)</sub>
+</blockquote>
 
-* Specify RDF classes of resources that are added via API (i.e. query parameters)
-</pre>
+
 == API usage ==
 
 === Authorization ===
 Authorization and access control policy is out of scope of this document but for simplicity, the use of OAuth 2.0 with the Bearer authorization schema will be assumed.
 
 === Get a list of Research Objects ===
+<pre>
 ```HTTP
 C: GET /ROs/ HTTP/1.1
 C: Host: example.com
@@ -43,10 +44,12 @@ S: http://example.com/ROs/ro1/
 S: http://example.com/ROs/ro2/
 S: ...
 ```
+</pre>
 The response format may be an RDF file or a list of URIs.
 === Create a new Research Object ===
 The Research Object id can be any string. If this id is already in use, 409 Conflict will be returned.
-```java
+<pre>
+```HTTP
 C: POST /ROs/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -62,10 +65,12 @@ S: Content-Length: ...
 S:
 S: (the initial manifest)
 ```
+</pre>
 === Create a new or upload an existing RO as a zip file. ===
 It's possible to create a completely new RO from a set of different files and folders collected in a one zip file. RO service aggregates all sent resources including folders and maintains their structure. The operation is performed in the background. User receives link to the operation status object as a server response. Status object contains information about the process status, the final uri of processed RO, possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
 
-```java
+<pre>
+```HTTP
 C: POST /zip/create HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/zip
@@ -86,8 +91,11 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "3"
 S: }
 ```
+</pre>
+
 Get a copy of job status (running).
-```
+<pre>
+```HTTP
 C: GET [http://example.com/zip/create/12345] HTTP/1.1
 C: Accept: application/json
 
@@ -101,8 +109,10 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "8"
 S: }
 ```
+</pre>
 Get a job status (finished)
-```java
+<pre>
+```HTTP
 C: GET [http://example.com/zip/create/12345] HTTP/1.1
 C: Accept: application/json
 
@@ -116,6 +126,8 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "15"
 S: }
 ```
+<pre>
+
 It's possible to upload to a server an existing RO. Once server receives a zip with an existing RO, server unpacks and processes the given artifact in a background process  in a few simple steps:
 
 1. Look for the .ro/manifest.rdf. If not found, 400 Bad Request is returned.
