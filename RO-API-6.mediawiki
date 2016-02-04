@@ -553,6 +553,7 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
 
+<sub>
 {| class="wikitable"
 ! style="font-weight: bold;" | Resource requested (example)
 ! style="font-weight: bold;" | URI Extension
@@ -596,7 +597,7 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 | graph.rdf?original=graph
 | default: RDF/XML
 |}
-
+</sub>
 === Remove an aggregated resource ===
 Removing has a slightly different meaning for internal and external resources:
 
