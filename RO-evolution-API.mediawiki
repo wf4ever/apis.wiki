@@ -317,7 +317,7 @@ The commands to copy a research object use a JSON object to store the operation 
 The <code>target</code> MUST be provided by the client. <code>status</code> and reason are provided by the service.
 
 ===Evolution information resource===
-The evolution information is an RDF graph using the [[http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution | RO evolution ontology]].
+The evolution information is an RDF graph using the [[RO evolution |http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution]].
 
 ==Security considerations==
 It is assumed that the service implementing this API will share the authorization mechanism with the ROSR Service in which the copies are created.
