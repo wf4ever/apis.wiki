@@ -807,16 +807,13 @@ S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
 === Get an annotation ===
 When dereferencing an annotation, the client is redirected to the annotation body.
 <pre>
-```
-C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
+```C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 303 See Other
 S: Location: http://example.com/ROs/ro_id/foo/ann.ttl
-S: Link: <http://example.com/ROs/ro1/>; rel="up"
-```
-</pre>
+S: Link: <http://example.com/ROs/ro1/>; rel="up"```</pre>
 
 Note that since an annotation body is always an RDF graph, content negotiation is allowed. If you do content negotiation in the first request, you will be redirected to a format-specific resource.
 
