@@ -1,0 +1,32 @@
+__TOC__
+
+== Goals ==
+The goals of this API are:
+
+* Enable the creation of different types ROs (Live, Snapshot, Archived)
+* Mechanism to "clone" an RO from an internal RO, external RO resource, external non-RO content.
+* Retrieve the evolution provenance of an RO, including the direct evolution (e.g., priorVersion) and contributions (e.g., derivedFrom, originalSource, etc.) 
+* Retrieve list of snapshots, archived ROs.
+==Requirements==
+This API should:
+
+*Vocabulary for describing RO evolution, including RO types and relations: roevo
+*Special creation operation of an RO, which makes a copy from another resource 
+*Handle different types of ROs, representing different stages in its lifecycle
+*Handle RO versions
+*Handle relations with other resources (e.g., contributions)
+*Prevent modification of snapshots and archived ROs
+
+==API function overview==
+The goals of this API are to enable transformation of the research objects based on their lifecycle and to facilitate retrieving the evolution history of the research objects.
+
+The lifecycle transformation of research objects is achieved by providing a service that performs a copy of a research object and saves the copy as a live, snapshot or archived research object. The client needs to make two requests to complete the copying:
+
+*Copy a research object. The new research object is in a transient state and is available only to the creator. It can still be modified before reaching the target evolution state.
+* Finalize the state transformation. The service validates that the transient research object meets the requirements for being in the target evolution state and performs the state transition. For evolution states such as a snapshot or archived research object, that means that the research object becomes immutable.
+
+The first and second requests can be combined into one if the client does not intend to modify the copy before finalizing the transformation.
+
+The second API functionality is a facility for retrieving the evolution provenance. The client may send a request with a research object URI as a query parameter and the service will return an RDF graph with selected information about the research object in question, its copies and the research object that it itself was copied from. Note that typically this information can equally be achieved with a series of SPARQL queries to the ROSR service hosting the research object.
+
+The service is based on the research object evolution model.
