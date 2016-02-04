@@ -1017,7 +1017,8 @@ A '''research object''' aggregates '''resources''' and annotations. Each aggrega
 The RO API service description is an RDF file that contains URI templates for accessing services related to the RO AOI. The RDF syntax used may be content negotiated. In the absence of content negotiation, RDF/XML should be returned.
 
 Example:
-```http
+<pre>
+```
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
@@ -1040,3 +1041,4 @@ Example:
       <http://purl.org/ro/service/evolution/info>
               "http://sandbox.wf4ever-project.org/rodl/evo/info{?ro}" .
 ```
+</pre>
