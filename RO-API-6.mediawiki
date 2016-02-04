@@ -446,7 +446,7 @@ S: HTTP/1.1 200 OK
 ```
 When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for '''PUT''':
 
-{|class="wikitable" style="text-align: center; width: 60%;"
+{|class="wikitable" style="text-align: center; "
 |'''Resource requested (example)'''
 |'''URI Extension'''
 | '''Content-Type HTTP header'''
