@@ -17,10 +17,11 @@ The RO API is based heavily on the Research Object model, version 0.1 at the mom
 
 <sub>:warning: '''Missing''' </sub>
 
+<pre>
 The following functions are missing
 
 * Specify RDF classes of resources that are added via API (i.e. query parameters)
-
+</pre>
 == API usage ==
 
 === Authorization ===
