@@ -610,15 +610,18 @@ For resources that have different RDF formats (i.e. RO metadata), the clients ma
 Trying to remove resources that are under control of the RO service (such as aggregation resource maps) will result in <code>403 Forbidden.</code>
 
 The example below demonstrated de-aggregating an external resource.
-```java
+<pre>
+```HTTP
 C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
 ```
+</pre>
 The example below demonstrated de-aggregating an internal resource. If the internal resource has no content (i.e. only a proxy was created), there will be no redirection and the proxy will be deleted.
-```java
+<pre>
+```HTTP
 C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -632,6 +635,7 @@ C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
 ```
+</pre>
 === Annotate a resource ===
 In order to annotate a resource, an annotation has to be created in the manifest, pointing to a set of annotated resources and an annotation body. The annotated resources must be resources already aggregated by the research object. The annotation body may an internal or external resource. In the first case, it will also have a proxy as all internal resources aggregated by the research object. The annotation body does not have to exist when annotating a resource.
 
@@ -649,7 +653,8 @@ Resources are annotated in the following ways:
 #Internal annotation bodies, the long way: create an annotation and then upload the annotation body, or the other way round. This is the only method to add an annotation as an annotation body (a rare case). It can also be used to convert an existing aggregated resource into an annotation body.
 
 The example below demonstrates annotating a resource <code>foo/bar.txt</code> using an external annotation body.
-```xml
+<pre>
+```HTTP
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.annotation
@@ -686,9 +691,10 @@ S:     <ao:body rdf:resource="http://example.com/external.txt" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+</pre>
 The example below demonstrates annotating the same resource using an internal annotation body that will be created as <code>"foo/ann.ttl".</code> Note that the proxy URI for the annotation body is not returned, even though it is created. In this example, the primary operation is POSTing the annotation body to the RO, which causes it to be aggregated, but the <code>Link: header</code> causes the annotation stub to be created that adds this to the set of annotations for the RO.
 <pre>
-```xml
+```HTTP
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
 C: Slug: foo/ann.ttl
@@ -727,10 +733,12 @@ S:  </rdf:Description>
 S: </rdf:RDF>
 ```
 </pre>
+<blockquote>
 <sub>:white_check_mark: '''Example in Java'''</sub>
-
-<pre>The next code shows how to do a request in Java:
-```java
+</blockquote>
+The next code shows how to do a request in Java:
+<pre>
+```Java
 PostMethod method = new PostMethod(roID);    
 method.addRequestHeader("token", Constants.authToken);
 method.addRequestHeader("Content-Type", "application/rdf+xml");
@@ -749,7 +757,7 @@ client.executeMethod(method);
 </pre>
 The example below demonstrates adding an annotation body and then creating the annotation. Note that the use of the resource URI is recommended over using the proxy URI.
 <pre>
-```xml
+```HTTP
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Content-Type: text/turtle
 C: Slug: foo/ann.ttl
@@ -818,7 +826,7 @@ S: </rdf:RDF>
 === Update an annotation ===
 The example below demonstrates updating an existing annotation. Trying to create a new annotation in this way will result in <code>403 Forbidden.</code>
 <pre>
-```xml
+```HTTP
 C: PUT /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.annotation
@@ -843,8 +851,8 @@ S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
 
 === Get an annotation ===
 When dereferencing an annotation, the client is redirected to the annotation body.
-
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -853,10 +861,10 @@ S: HTTP/1.1 303 See Other
 S: Location: http://example.com/ROs/ro_id/foo/ann.ttl
 S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
-
+</pre>
 Note that since an annotation body is always an RDF graph, content negotiation is allowed. If you do content negotiation in the first request, you will be redirected to a format-specific resource.
-
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Accept: application/rdf+xml
@@ -866,9 +874,11 @@ S: HTTP/1.1 303 See Other
 S: Location: http://example.com/ROs/ro_id/foo/ann.rdf?original=ann.ttl
 S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
+</pre>
 === Remove an annotation ===
 Removing an annotation does not remove the annotation body, even if it is an internal resource. For this reason, note that the annotation URI must be used, not the annotation body URI.
-```java
+<pre>
+```HTTP
 C: DELETE /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -884,6 +894,7 @@ S: Content-Type: text/turtle
 S:
 S: <http://example.com/ROs/ro_id/foo/bar.txt> dcterm:description "How great!" .
 ```
+</pre>
 === Create a folder ===
 Creating a folder is like creating any RO resource, only with a special MIME type: <code>application/vnd.wf4ever.folder.</code> When the folder is created, an RDF/XML graph must be supplied with initial content defined according to the RO model. The folder may aggregate no content initially, in which case an empty aggregation must be sent.
 
@@ -893,7 +904,7 @@ A folder will have its proxy created, as any RO resource.
 
 The first folder created in the RO becomes the rootFolder of the RO. If it's deleted, then the next one that is created becomes the new root folder.
 <pre>
-```xml
+```HTTP
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.folder
