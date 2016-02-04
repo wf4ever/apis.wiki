@@ -594,3 +594,96 @@ C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
 ```
+=== Annotate a resource ===
+In order to annotate a resource, an annotation has to be created in the manifest, pointing to a set of annotated resources and an annotation body. The annotated resources must be resources already aggregated by the research object. The annotation body may an internal or external resource. In the first case, it will also have a proxy as all internal resources aggregated by the research object. The annotation body does not have to exist when annotating a resource.
+
+Annotating resources involves 2 steps, though in some cases one of them can be omitted:
+
+#Creating an annotation for a resource or resources.
+#Aggregating an annotation body.
+
+The first step is recognized by making a request with MIME type <code>application/vnd.wf4ever.annotation.</code> The second step is recognized by aggregating a resource that is either referenced in an existing annotation or has a Link header <code>ao:annotatesResource.</code>
+
+Resources are annotated in the following ways:
+
+#External annotation bodies: only create an annotation, pointing to the external annotation body. Optionally, aggregate the external annotation body in the research object.
+#Internal annotation bodies: only aggregate an annotation body and use the ao:annotatesResource Link header. The service will create the proxy and the annotation automatically and will return the URI of the annotation.
+#Internal annotation bodies, the long way: create an annotation and then upload the annotation body, or the other way round. This is the only method to add an annotation as an annotation body (a rare case). It can also be used to convert an existing aggregated resource into an annotation body.
+
+The example below demonstrates annotating a resource <code>foo/bar.txt</code> using an external annotation body.
+```xml
+C: POST /ROs/ro1/ HTTP/1.1
+C: Host: example.com
+C: Content-Type: application/vnd.wf4ever.annotation
+C: Content-Length: ...
+C: Authorization: Bearer h480djs93hd8
+C:
+C: <rdf:RDF
+C:   xmlns:ro="http://purl.org/wf4ever/ro#"
+C:   xmlns:ao="http://purl.org/ao/"
+C:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+C:   <ro:AggregatedAnnotation>
+C:     <ao:annotatesResource rdf:resource="http://example.com/ROs/ro_id/foo/bar.txt" />
+C:     <ao:body rdf:resource="http://example.com/external.txt" />
+C:   </ro:AggregatedAnnotation>
+C: </rdf:RDF>
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66
+S: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
+S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ro="http://purl.org/wf4ever/ro#"
+S:   xmlns:ao="http://purl.org/ao/"
+S:   xmlns:dct="http://purl.org/dc/terms/"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="http://example.com/ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66">
+S:     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2012-12-11T12:06:53.551Z</dct:created>
+S:     <dct:creator rdf:resource="http://test.myopenid.com"/>
+S:     <ao:annotatesResource rdf:resource="http://example.com/ROs/ro_id/foo/bar.txt" />
+S:     <ao:body rdf:resource="http://example.com/external.txt" />
+S:  </rdf:Description>
+S: </rdf:RDF>
+```
+The example below demonstrates annotating the same resource using an internal annotation body that will be created as <code>"foo/ann.ttl".</code> Note that the proxy URI for the annotation body is not returned, even though it is created. In this example, the primary operation is POSTing the annotation body to the RO, which causes it to be aggregated, but the <code>Link: header</code> causes the annotation stub to be created that adds this to the set of annotations for the RO.
+```xml
+C: POST http://example.com/ROs/ro_id/ HTTP/1.1
+C: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
+C: Slug: foo/ann.ttl
+C: Content-Type: text/turtle
+C:
+C: <http://example.com/ROs/ro_id/foo/bar.txt> dcterm:description "How great!" .
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66
+S: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
+S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
+S: Content-Type: application/rdf+xml
+S: Content-Length: ...
+S:
+S: <rdf:RDF
+S:   xmlns:ro="http://purl.org/wf4ever/ro#"
+S:   xmlns:ao="http://purl.org/ao/"
+S:   xmlns:dct="http://purl.org/dc/terms/"
+S:   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+S:  <rdf:Description rdf:about="http://example.org/ROs/ro_id/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66">
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/Proxy"/>
+S:    <ore:proxyIn rdf:resource="http://example.org/ROs/ro_id/"/>
+S:    <ore:proxyFor rdf:resource="http://example.org/ROs/ro_id/foo/bar.txt" />
+S:  </rdf:Description>
+S:  <rdf:Description rdf:about="http://example.com/ROs/ro_id/foo/bar.txt">
+S:    <dct:creator rdf:resource="http://test2.myopenid.com"/>
+S:    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2011-12-02T15:02:11Z</dct:created>
+S:    <rdf:type rdf:resource="http://www.openarchives.org/ore/terms/AggregatedResource"/>
+S:  </rdf:Description>
+S:  <rdf:Description rdf:about="http://example.com/ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66">
+S:     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2012-12-11T12:06:53.551Z</dct:created>
+S:     <dct:creator rdf:resource="http://test.myopenid.com"/>
+S:     <ao:annotatesResource rdf:resource="http://example.com/ROs/ro_id/foo/bar.txt" />
+S:     <ao:body rdf:resource="http://example.com/external.txt" />
+S:  </rdf:Description>
+S: </rdf:RDF>
+```
