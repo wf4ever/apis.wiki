@@ -95,8 +95,8 @@ An example:
 ```
 </pre>
 == References ==
-* Atom format spec: http://www.atomenabled.org/developers/syndication/atom-format-spec.php
-* Atom RFC: http://tools.ietf.org/html/rfc5023
+* Atom format spec: [http://www.atomenabled.org/developers/syndication/atom-format-spec.php]
+* Atom RFC: [http://tools.ietf.org/html/rfc5023]
 * ISO 8601 date time standard: Numeric representation of Dates and Time
 
 
