@@ -828,4 +828,21 @@ S: HTTP/1.1 303 See Other
 S: Location: http://example.com/ROs/ro_id/foo/ann.rdf?original=ann.ttl
 S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
+=== Remove an annotation ===
+Removing an annotation does not remove the annotation body, even if it is an internal resource. For this reason, note that the annotation URI must be used, not the annotation body URI.
+```
+C: DELETE /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
 
+S: HTTP/1.1 204 No Content
+
+C: GET  /ROs/ro_id/foo/ann.ttl HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: <http://example.com/ROs/ro_id/foo/bar.txt> dcterm:description "How great!" .
+```
