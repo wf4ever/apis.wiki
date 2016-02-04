@@ -78,3 +78,43 @@ The copy operation may take a considerable amount of time because it may involve
 <pre>
 We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.
 </pre>
+Initiate a copy job.
+```java
+C: POST http://example.com/evo/copy/ HTTP/1.1
+C: Content-Type: application/json
+C: Authorization: Bearer 47d5423c-b507-4e1c-7
+C: Slug: copy-1
+C:
+C: { 
+C:   "copyfrom": "http://example.com/ROs/ro-id/",
+C:   "type": "SNAPSHOT",
+C:   "finalize": false
+C: }
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/evo/copy/12345
+S:
+S: {
+S:   "copyfrom": "http://example.com/ROs/ro-id/",
+S:   "type": "SNAPSHOT",
+S:   "finalize": false,
+S:   "target": "http://example.com/ROs/copy-1/",
+S:   "status": "running"
+S: }
+```
+Get a copy job status (running).
+```java
+C: GET http://example.com/evo/copy/12345 HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "copyfrom": "http://example.com/ROs/ro-id/",
+S:   "type": "SNAPSHOT",
+S:   "finalize": false,
+S:   "target": "http://example.com/ROs/copy-1/",
+S:   "status": "running"
+S: }
+```
