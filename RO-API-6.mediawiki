@@ -1017,3 +1017,26 @@ A '''research object''' aggregates '''resources''' and annotations. Each aggrega
 The RO API service description is an RDF file that contains URI templates for accessing services related to the RO AOI. The RDF syntax used may be content negotiated. In the absence of content negotiation, RDF/XML should be returned.
 
 Example:
+```http
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<http://sandbox.wf4ever-project.org/rodl/>
+      <http://purl.org/ro/service/ro/ros>
+              "http://sandbox.wf4ever-project.org/rodl/ROs/" ;
+      <http://purl.org/ro/service/ro/zipCreate>
+              "http://sandbox.wf4ever-project.org/rodl/ROs/zip/create/" ;
+      <http://purl.org/ro/service/ro/zipUpload>
+              "http://sandbox.wf4ever-project.org/rodl/ROs/zip/upload/" ;
+# The links below are not part of RO API.
+      <http://purl.org/ro/service/notification/notifications>
+              "http://sandbox.wf4ever-project.org/rodl/notifications/{?ro,from,to,source,limit}" ;
+      <http://purl.org/ro/service/evolution/copy>
+              "http://sandbox.wf4ever-project.org/rodl/evo/copy/" ;
+      <http://purl.org/ro/service/evolution/finalize>
+              "http://sandbox.wf4ever-project.org/rodl/evo/finalize/" ;
+      <http://purl.org/ro/service/evolution/info>
+              "http://sandbox.wf4ever-project.org/rodl/evo/info{?ro}" .
+```
