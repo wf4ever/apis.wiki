@@ -649,6 +649,7 @@ S:  </rdf:Description>
 S: </rdf:RDF>
 ```
 The example below demonstrates annotating the same resource using an internal annotation body that will be created as <code>"foo/ann.ttl".</code> Note that the proxy URI for the annotation body is not returned, even though it is created. In this example, the primary operation is POSTing the annotation body to the RO, which causes it to be aggregated, but the <code>Link: header</code> causes the annotation stub to be created that adds this to the set of annotations for the RO.
+<pre>
 ```xml
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
@@ -687,8 +688,10 @@ S:     <ao:body rdf:resource="http://example.com/external.txt" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+</pre>
 <sub>:white_check_mark: '''Example in Java'''</sub>
-The next code shows how to do a request in Java:
+
+<pre>The next code shows how to do a request in Java:
 ```java
 PostMethod method = new PostMethod(roID);    
 method.addRequestHeader("token", Constants.authToken);
@@ -705,3 +708,4 @@ String body = "<?xml version=\"1.0\"?>"+
 method.setRequestEntity(new StringRequestEntity(body));
 client.executeMethod(method);
 ```
+</pre>
