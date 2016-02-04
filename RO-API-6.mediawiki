@@ -1,17 +1,3 @@
-{| style="color: black; background-color: #ffffcc; width: 85%;"
-| colspan="2" | This column width is 85% of the screen width (and has a background color)
-|-
-| style="width: 30%; background-color: white;"|
-'''This column is 30% counted from 85% of the screen width'''
-| style="width: 70%; background-color: orange;"|
-'''This column is 70% counted from 85% of the screen width (and has a background color)'''
-|}
-
-{|style="border-left:solid 10px black;border-right:solid 20px black;border-top:solid 30px black;border-bottom:solid 40px black;font-size:50%;font-size:50%;" align="center" 
-|
-Hello
-|}
-
 __TOC__
 == API function overview ==
 
