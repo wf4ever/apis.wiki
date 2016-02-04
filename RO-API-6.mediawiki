@@ -447,7 +447,7 @@ S: HTTP/1.1 200 OK
 When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for '''PUT''':
 
 {|class="wikitable" style="text-align: center;"
-|'''RO requested (example)'''
+|'''Resource requested (example)'''
 |'''URI Extension'''
 | '''Content-Type HTTP header'''
 |'''Response code'''
@@ -515,3 +515,47 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 * The format-specific resource can be used by clients to access the resource directly in a specific format without content negotiation. Note the "original" query param that identifies the format-specific version of another resource.
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
+
+{|class="wikitable" style="text-align: center;"
+|'''Resource requested (example)'''
+|'''URI Extension'''
+| '''Accept HTTP header'''
+|'''Response code'''
+|'''Response Location HTTP header (example)'''
+|'''Response RDF format'''
+|-
+| graph.rdf                
+| yes             
+| application/rdf+xml         
+| 200 OK          
+| '''-'''
+|based on URI extension and Accept HTTP header  
+|- 
+| graph.rdf                
+| yes             
+| '''-'''                          
+| 200 OK          
+| '''-'''
+| based on URI extension    
+|-
+| graph.rdf                
+| yes             
+| text/turtle                 
+| 302 OK          
+| graph.ttl?original=graph.rdf 
+|based on Accept HTTP header  
+|-
+| graph                    
+|no               
+| application/rdf+xml         
+| 302 OK          
+| graph.rdf?original=graph 
+| based on Accept HTTP header   
+|-
+| graph                    
+| no              
+| '''-'''                           
+| 302 OK          
+| graph.rdf?original=graph 
+|default: RDF/XML         
+|}
