@@ -31,10 +31,13 @@ The second API functionality is a facility for retrieving the evolution provenan
 
 The service is based on the research object evolution model.
 == API Usage==
+<blockquote>
 <sub> :exclamation: '''URIs here are all examples - not fixed by API'''</sub>
-
-<sub> :warning: '''Piotr'''</sub>
-<pre>At this moment I would suggest that the URIs for all types of ROs have the same format and leave introducing special URI forms for a second step.</pre>
+</blockquote>
+<blockquote>
+<sub>:warning: '''Piotr''' <br/>
+At this moment I would suggest that the URIs for all types of ROs have the same format and leave introducing special URI forms for a second step.</sub>
+</blockquote>
 
 If a client wants to create a copy of an RO (i.e. a snapshot), the steps are:
 
@@ -50,7 +53,8 @@ To check the evolution provenance of an RO, the steps are:
 
 ===Retrieve the service document===
 The client retrieves the service document to learn the URI templates for the resources.
-```java
+<pre>
+```HTTP
 C: GET http://example.com/evo/ HTTP/1.1
 C: Accept: text/turtle
 
@@ -63,6 +67,7 @@ S: . evo:copy "http://example.com/evo/copy/" ;
 S:    evo:finalize "http://example.com/evo/finalize/" ;
 S:    evo:info "http://example.com/evo/info{?ro}" .
 ```
+</pre>
 ===Create an RO copy===
 This operation creates a copy of a research object. The new research object is in a transient state unless the operation is immediately finalised. Transient state means it is only available to the creator. The type of the copy has to be defined because it influences the new research object URI form.
 
@@ -74,12 +79,13 @@ Copyfrom URI may be a research object in the same ROSR service, a research objec
 
 The copy operation may take a considerable amount of time because it may involve copying resource contents. For that reason it is realised in a form of a job that can be created and monitored by the client.
 
-<sub> :warning: '''Define the copy manifest changes'''</sub>
-<pre>
-We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.
-</pre>
+<blockquote>
+<sub> :warning: '''Define the copy manifest changes'''<br/>
+We should define which fields from the manifest are copied and which are added. For example, the dcterms:creator will probably be copied but evo:asSnapshotedBy or similar will be used for the person who made the copy.</sub>
+</blockquote>
 Initiate a copy job.
-```java
+<pre>
+```HTTP
 C: POST http://example.com/evo/copy/ HTTP/1.1
 C: Content-Type: application/json
 C: Authorization: Bearer 47d5423c-b507-4e1c-7
@@ -102,8 +108,10 @@ S:   "target": "http://example.com/ROs/copy-1/",
 S:   "status": "running"
 S: }
 ```
+</pre>
 Get a copy job status (running).
-```java
+<pre>
+```HTTP
 C: GET http://example.com/evo/copy/12345 HTTP/1.1
 C: Accept: application/json
 
@@ -118,3 +126,4 @@ S:   "target": "http://example.com/ROs/copy-1/",
 S:   "status": "running"
 S: }
 ```
+</pre>
