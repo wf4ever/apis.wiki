@@ -262,7 +262,7 @@ S:        roevo:snapshotedAtTime "2012-05-07T09:18:48.056Z"^^<http://www.w3.org/
 ```
 </pre>
 <blockquote>
-<sub> :white_check_mark: '''Notes''' <br/>
+<sub> :white_check_mark: '''Notes''' 
 *Getting evolution information of an RO in transient state is not allowed? 
 *Copies are not having all the evolution information, such as previousVersion. Only a link to the RO from which it was copied, is kept.
 </sub>
