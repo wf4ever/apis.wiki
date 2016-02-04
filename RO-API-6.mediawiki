@@ -937,7 +937,7 @@ A resource can be added to a folder only if it is already aggregated by the RO. 
 
 The <code>ore:proxyFor</code> is mandatory. The <code>ro:entryName</code> is optional, and server SHOULD generate it arbitrarily if missing.
 <pre>
-```
+```xml
 C: POST /ROs/ro1/myfolder/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.folderentry
