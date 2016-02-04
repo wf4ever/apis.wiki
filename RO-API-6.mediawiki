@@ -973,3 +973,26 @@ S: HTTP/1.1 204 No Content
 <pre>
 As Graham pointed out below, we miss a link from the ROs collection (/ROs/) to individual ROs (/ROs/ro_id/). For simplicity, I'd suggest using ore:aggregates for that.
 </pre>
+
+=== service:ros ===
+Full URI is http://purl.org/ro/service/ro/ros. It links the service (service description) with the collection of ROs.
+
+=== service:zipCreate ===
+Full URI is http://purl.org/ro/service/ro/zipCreate. It links the service (service description) resource to which a ZIP with files and folders can be POSTed to create a new RO.
+
+=== service:zipUpload ===
+Full URI is http://purl.org/ro/service/ro/zipUpload. It links the service (service description) resource to which a ZIP with a complete RO can be POSTed to store this RO.
+
+=== ore:aggregates ===
+This relation comes from the ?Research Object Vocabulary Specification v0.1 and is used to indicate that a resource is aggregated by the Research Object. Ore:aggregates links the RO with ro:Resources and with ro:AggregatedAnnotations. It does NOT link it with ore:Proxies and annotation bodies.
+
+=== ro:annotatesAggregatedResource ===
+This relation comes from the ?Research Object Vocabulary Specification v0.1 and is used to indicate that a resource that is ore:aggregated by the RO is annotated by another resource, called the annotation body.
+
+=== ao:body ===
+This relation comes from the ?Research Object Vocabulary Specification v0.1 and it links a resource that is an <code>rdfs:Graph</code> (the annotation body) with an annotation. By combining the <code>ro:annotatesAggregatedResource</code> and <code>ao:body</code>, annotation bodies are linked with aggregated resources that they annotate.
+
+=== ore:proxyFor ===
+The ORE relation links proxies and the resources they represent. It is used for <code>ro:Resources</code> aggregated in <code>ro:ResearchObjects</code> as well as for resources aggregated in <code>ro:Folders</code>.
+
+
