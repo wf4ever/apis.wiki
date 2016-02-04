@@ -1089,3 +1089,78 @@ Example:
   </ro:AggregatedAnnotation>
 </rdf:RDF>
 ```
+===Folder===
+MIME media <code>type: application/vnd.wf4ever.folder</code>
+
+A <code>application/vnd.wf4ever.folder</code> entity contains an RDF/XML expression that describes one or more <code>ro:Folder</code> resources. Other information present in the RDF may be ignored. The folder description must contain an aggregation of resources. It may also contain <code>ro:FolderEnties</code> for some of the aggregated resources for the purpose of specifying the name of the resource in the folder described.
+
+Example:
+```xml
+<rdf:RDF
+  xmlns:ore="http://www.openarchives.org/ore/terms/"
+  xmlns:ro="http://purl.org/wf4ever/ro#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+  <ro:Folder>
+    <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+    <ore:aggregates rdf:resource="https://sandbox/rodl/ROs/ro1/anotherfolder/file2.txt" />
+    <ore:aggregates rdf:resource="http://example.org" />
+  </ro:Folder>
+  <ro:FolderEntry>
+    <ro:entryName>the main file.txt</ro:entryName>
+    <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+  </ro:FolderEntry>
+</rdf:RDF>
+```
+===Folder entry===
+MIME media <code>type: application/vnd.wf4ever.folderentry</code>
+
+A <code>application/vnd.wf4ever.folderentry</code> entity contains an RDF/XML expression that describes one or more <code>ro:FolderEntry</code> resources. Other information present in the RDF may be ignored. The folder entry description must contain a <code>ore:proxyFor</code> reference to an aggregated resources. It may contain a reference to the aggregation itself (<code>ore:proxyIn</code>) and the name of the resource in the folder described (<code>ro:entryName</code>).
+
+Example:
+```xml
+<rdf:RDF
+  xmlns:ore="http://www.openarchives.org/ore/terms/"
+  xmlns:ro="http://purl.org/wf4ever/ro#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+  <ro:FolderEntry>
+    <ore:proxyFor rdf:resource="https://sandbox/rodl/ROs/ro1/myfolder/file1.txt" />
+    <ro:entryName>file1.txt</ro:entryName>
+  </ro:FolderEntry>
+</rdf:RDF>
+```
+==Cache considerations==
+
+Resources (stored by this service) may be cached provided that they are always validated.
+
+Research objects may be cached as well but their validation depends on the representation:
+
+*for RDF, it is equivalent to validating the manifest
+*for a ZIP archive, it requires validating all archive content
+*for HTML, the web server settings may be used
+
+Proxies and annotations are effectively stored in the manifest and they redirect to resources of the research object when redirected.
+
+See also:
+
+http://www.mnot.net/cache_docs/
+
+==Security considerations==
+
+This service stores data provided by users and allows to manipulate it, so access control is a crucial part of the API.
+
+In order to authorize requests, OAuth 2 should be used. Bearer authorization schema is recommended since it is as simple as possible while providing the necessary security level if used with HTTPS.
+
+Access control policy, i.e. mechanisms of deciding if the request can be performed based on the access token used, is out of scope of this document.
+
+==References==
+
+*OAuth: http://oauth.net
+*OAuth: http://tools.ietf.org/html/rfc6749
+*AtomPub:http://tools.ietf.org/html/rfc5023.
+*http://www.wf4ever-project.org/wiki/display/docs/RO+model
+*http://www.wf4ever-project.org/wiki/display/docs/Research+Object+Vocabulary+Specification
+*http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model
+*http://www.mnot.net/cache_docs/
+See also:
+
+*http://www.wf4ever-project.org/wiki/display/docs/RO+dereferencing
