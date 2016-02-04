@@ -515,7 +515,7 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 * The format-specific resource can be used by clients to access the resource directly in a specific format without content negotiation. Note the "original" query param that identifies the format-specific version of another resource.
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
-<pre>
+
 {|class="wikitable" style="text-align: center;"
 |'''Resource requested (example)'''
 |'''URI Extension'''
@@ -559,7 +559,7 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 | graph.rdf?original=graph 
 |default: RDF/XML         
 |}
-</pre>
+
 === Remove an aggregated resource ===
 Removing has a slightly different meaning for internal and external resources:
 
