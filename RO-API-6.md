@@ -427,4 +427,34 @@ When a resource that is RO metadata is modified, different formats can be used b
 | graph                    |no               | application/rdf+xml         | 200 OK          | based on Content-Type HTTP header |
 | graph                    | no              | -                           | 200 OK          | default: RDF/XML         |
 
- 
+###Get an aggregated resource
+The default response when dereferencing the resource URI is the resource content. Resource metadata can be found in the manifest.
+```
+C: GET /ROs/ro1/foo/bar.txt HTTP/1.1
+C: Host: example.com
+C: Accept: text/plain
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/plain
+S: Content-Length: ...
+S:
+S: Lorem ipsum
+```
+When dereferencing the aggregated resource proxy, the client is redirected to the resource that the proxy is for.
+```
+C: GET /ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
+C: Host: example.com
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/external.txt
+S: Link: <http://example.com/ROs/ro1/>; rel="up"
+```
+When retrieving resources that are RDF RO metadata, content negotiation is allowed.
+
+* Specific RDF format can be asked using content negotiation, i.e. adding an `"Accept: text/turtle"` header to the request.
+* If the URI has no extension or has an extension that does not match the requested format, the server will return 302 Found redirecting the client to the format-specific resource. See below.
+* The format-specific resource can be used by clients to access the resource directly in a specific format without content negotiation. Note the "original" query param that identifies the format-specific version of another resource.
+
+The table below demonstrates the expected responses for **GET** requests to named graphs.
