@@ -1069,7 +1069,7 @@ The RO API service description is an RDF file that contains URI templates for ac
 
 Example:
 <pre>
-```java
+```HTTP
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
@@ -1111,7 +1111,8 @@ A application/vnd.wf4ever.proxy entity contains an RDF/XML expression that descr
 The <code>ore:Proxy</code> resource type is part of the ORE aggregation structure, and as such is incorporated by reference in the structure of a Research Object. It is described by the ORE abstract model specification (http://www.openarchives.org/ore/1.0/datamodel).
 
 Example:
-```xml
+<pre>
+```HTTP
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
@@ -1120,6 +1121,7 @@ Example:
   </ore:Proxy>
 </rdf:RDF>
 ```
+</pre>
 ===Annotation===
 MIME media <code>type: application/vnd.wf4ever.annotation @@TODO</code> registration
 
@@ -1128,7 +1130,8 @@ A <code>application/vnd.wf4ever.annotation</code> entity contains an RDF/XML exp
 The annotation gets stored in the manifest as <code>ro:AggregatedAnnotation</code> which is a specialization of the AO annotation ontology for the structure of a Research Object.  <code>ao:Annotation</code> is described by the AO model specification (http://code.google.com/p/annotation-ontology/wiki/UnderstandingAO).
 
 Example:
-```xml
+<pre>
+```HTTP
 <rdf:RDF
   xmlns:ro="http://purl.org/wf4ever/ro#"
   xmlns:ao="http://purl.org/ao/"
@@ -1140,13 +1143,15 @@ Example:
   </ro:AggregatedAnnotation>
 </rdf:RDF>
 ```
+</pre>
 ===Folder===
 MIME media <code>type: application/vnd.wf4ever.folder</code>
 
 A <code>application/vnd.wf4ever.folder</code> entity contains an RDF/XML expression that describes one or more <code>ro:Folder</code> resources. Other information present in the RDF may be ignored. The folder description must contain an aggregation of resources. It may also contain <code>ro:FolderEnties</code> for some of the aggregated resources for the purpose of specifying the name of the resource in the folder described.
 
 Example:
-```xml
+<pre>
+```HTTP
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:ro="http://purl.org/wf4ever/ro#"
@@ -1162,13 +1167,15 @@ Example:
   </ro:FolderEntry>
 </rdf:RDF>
 ```
+</pre>
 ===Folder entry===
 MIME media <code>type: application/vnd.wf4ever.folderentry</code>
 
 A <code>application/vnd.wf4ever.folderentry</code> entity contains an RDF/XML expression that describes one or more <code>ro:FolderEntry</code> resources. Other information present in the RDF may be ignored. The folder entry description must contain a <code>ore:proxyFor</code> reference to an aggregated resources. It may contain a reference to the aggregation itself (<code>ore:proxyIn</code>) and the name of the resource in the folder described (<code>ro:entryName</code>).
 
 Example:
-```xml
+<pre>
+```HTTP
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:ro="http://purl.org/wf4ever/ro#"
@@ -1179,6 +1186,7 @@ Example:
   </ro:FolderEntry>
 </rdf:RDF>
 ```
+</pre>
 ==Cache considerations==
 
 Resources (stored by this service) may be cached provided that they are always validated.
@@ -1208,9 +1216,9 @@ Access control policy, i.e. mechanisms of deciding if the request can be perform
 *OAuth: http://oauth.net
 *OAuth: http://tools.ietf.org/html/rfc6749
 *AtomPub:http://tools.ietf.org/html/rfc5023.
-*http://www.wf4ever-project.org/wiki/display/docs/RO+model
-*http://www.wf4ever-project.org/wiki/display/docs/Research+Object+Vocabulary+Specification
-*http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model
+*http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model
+*http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification
+*http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+model
 *http://www.mnot.net/cache_docs/
 See also:
-* http://www.wf4ever-project.org/wiki/display/docs/RO+dereferencing
+* http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+dereferencing
