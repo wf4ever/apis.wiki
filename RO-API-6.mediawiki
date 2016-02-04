@@ -516,7 +516,6 @@ When retrieving resources that are RDF RO metadata, content negotiation is allow
 
 The table below demonstrates the expected responses for '''GET''' requests to named graphs.
 
-<sub>
 {|class="wikitable" style="text-align: center;"
 |'''Resource requested (example)'''
 |'''URI Extension'''
@@ -560,4 +559,3 @@ The table below demonstrates the expected responses for '''GET''' requests to na
 | graph.rdf?original=graph 
 |default: RDF/XML         
 |}
-</sub>
