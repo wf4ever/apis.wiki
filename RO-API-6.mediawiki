@@ -995,4 +995,25 @@ This relation comes from the ?Research Object Vocabulary Specification v0.1 and 
 === ore:proxyFor ===
 The ORE relation links proxies and the resources they represent. It is used for <code>ro:Resources</code> aggregated in <code>ro:ResearchObjects</code> as well as for resources aggregated in <code>ro:Folders</code>.
 
+== HTTP methods ==
 
+The RO SRS API uses four HTTP methods: GET, POST, PUT and DELETE.
+
+GET is used to retrieve the research object and its resources. In case of the research object itself and its metadata, content negotiation is available to get a desired RDF format of the response. Also, in case of research objects, annotations, proxies and folders the client is redirected to the resource that is the representation of each resource.
+
+POST is used to create new content: a new research object, an aggregated resource, an annotation, proxy or a new folder entry. When creating a new annotation or a proxy, it is possible to specify in the request a URI for a resource associated with it (annotation body and proxied resource, respectively), which can be added later if necessary.
+
+PUT is used to update the content or specification of existing resources. In case the URI has been reserved by creating an annotation or a proxy, PUT can also be used for uploading the resource for the first time.
+
+DELETE is used to delete a research object or any other resource.
+
+== Resources and formats ==
+
+The description below is based on ?Research Object Vocabulary Specification v0.1.
+
+A '''research object''' aggregates '''resources''' and annotations. Each aggregated resource is associated with a '''proxy''' that identifies that resource in the context of that research object.
+
+===Service description===
+The RO API service description is an RDF file that contains URI templates for accessing services related to the RO AOI. The RDF syntax used may be content negotiated. In the absence of content negotiation, RDF/XML should be returned.
+
+Example:
