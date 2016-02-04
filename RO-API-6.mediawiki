@@ -216,7 +216,7 @@ What do you get when you ask for an RO? This implementation is related to the pa
 Links to all 3 formats available are included as link headers or HTML links described in the ?RO dereferencing.
 
 This example assumes retrieving the RO metadata, i.e. the manifest.
-```
+```java
 C: GET /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Accept: text/turtle
@@ -238,7 +238,7 @@ S: <http://example.com/ROs/ro_id/.ro/manifest.rdf> a <http://purl.org/wf4ever/ro
 (...)
 ```
 This example assumes retrieving a zip file.
-```
+```java
 C: GET /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Accept: application/zip
@@ -259,7 +259,7 @@ S:
 S: (content here)
 ```
 === Delete a Research Object ===
-```
+```java
 C: DELETE /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -422,7 +422,7 @@ The example below demonstrates updating an internal resource. Updating external 
 Clients may use the proxy URI or, for internal resources, the resource URI.
 
 Trying to create new content in this way or trying to update the manifest will result in <code>403 Forbidden.</code>
-```
+```java
 C: PUT /ROs/ro1/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -486,7 +486,7 @@ When a resource that is RO metadata is modified, different formats can be used b
 
 === Get an aggregated resource ===
 The default response when dereferencing the resource URI is the resource content. Resource metadata can be found in the manifest.
-```
+```java
 C: GET /ROs/ro1/foo/bar.txt HTTP/1.1
 C: Host: example.com
 C: Accept: text/plain
@@ -499,7 +499,7 @@ S:
 S: Lorem ipsum
 ```
 When dereferencing the aggregated resource proxy, the client is redirected to the resource that the proxy is for.
-```
+```java
 C: GET /ROs/ro1/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -573,7 +573,7 @@ For resources that have different RDF formats (i.e. RO metadata), the clients ma
 Trying to remove resources that are under control of the RO service (such as aggregation resource maps) will result in <code>403 Forbidden.</code>
 
 The example below demonstrated de-aggregating an external resource.
-```
+```java
 C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -581,7 +581,7 @@ C: Authorization: Bearer h480djs93hd8
 S: HTTP/1.1 204 No Content
 ```
 The example below demonstrated de-aggregating an internal resource. If the internal resource has no content (i.e. only a proxy was created), there will be no redirection and the proxy will be deleted.
-```
+```java
 C: DELETE /ROs/ro_id/.ro/proxies/9a3fdd90-becf-11e1-afa7-0800200c9a34 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -807,7 +807,8 @@ S: Link: <http://example.com/external.txt>; rel="http://purl.org/ao/body"
 === Get an annotation ===
 When dereferencing an annotation, the client is redirected to the annotation body.
 
-```C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
+```java
+C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
@@ -818,7 +819,7 @@ S: Link: <http://example.com/ROs/ro1/>; rel="up"
 
 Note that since an annotation body is always an RDF graph, content negotiation is allowed. If you do content negotiation in the first request, you will be redirected to a format-specific resource.
 
-```
+```java
 C: GET /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Accept: application/rdf+xml
@@ -830,7 +831,7 @@ S: Link: <http://example.com/ROs/ro1/>; rel="up"
 ```
 === Remove an annotation ===
 Removing an annotation does not remove the annotation body, even if it is an internal resource. For this reason, note that the annotation URI must be used, not the annotation body URI.
-```
+```java
 C: DELETE /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -961,7 +962,7 @@ S: Link: <https://sandbox/rodl/ROs/ro1/myfolder/file1.txt>; rel="http://www.open
 </pre>
 === Delete a resource from a folder ===
 Deleting a resource from a folder means to de-aggregate it from the folder and leave the resource intact, and is analogous to deleting a resource proxy from a Research Object.
-```
+```java
 C: DELETE /ROs/ro_id/.ro/myfolder/entries/4 HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
@@ -1018,7 +1019,7 @@ The RO API service description is an RDF file that contains URI templates for ac
 
 Example:
 <pre>
-```
+```java
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
