@@ -30,3 +30,36 @@ The first and second requests can be combined into one if the client does not in
 The second API functionality is a facility for retrieving the evolution provenance. The client may send a request with a research object URI as a query parameter and the service will return an RDF graph with selected information about the research object in question, its copies and the research object that it itself was copied from. Note that typically this information can equally be achieved with a series of SPARQL queries to the ROSR service hosting the research object.
 
 The service is based on the research object evolution model.
+== API Usage==
+<sub> :exclamation: '''URIs here are all examples - not fixed by API'''</sub>
+
+<sub> :warning: '''Piotr'''</sub>
+<pre>At this moment I would suggest that the URIs for all types of ROs have the same format and leave introducing special URI forms for a second step.</pre>
+
+If a client wants to create a copy of an RO (i.e. a snapshot), the steps are:
+
+#Retrieve the evolution service document and find the links to copy and finalize resources
+#Create a new copy job and wait until it finishes
+#Modify the copy in any way, i.e. delete temporary or private resources.
+#Create a new finalize job and wait until it finishes
+
+To check the evolution provenance of an RO, the steps are:
+
+#Perform a GET or HEAD operation to the RO to find the link to evolution information resource
+#Retrieve the evolution provenance information using the link provided
+
+===Retrieve the service document===
+The client retrieves the service document to learn the URI templates for the resources.
+```
+C: GET http://example.com/evo/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix evo: <http://purl.org/ro/service/evolution/> .
+S:
+S: . evo:copy "http://example.com/evo/copy/" ;
+S:    evo:finalize "http://example.com/evo/finalize/" ;
+S:    evo:info "http://example.com/evo/info{?ro}" .
+```
