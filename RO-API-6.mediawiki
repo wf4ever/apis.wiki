@@ -687,4 +687,21 @@ S:     <ao:body rdf:resource="http://example.com/external.txt" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
-:white_check_mark: '''Example in Java'''
+<sub>:white_check_mark: '''Example in Java'''</sub>
+The next code shows how to do a request in Java:
+```java
+PostMethod method = new PostMethod(roID);    
+method.addRequestHeader("token", Constants.authToken);
+method.addRequestHeader("Content-Type", "application/rdf+xml");
+method.addRequestHeader("Slug", Constants.slug);
+method.addRequestHeader("Link", "<"+roID+">; rel=\"http://purl.org/ao/annotatesResource\"");
+
+String body = "<?xml version=\"1.0\"?>"+
+                    "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns:prov=\"http://www.w3.org/ns/prov#\">"+
+                    "<rdf:Description rdf:about=\""+roID+"\">"+
+                    "<prov:wasDerivedFrom rdf:resource=\""+t2flowURI+"\" />"+
+                    "</rdf:Description>"+
+                    "</rdf:RDF>";
+method.setRequestEntity(new StringRequestEntity(body));
+client.executeMethod(method);
+```
