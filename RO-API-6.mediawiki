@@ -959,7 +959,7 @@ S: Location: https://sandbox/rodl/ROs/ro1/.ro/myfolder/entries/4
 S: Link: <https://sandbox/rodl/ROs/ro1/myfolder/file1.txt>; rel="http://www.openarchives.org/ore/terms/proxyFor"
 ```
 </pre>
-=== Delete a resource from a folder ==
+=== Delete a resource from a folder ===
 Deleting a resource from a folder means to de-aggregate it from the folder and leave the resource intact, and is analogous to deleting a resource proxy from a Research Object.
 ```
 C: DELETE /ROs/ro_id/.ro/myfolder/entries/4 HTTP/1.1
