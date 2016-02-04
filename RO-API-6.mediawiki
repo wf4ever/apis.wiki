@@ -2,9 +2,8 @@ __TOC__
 == API function overview ==
 
 <blockquote>
-<sub>:warning:'''The API name has been changed'''</sub>
-
-<sub>The API name has changed from Research Object Storage and Retrieval API (ROSR API) to Research Object API (RO API).</sub>
+<sub>:warning:'''The API name has been changed'''
+The API name has changed from Research Object Storage and Retrieval API (ROSR API) to Research Object API (RO API).</sub>
 </blockquote>
 
 The Research Object API allows:
