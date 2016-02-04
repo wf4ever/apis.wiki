@@ -126,7 +126,7 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "15"
 S: }
 ```
-<pre>
+</pre>
 
 It's possible to upload to a server an existing RO. Once server receives a zip with an existing RO, server unpacks and processes the given artifact in a background process  in a few simple steps:
 
@@ -136,7 +136,8 @@ It's possible to upload to a server an existing RO. Once server receives a zip w
 1. If there is anything else in the zip which was not aggregated, log it but don't return error.
 
 User receives link to the operation status object as a server response. Status object contains information about process status, the final uri of processed RO and possible error messages if an error occurred. Status object knows how many resources were submitted and how many of them were already processed by server.
-```java
+<pre>
+```HTTP
 C: POST /zip/upload HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/zip
@@ -157,8 +158,10 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "3"
 S: }
 ```
+</pre>
 Get a job status (running).
-```java
+<pre>
+```HTTP
 C: GET http://example.com/zip/upload/12345 HTTP/1.1
 C: Accept: application/json
 
@@ -172,8 +175,10 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "10"
 S: }
 ```
+</pre>
 Get a copy job status (finished).
-```java
+<pre>
+```HTTP
 C: GET http://example.com/zip/upload/12345 HTTP/1.1
 C: Accept: application/json
 
@@ -187,6 +192,7 @@ S:   "submitted_resources": "15",
 S:   "processed_resources": "15"
 S: }
 ```
+</pre>
 === Get a Research Object ===
 What do you get when you ask for an RO? This implementation is related to the page ??RO dereferencing:
 
