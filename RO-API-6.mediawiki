@@ -235,7 +235,8 @@ What do you get when you ask for an RO? This implementation is related to the pa
 Links to all 3 formats available are included as link headers or HTML links described in the ?RO dereferencing.
 
 This example assumes retrieving the RO metadata, i.e. the manifest.
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Accept: text/turtle
@@ -256,8 +257,10 @@ S:
 S: <http://example.com/ROs/ro_id/.ro/manifest.rdf> a <http://purl.org/wf4ever/ro#Manifest> ;
 (...)
 ```
+</pre>
 This example assumes retrieving a zip file.
-```java
+<pre>
+```HTTP
 C: GET /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Accept: application/zip
@@ -277,14 +280,17 @@ S: Content-Length: ...
 S:
 S: (content here)
 ```
+</pre>
 === Delete a Research Object ===
-```java
+<pre>
+```HTTP
 C: DELETE /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
 ```
+</pre>
 === Aggregate a resource ===
 Each resource aggregated in the research object has an associated proxy. Proxies are references to the resource in the context of the research object and in the case of external resources, their representations in the RO API. The structure of a proxy is described by ORE.
 
@@ -309,6 +315,7 @@ Resources are aggregated in the following ways:
 The example below demonstrates aggregating an external resource. The URI of the external resource is given in the supplied proxy description. The content type <code>application/vnd.wf4ever.proxy</code> signals to the RO service that a new proxy is being created.
 
 A <code>application/vnd.wf4ever.proxy</code> entity is an RDF/XML expression that describes just one <code>ore:Proxy</code> resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one <code>ore:Proxy</code> resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
+<pre>
 ```xml
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
@@ -340,8 +347,10 @@ S:    <ore:proxyFor rdf:resource="http://external.example.com/resource.uri" />
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+</pre>
 The example below demonstrates adding a proxy for an internal resource, and then putting the new resource content at the server-indicated URI. The RO-internal name for the new resource is indicated using a <code>Slug: header</code> (following AtomPub). The supplied entity body is a Proxy description from which the proxyFor property is omitted.
-```xml
+<pre>
+```HTTP
 C: POST /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.proxy
@@ -400,8 +409,10 @@ S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+</pre>
 The example below demonstrates the short-cut mechanism aggregating an internal resource by simply posting its content to the RO. The <code>Slug: header</code> is used to indicate the desired path within the RO. The server responds with the proxy description.
-```xml
+<pre>
+```HTTP
 C: POST /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -435,13 +446,15 @@ S:    <rdf:type rdf:resource="http://purl.org/wf4ever/ro#Resource"/>
 S:  </rdf:Description>
 S: </rdf:RDF>
 ```
+</pre>
 === Update an aggregated resource ===
 The example below demonstrates updating an internal resource. Updating external resources is out of control of the service.
 
 Clients may use the proxy URI or, for internal resources, the resource URI.
 
 Trying to create new content in this way or trying to update the manifest will result in <code>403 Forbidden.</code>
-```java
+<pre>
+```HTTP
 C: PUT /ROs/ro1/.ro/proxies/d953d020-becc-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -463,6 +476,7 @@ C: Lorem ipsum dolor sit amet
 
 S: HTTP/1.1 200 OK
 ```
+</pre>
 When a resource that is RO metadata is modified, different formats can be used by means of content negotiation. For updating such resources, the clients may use either resource URIs or the format-specific URIs. Responses for '''PUT''':
 
 {|class="wikitable" style="text-align: center; "
