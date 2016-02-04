@@ -1,8 +1,3 @@
-<pre style="color: red">Text is '''preformatted''' 
-with a style and 
-''markups'' '''''cannot''''' be done
-</pre>
-
 __TOC__
 == API function overview ==
 <sub>:warning:'''The API name has been changed'''</sub>
