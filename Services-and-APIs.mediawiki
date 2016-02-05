@@ -28,7 +28,7 @@ This page collects together links to the various API descriptions.
 *Source: https://github.com/wf4ever/workflow-runner
 
 ==Checklist ==
-*API: [[RO checklist evaluation API (wiki page)|RO checklist evaluation API (wiki page)]]
+*API: [[RO checklist evaluation API (wiki page)|RO checklist evaluation API]](wiki page)
 *Service: http://sandbox.wf4ever-project.org/roevaluate/
 *Code: https://github.com/wf4ever/ro-manager/blob/master/src/roweb/
 
