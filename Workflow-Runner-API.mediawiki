@@ -1,11 +1,12 @@
 {|cellpadding="2"
-!width="50"|Name
-!width="225"|Effect
-!width="225"|Games Found In
+!width="50"|Property
+!width="50"|Type
+!width="225"|Superclass
+!width="225"|Description
 |-
-|Poké Ball || Regular Poké Ball || All Versions
+|None || runner:WorkflowRun || wf4ever:WorkflowResearchObject || A research object that represents a particular workflow run
 |-
-|Great Ball || Better than a Poké Ball || All Versions
+| runner:workflow || runner:Workflow || wfdesc:Workflow || (Required) The main workflow to run, such as uploaded on RO creation
 |}
 __TOC__
 <blockquote>
