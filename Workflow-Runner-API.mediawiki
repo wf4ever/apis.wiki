@@ -393,3 +393,10 @@ The returned URI list MUST include one and only one of these URIs:
 |-
 |http://purl.org/wf4ever/runner#Archived|| Archived ||The workflow runner service has finished post-run processing (the RO is now considered an roevo:ArchivedRO)
 |}
+The service might also include other, third-party specific URIs, like http://api.example.com/status/StartingCloudInstance.
+
+The service might not support all of the above status types, but MUST support <code>Initialized, Running </code>and <code>Archived</code>.
+
+The service MAY do its own state transitions, like <code>Initialized</code> to <code>Ready</code> or <code>Finished</code> to <code>Archived</code>, but SHOULD NOT start the workflow as <code>Running</code> unless the client has requested <code>Queued</code> or <code>Running</code>. (See below).
+
+The state Archived means that the Research Object has a complete view of the workflow run. Until the workflow run is in this state, requests for resources such as outputs, the manifest and provenance MAY give incomplete results or <code>404 Not Found</code>. The workflow service SHOULD automatically transition from <code>Finished to Archived</code>, but SHOULD NOT do this transition from failure states such <code>Failed</code> or <code>Cancelled</code>.
