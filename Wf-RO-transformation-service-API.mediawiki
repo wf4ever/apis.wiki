@@ -2,7 +2,7 @@ __TOC__
 
 <blockquote>
 <sub> :white_check_mark: '''Info''' </sub><br/>
-The service is running at http://sandbox.wf4ever-project.org/wf-ro/jobs/ <br/>
-*Reference implementation server: https://github.com/wf4ever/wf-ro <br/>
-*Reference implementation client: https://github.com/wf4ever/wf-ro-client <br/>
+<sub>The service is running at http://sandbox.wf4ever-project.org/wf-ro/jobs/ <br/> </sub>
+<sub>*Reference implementation server: https://github.com/wf4ever/wf-ro <br/></sub>
+<sub>*Reference implementation client: https://github.com/wf4ever/wf-ro-client <br/></sub>
 </blockquote>
