@@ -155,3 +155,36 @@ The service SHOULD return <code>400 Bad Request</code> if more than one URI was 
 <sub> :warning: Clients MUST ensure that the submitted URI is encoded according to RFC 3986, for instance http://example.net/fred%20and%20me/ rather than http://example.net/fred and me/.</sub> <br/>
 <sub>Servers MAY use the submitted URI as a basis for constructing the returned URL, but MUST then ensure that it is likewise properly escaped.</sub><br/>
 </blockquote>
+
+===Retrieve runs in workspace===
+ The list of server runs is represented as a RODL workspace, where each RO represents a run.
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/ HTTP/1.1
+C: Accept: text/uri-list
+C: Authorization: Bearer h480djs93hd8
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/uri-list
+S: 
+S: http://example.com/runner/default/1/
+S: http://example.com/runner/default/2/
+S: http://example.com/runner/default/4/
+```
+</pre>
+Each URI returned, if any, SHOULD point to a ''research object'' representing a workflow run.
+
+===Submit new run to workspace===
+Creating a new run is similar to [[RO API 6|creating a new research object]], but requires the content-type <code>text/uri-list</code> to include the URL for the workflow definition to run.
+<pre>
+```HTTP
+C: POST http://example.com/runner/default/ HTTP/1.1
+C: Content-Type: text/uri-list
+C: Content-Length: ...
+C: Slug: 1337
+C: Authorization: Bearer h480djs93hd8C: C: http://example.net/workflow.t2flow
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.com/runner/default/1337/
+```
+<pre>
