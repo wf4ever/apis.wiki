@@ -633,3 +633,11 @@ S: <3> a ro:Resource .
 <sub> :warning: '''Name of nested outputs'''</sub><br/>
 <sub>This specification does not put any requirements on the file names of nested output entry names (beyond them being unique within the folder). Server implementations might however have particular naming schemes such as increasing integers with gaps, including gaps for missing values.</sub><br/>
 </blockquote>
+=== Retrieving the provenance===
+%% To be done (also a folder - but with annotation to wfprov)
+
+===Retrieving the working directory===
+%% To be done, folder
+
+===Retrieving the logs===
+%% To be done, folder - some standards for stdout/stderr
