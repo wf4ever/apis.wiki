@@ -404,3 +404,31 @@ The state Archived means that the Research Object has a complete view of the wor
 <blockquote>
 <sub> :warning: '''Should Archived be an additional state, to keep the final state of Finished, Cancelled or Failed?'''</sub>
 </blockquote>
+===Changing the workflow status===
+The client can request a desired state transitions by PUT-ing to the status resource:
+<pre>
+```HTTP
+C: PUT http://example.com/runner/default/1337/status HTTP/1.1
+C: Content-Type: text/uri-list
+C:
+C: http://purl.org/wf4ever/runner#Running
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/uri-list
+S:
+S: http://purl.org/wf4ever/runner#Queued
+```
+</pre>
+The client MUST include one and only one of the above listed Workflow Runner statuses, but MAY also include third-party statuses.
+
+The service SHOULD ignore third-party statuses it does not support them. The service MAY throw errors if it understands the third party, but refuses to fulfill the request.
+
+The service MUST return the current status, which MAY be different from the requested status (as in the above example).
+
+The service MAY respond with <code>202 Accepted</code> if transitioning to the new state is not be immediate, for instance if it takes a while to cancel a workflow run. (Note however that the state Queued is intended for the state transition to <code>Running</code>).
+
+If the state transition is not valid according to the current state, like from Failed to Finished, the service MUST fail with <code>409 Conflict</code>.
+
+If the client requests change to a state that is not supported by the service, like Cancelled, the service SHOULD fail with <code>501 Not Implemented</code>. Alternatively, the service MAY change the status to a similar status (like Finished instead of Cancelled) and return <code>200 OK</code>.
+
+The service MUST support the following state transitions:
