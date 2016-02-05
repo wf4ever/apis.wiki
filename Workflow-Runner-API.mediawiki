@@ -1,25 +1,3 @@
-{|cellpadding="2"
-!width="50"|Property
-!width="50"|Type
-!width="225"|Superclass
-!width="225"|Description
-|-
-|None||runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
-|-
-|runner:workflow||runner:Workflow||wfdesc:Workflow||(Required)The main workflow to run,such as uploaded on RO creation
-|-
-|runner:status||runner:Status||ro:Resource||(Required)The status of the workflow, such as 'Running' or 'Finished'
-|-
-|runner:inputs||runner:Inputs||ro:Folder||List of required workflow inputs, if any
-|-
-| runner:outputs|| runner:Outputs|| ro:Folder||List of (expected or actual) workflow outputs, if any
-|-
-| runner:logs|| runner:Logs|| ro:Folder||List of logs, such as stdout, if any
-|-
-| runner:provenance|| runner:Provenance|| ro:Folder||List of provenance related resources, if any
-|-
-| runner:workingDirectory|| runner:WorkingDirectory|| ro:Folder||List of working directory and its files, if any
-|}
 __TOC__
 <blockquote>
 <sub> :white_check_mark: '''Status''' </sub> <br/>
@@ -282,22 +260,22 @@ Supported properties and types:
 {|cellpadding="2"
 !width="50"|Property
 !width="50"|Type
-!width="50"| Superclass
-!width="255"| Description 
+!width="225"|Superclass
+!width="225"|Description
 |-
-| None||runner:WorkflowRun|| wf4ever:WorkflowResearchObject|| A research object that represents a particular workflow run
+|None||runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
 |-
-| runner:workflow|| runner:Workflow|| wfdesc:Workflow|| (Required) The main workflow to run, such as uploaded on RO creation
+|runner:workflow||runner:Workflow||wfdesc:Workflow||(Required)The main workflow to run,such as uploaded on RO creation
 |-
-| runner:status|| runner:Status|| ro:Resource|| (Required) The status of the workflow, such as 'Running' or 'Finished'
+|runner:status||runner:Status||ro:Resource||(Required)The status of the workflow, such as 'Running' or 'Finished'
 |-
-| runner:inputs|| runner:Inputs|| ro:Folder|| List of required workflow inputs, if any
+|runner:inputs||runner:Inputs||ro:Folder||List of required workflow inputs, if any
 |-
-| runner:outputs|| runner:Outputs|| ro:Folder|| List of (expected or actual) workflow outputs, if any
+|runner:outputs||runner:Outputs||ro:Folder||List of (expected or actual) workflow outputs, if any
 |-
-| runner:logs|| runner:Logs|| ro:Folder|| List of logs, such as stdout, if any
+|runner:logs||runner:Logs||ro:Folder||List of logs, such as stdout, if any
 |-
-| runner:provenance|| runner:Provenance|| ro:Folder|| List of provenance related resources, if any
+|runner:provenance||runner:Provenance||ro:Folder||List of provenance related resources, if any
 |-
-| runner:workingDirectory|| runner:WorkingDirectory|| ro:Folder|| List of working directory and its files, if any
+|runner:workingDirectory||runner:WorkingDirectory||ro:Folder||List of working directory and its files, if any
 |}
