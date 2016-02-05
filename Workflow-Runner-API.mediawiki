@@ -279,3 +279,44 @@ Supported properties and types:
 |-
 |runner:workingDirectory||runner:WorkingDirectory||ro:Folder||List of working directory and its files, if any
 |}
+Each of these properties are subproperties of <code>ore:aggregates</code> and have domain <code>runner:WorkflowRun</code>
+
+See resources below for details of each type.
+
+===Retrieving the workflow===
+Retrieving the resource indicated with runner:workflow in the manifest SHOULD return the workflow definition originally posted.
+<pre>
+```XML
+C: GET http://example.com/runner/default/1337/workflow HTTP/1.1
+
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/vnd.taverna.t2flow+xml
+S:
+S: <?xml version="1.0">
+...
+```
+</pre>
+The service MAY return the workflow definition directly (as in the example above), or MAY redirect with <code>303 See Other</code> to the URI originally submitted when creating the RO.
+
+The service MAY support replacing the workflow definition with PUT, but this is not covered by this specification, as it has ramifications for the other resources of the research object.
+
+===Retrieving the workflow description===
+The manifest SHOULD include an annotation on the native <code>runner:Workflow</code> to provide a <code>wfdesc:Workflow</code> description of the workflow structure:
+<pre>
+```HTTP
+@prefix ao: <http://purl.org/ao/> .
+<> a runner:WorkflowRun, ro:ResearchObject, wf4ever:WorkflowResearchObject ;
+    ore:aggregates <workflow>, <status>, :wfdesc, <workflow.wfdesc> ;
+    runner:workflow <workflow> ;
+
+<workflow> a runner:Workflow, ro:Resource .
+
+<workflow.wfdesc> a ro:Resource .
+
+:wfdesc a ao:Annotation ;
+    ao:topic wfdesc:Workflow ;
+    ao:annotatesResource <workflow> ;
+    ao:body <workflow.wfdesc> .
+```
+</pre>
