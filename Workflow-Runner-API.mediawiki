@@ -13,3 +13,38 @@ Different workflow systems have different ways of running a workflow. For instan
 At its heart, this API mirrors the RODL API, but the ROs exposed by this service each represent a particular workflow run, structured to show inputs, outputs, console logs, provenance and annotations containing wfprov and wfdesc mappings. Thus it intends to be possible to use existing RODL compatible tools with this service, for instance adding from the RO command line tool, browsing with the Portal or transforming to wfdesc using the Workflow Transformer service.
 
 [[https://raw.githubusercontent.com/wf4ever/apis/859bd628c581392882601ee601f3bf221df5b91f/Figures/wikiplan.jpg]]
+
+==API usage==
+
+Accessing the root of the service, in this specification exemplified as http://example.com/runner, SHOULD redirect to a default server runs resource. From here the client may either:
+
+*POST a new workflow run, providing as a minimum the workflow definition
+*GET a list of existing workflow runs
+*DELETE existing workflow runs
+Navigating the workflow runs would allow inspection of workflow status, outputs and other resources exposed by the underlying workflow server.
+
+A client may also create a new run by uploading a workflow definition, provide inputs and initiate running the workflow.
+
+See the Resources and formats below for details.
+
+==Link relations==
+
+Resources are located using specific properties in the RO manifest for the workflow run.
+
+Property Description
+<code>runner:workflow</code> Used in the workflow run description to link the workflow run with the main 
+workflow to run, such as uploaded on RO creation. It is a subproperty of 
+<code>ore:aggregates</code>.
+<code>runner</code>:inputs Used in the workflow run description to link the workflow run with the list 
+of required workflow inputs, if any. It is a subproperty of <code>ore:aggregates</code>.
+<code>runner:outputs</code> Used in the workflow run description to link the workflow run with the list 
+of (expected or actual) workflow outputs, if any. It is a subproperty of 
+<code>ore:aggregates</code>.
+<code>runner:logs</code> Used in the workflow run description to link the workflow run with the list 
+of logs, such as stdout, if any. It is a subproperty of <code>ore:aggregates</code>.
+<code>runner:provenance</code> Used in the workflow run description to link the workflow run with the list 
+of provenance related resources, if any. It is a subproperty of 
+<code>ore:aggregates</code>.
+<code>runner:workingDirectory</code> Used in the workflow run description to link the workflow run with the list 
+of working directory and its files, if any. It is a subproperty of 
+<code>ore:aggregates</code>.
