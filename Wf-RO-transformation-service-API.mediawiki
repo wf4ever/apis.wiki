@@ -188,3 +188,12 @@ S:   "reason": "It didn't work today"
 S: }
 ```
 </pre>
+=== Cancel a job===
+The service MAY support canceling a running job by sending a DELETE request.
+<pre>
+```HTTP
+DELETE http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+
+204 No content
+```
+</pre>
