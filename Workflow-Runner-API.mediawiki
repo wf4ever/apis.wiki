@@ -372,3 +372,24 @@ S: http://purl.org/wf4ever/runner#Initialized
 ```
 </pre>
 The returned URI list MUST include one and only one of these URIs:
+{|cellpadding="1"
+!width="225"|URI
+!width="50"|Label
+!width="225"|Description
+|-
+|http://purl.org/wf4ever/runner#Initialized|| Initialized ||The research object has been created (the RO is considered an roevo:LiveRO)
+|-
+|http://purl.org/wf4ever/runner#Ready|| Ready ||All required inputs and resources are provided, the workflow is ready to run (ie. the RO is an wfdesc:WorkflowInstance)
+|-
+|http://purl.org/wf4ever/runner#Queued|| Queued ||The workflow is in the queue, waiting to be run by the underlying workflow server
+|-
+|http://purl.org/wf4ever/runner#Running|| Running ||The workflow is actively running on the workflow server
+|-
+|http://purl.org/wf4ever/runner#Failed|| Failed ||The workflow could not run, or failed while running
+|-
+|http://purl.org/wf4ever/runner#Finished|| Finished ||The workflow completed running
+|-
+|http://purl.org/wf4ever/runner#Cancelled|| Cancelled ||The workflow run was cancelled, for instance by the client or by a server time out
+|-
+|http://purl.org/wf4ever/runner#Archived|| Archived ||The workflow runner service has finished post-run processing (the RO is now considered an roevo:ArchivedRO)
+|}
