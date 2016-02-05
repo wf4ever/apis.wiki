@@ -350,7 +350,7 @@ S: </rdf:RDF>
 </pre>
 The example below demonstrates adding a proxy for an internal resource, and then putting the new resource content at the server-indicated URI. The RO-internal name for the new resource is indicated using a <code>Slug: header</code> (following AtomPub). The supplied entity body is a Proxy description from which the proxyFor property is omitted.
 <pre>
-```HTTP
+```XML
 C: POST /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.proxy
@@ -412,7 +412,7 @@ S: </rdf:RDF>
 </pre>
 The example below demonstrates the short-cut mechanism aggregating an internal resource by simply posting its content to the RO. The <code>Slug: header</code> is used to indicate the desired path within the RO. The server responds with the proxy description.
 <pre>
-```HTTP
+```XML
 C: POST /ROs/ro_id/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: text/plain
@@ -654,7 +654,7 @@ Resources are annotated in the following ways:
 
 The example below demonstrates annotating a resource <code>foo/bar.txt</code> using an external annotation body.
 <pre>
-```HTTP
+```XML
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.annotation
@@ -694,7 +694,7 @@ S: </rdf:RDF>
 </pre>
 The example below demonstrates annotating the same resource using an internal annotation body that will be created as <code>"foo/ann.ttl".</code> Note that the proxy URI for the annotation body is not returned, even though it is created. In this example, the primary operation is POSTing the annotation body to the RO, which causes it to be aggregated, but the <code>Link: header</code> causes the annotation stub to be created that adds this to the set of annotations for the RO.
 <pre>
-```HTTP
+```XML
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Link: <http://example.com/ROs/ro_id/foo/bar.txt>; rel="http://purl.org/ao/annotatesResource"
 C: Slug: foo/ann.ttl
@@ -757,7 +757,7 @@ client.executeMethod(method);
 </pre>
 The example below demonstrates adding an annotation body and then creating the annotation. Note that the use of the resource URI is recommended over using the proxy URI.
 <pre>
-```HTTP
+```XML
 C: POST http://example.com/ROs/ro_id/ HTTP/1.1
 C: Content-Type: text/turtle
 C: Slug: foo/ann.ttl
@@ -826,7 +826,7 @@ S: </rdf:RDF>
 === Update an annotation ===
 The example below demonstrates updating an existing annotation. Trying to create a new annotation in this way will result in <code>403 Forbidden.</code>
 <pre>
-```HTTP
+```XML
 C: PUT /ROs/ro_id/.ro/annotations/4a00dc90-c02c-11e1-afa7-0800200c9a66 HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.annotation
@@ -904,7 +904,7 @@ A folder will have its proxy created, as any RO resource.
 
 The first folder created in the RO becomes the rootFolder of the RO. If it's deleted, then the next one that is created becomes the new root folder.
 <pre>
-```HTTP
+```XML
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.folder
@@ -986,7 +986,7 @@ A resource can be added to a folder only if it is already aggregated by the RO. 
 
 The <code>ore:proxyFor</code> is mandatory. The <code>ro:entryName</code> is optional, and server SHOULD generate it arbitrarily if missing.
 <pre>
-```HTTP
+```XML
 C: POST /ROs/ro1/myfolder/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.folderentry
@@ -1112,7 +1112,7 @@ The <code>ore:Proxy</code> resource type is part of the ORE aggregation structur
 
 Example:
 <pre>
-```HTTP
+```XML
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
@@ -1131,7 +1131,7 @@ The annotation gets stored in the manifest as <code>ro:AggregatedAnnotation</cod
 
 Example:
 <pre>
-```HTTP
+```XML
 <rdf:RDF
   xmlns:ro="http://purl.org/wf4ever/ro#"
   xmlns:ao="http://purl.org/ao/"
@@ -1151,7 +1151,7 @@ A <code>application/vnd.wf4ever.folder</code> entity contains an RDF/XML express
 
 Example:
 <pre>
-```HTTP
+```XML
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:ro="http://purl.org/wf4ever/ro#"
@@ -1175,7 +1175,7 @@ A <code>application/vnd.wf4ever.folderentry</code> entity contains an RDF/XML ex
 
 Example:
 <pre>
-```HTTP
+```XML
 <rdf:RDF
   xmlns:ore="http://www.openarchives.org/ore/terms/"
   xmlns:ro="http://purl.org/wf4ever/ro#"
