@@ -501,7 +501,7 @@ S: HTTP/1.1 204 No Content
 
 The service MAY respond with <code>415 Unsupported Media Type</code> if the content type is not supported, for instance because it requires an input to be a URI or a file, as shown below.
 
-The client MAY attempt to change the state to Ready to see if the inputs provided are sufficient to run the workflow.
+The client MAY attempt to [[Workflow Runner API|change the state]] to Ready to see if the inputs provided are sufficient to run the workflow.
 
 =====Input from an URI=====
 The client MAY provide input to be retrieved from an URI:
@@ -513,5 +513,119 @@ C:
 C: http://example.org/external.txt
 
 S: HTTP/1.1 204 No Content
+```
+</pre>
+The service SHOULD respond with a <code>415 Unsupported Media Type</code> if it does not support input from an URI (that is the URL would be interpreted as a literal by the workflow system).
+
+The service SHOULD respond with a <code>400 Bad Request</code> if the URI given is not valid or not supported, for instance ftp://example.com/file.txt.
+
+=====Input from a file=====
+The client MAY provide input to be retrieved from a file uploaded to the working directory (See below):
+<pre>
+```HTTP
+C: PUT http://example.com/runner/default/1337/inputs/in1
+C: Content-Type: text/uri-list
+C:
+C: http://example.com/runner/default/1337/workingDirectory/uploaded.txt
+
+S: HTTP/1.1 204 No Content
+```
+</pre>
+The service MAY in this case recognize the prefix for the working directory as given by <code>runner:workingDirectory</code> in the manifest, and replace the URL with the the relative file path <code>uploaded.txt</code> when running the workflow.
+
+The client is not required to have already uploaded the file, for instance this file could be written by the workflow itself or by the client at a later stage. However the service MAY in this case refuse to run the workflow if it does not support this feature.
+
+===Retrieving the outputs===
+Outputs are shown as a folder structure, similar to inputs, by following the <code>runner:outputs</code> link in the manifest.
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/1337/outputs HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner/default/1337/outputs/
+
+C: GET http://example.com/runner/default/1337/outputs/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix ro: <http://purl.org/wf4ever/ro#> .
+S: # ..
+S: <> a ro:Folder, runner:Outputs;
+S:     ore:aggregates <out1>, <out2> .
+S: :out1 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <out1> ;
+S:     ro:entryName "out1" .
+S: :out2 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <out2> ;
+S:     ro:entryName "out2" .
+S: <out1> a ro:Resource .
+S: <out2> a ro:Folder ;
+S:     ore:isDescribedBy <out2/> .
+```
+</pre>
+The service MAY show expected output resources before the workflow has been in state <code>Running</code>, but attempting to resolve any of the resources at that stage SHOULD give a <code>404 Not Found</code>.
+
+If the service does not support expected outputs, it SHOULD give a <code>404 Not Found</code> on attempt to resolve the <code>runner:Outputs</code> folder, as indicating an empty folder would wrongly suggest that the workflow is predicted to have no outputs.
+
+As for inputs, outputs MAY be nested. The extent of the nesting might not be known at the <code>Initialized</code> state, so an output previously indicated as a <code>ro:Resource</code> might be a <code>ro:Folder</code> at the time the workflow is <code>Finished</code> or <code>Archived</code>.
+
+The service MAY expose outputs before the workflow has reached the <code>Finished</code> state, for instance if the workflow engine provides partial outputs before completion, or some outputs were produced even though the workflow was <code>Cancelled</code>.
+
+The client can retrieve outputs by following the links:
+
+C: GET http://example.com/runner/default/1337/outputs/out1 HTTP/1.1
+<pre>
+```HTTP
+S: HTTP/1.1 200 OK
+S: Content-Type: text/plain
+S:
+S: The result is here
+```
+</pre>
+If the service do not know the correct content type of the output, it SHOULD fail over to <code>text/plain</code>; <code>charset="utf-8"</code> or <code>application/octet-stream</code> accordingly.
+
+====Error outputs====
+Some workflow systems can indicate a (partial) error on a particular output. For instance, <code>out1</code> might be produced fine, while <code>out2</code> contains an error rather than a value. It is currently out of scope of this specification how to indicate such errors to clients of the Workflow Runner, but it is recommended to use a custom media type in the response, like <code>application/vnd.wf4ever.runner.error</code>, rather than a HTTP error.
+
+====Nested outputs====
+Retrieving a nested output yields another folder:
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/1337/outputs/out2 HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner/default/1337/outputs/out2/
+
+C: GET http://example.com/runner/default/1337/outputs/out2/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix ro: <http://purl.org/wf4ever/ro#> .
+S: # ..
+S: <> a ro:Folder ;
+S:     ore:aggregates <1>, <2>, <3> .
+S: :1 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <1> ;
+S:     ro:entryName "1" .
+S: :2 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <2> ;
+S:     ro:entryName "2" .
+S: :3 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <3> ;
+S:     ro:entryName "3" .
+S: <1> a ro:Resource .
+S: <2> a ro:Resource .
+S: <3> a ro:Resource .
 ```
 </pre>
