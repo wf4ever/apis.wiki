@@ -96,3 +96,95 @@ try{
       }
 ```
 </pre>
+
+===Check job status: GET /jobs/{id}===
+The job status may be retrieved with a GET request to the job URI.
+
+====Job running====
+<pre>
+```HTTP
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "resource": "http://www.example.com/workflow.t2flow",
+S:   "format": "application/vnd.taverna.t2flow+xml",
+S:   "ro": "http://www.example.org/rodl/ROs/someRO/",
+S:   "extract": {
+S:       "main": "http://www.example.org/rodl/ROs/someRO/workflows/main/",
+S:       "scripts": "http://www.example.org/rodl/ROs/someRO/config/scripts/"
+C:   },
+S:   "status": "running"
+S: }
+```
+</pre>
+====Job finished====
+When the job has finished, the resources added or a reason for the jobs' failure is indicated:
+<pre>
+```HTTP
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "resource": "http://www.example.com/workflow.t2flow",
+S:   "format": "application/vnd.taverna.t2flow+xml",
+S:   "ro": "http://www.example.org/rodl/ROs/someRO/",
+S:   "extract": {
+S:       "main": "http://www.example.org/rodl/ROs/someRO/workflows/main/",
+S:       "scripts": "http://www.example.org/rodl/ROs/someRO/config/scripts/"
+C:   },
+S:   "status": "done",
+S:   "added": [
+S:       "http://www.example.org/rodl/ROs/someRO/workflows/main/workflow.wfbundle",
+S:       "http://www.example.org/rodl/ROs/someRO/config/scripts/ascript.txt", 
+S:       "http://www.example.org/rodl/ROs/someRO/config/scripts/anotherscript.txt"
+S:   ]
+S: }
+```
+</pre>
+When the job has finished, the service may provide its status for an arbitrary amount time, large enough to allow clients to check that the job has finished. Retrieving the job status after that time will result in 404 Not Found.
+
+====Invalid resource====
+If the workflow resource is not valid, e.g. can't be found or not a supported workflow definition, the status is <code>invalid_resource:</code>
+<pre>
+```HTTP
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "resource": "http://www.example.com/non-existing-workflow.t2flow",
+S:   "format": "application/vnd.taverna.t2flow+xml",
+S:   "ro": "http://www.example.org/rodl/ROs/someRO/",
+S:   "status": "invalid_resource",
+S:   "reason": "Can't read the workflow: 404 Not Found"
+S: }
+```
+</pre>
+====Job failed====
+If the job failed, the status is <code>runtime_error</code> and reason shows the error message.
+<pre>
+```HTTP
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S:
+S: {
+S:   "resource": "http://www.example.com/workflow.t2flow",
+S:   "format": "application/vnd.taverna.t2flow+xml",
+S:   "ro": "http://www.example.org/rodl/ROs/someRO/",
+S:   "status": "runtime_error",
+S:   "reason": "It didn't work today"
+S: }
+```
+</pre>
