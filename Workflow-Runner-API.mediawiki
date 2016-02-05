@@ -267,10 +267,10 @@ The manifest MUST include Workflow Runner specific extensions to indicate the co
 </pre>
 Supported properties and types:
 {|cellpadding="2"
-!width="10"|Property
-!width="10"|Type
-!width="10"| Superclass
-!width="55"| Description 
+!width="50"|Property
+!width="50"|Type
+!width="50"| Superclass
+!width="255"| Description 
 |-
 | None||runner:WorkflowRun|| wf4ever:WorkflowResearchObject|| A research object that represents a particular workflow run
 |-
