@@ -320,3 +320,17 @@ The manifest SHOULD include an annotation on the native <code>runner:Workflow</c
     ao:body <workflow.wfdesc> .
 ```
 </pre>
+<blockquote>
+<sub> :white_check_mark: '''The Research Object model intends to move from using AO to the unified Open Annotation Model, where the above annotation is better rendered as:</sub>
+</blockquote>
+<pre>
+```HTTP
+@prefix oa: <http://www.w3.org/ns/openannotation/core/> .
+@prefix oax: <http://www.w3.org/ns/openannotation/extension/> .
+
+:wfdesc a oa:Annotation ;
+    oax:hasSemanticTag wfdesc:Workflow ;
+    oa:hasBody <workflow.wfdesc> ;
+    oa:hasTarget <workflow> .
+```
+</pre>
