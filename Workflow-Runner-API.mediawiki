@@ -156,6 +156,7 @@ The service SHOULD return <code>400 Bad Request</code> if more than one URI was 
 <sub>Servers MAY use the submitted URI as a basis for constructing the returned URL, but MUST then ensure that it is likewise properly escaped.</sub><br/>
 </blockquote>
 
+
 ===Retrieve runs in workspace===
  
 The list of server runs is represented as a RODL workspace, where each RO represents a run.
