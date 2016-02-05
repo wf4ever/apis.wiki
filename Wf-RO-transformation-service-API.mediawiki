@@ -197,3 +197,60 @@ DELETE http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
 204 No content
 ```
 </pre>
+== Link relations==
+
+Creating the transformation job is done by a request to the service URI, and all other requests are done using the URI returned by the first one.
+
+==HTTP methods==
+
+The API uses a POST method to create a transformation job, GET to retrieve the status of a job and DELETE to cancel a running job.
+
+==Resources and formats==
+
+A job description is a JSON object with the following attributes:
+
+* <code>resource</code>: URI of the workflow that is transformed
+* <code>format</code>: MIME type of the workflow
+* <code>ro</code>: URI of the research object to which the service saves the resources
+* <code>status</code>: Job status, allowed values are: "running", "done", "failed".
+* <code>token</code>: OAuth 2.0 Bearer token of the research object owner.
+==Cache considerations==
+
+Cacheing can be used to when retrieving statuses of jobs that have not changed.
+<pre>
+```HTTP
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S: Last-Modified: Sat, 29 Oct 2010 19:43:31 GMT
+S: ETag: "152"
+S:
+S: {
+S:    (...)
+S: }
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+C: If-Modified-Since: Sat, 29 Oct 2010 19:43:31 GMT
+C: If-None-Match: "152"
+
+S: HTTP/1.1 304 Not Modified
+S: Last-Modified: Sat, 29 Oct 2010 19:43:31 GMT
+S: ETag: "152"
+C: GET http://example.net/translate/jobs/fefe-fefefef-fefefefefefe HTTP/1.1
+C: Accept: application/json
+C: If-Modified-Since: Sat, 29 Oct 2010 19:43:31 GMT
+C: If-None-Match: "152"
+
+S: HTTP/1.1 200 OK
+S: Content-Type: application/json
+S: Last-Modified: Sat, 29 Oct 2010 20:54:41 GMT
+S: ETag: "155"
+S: Expires: Sat, 6 Nov 2010 20:54:41 GMT
+S:
+S: {
+S:    (...)
+S: }
+```
+</pre>
