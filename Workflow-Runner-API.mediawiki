@@ -1,7 +1,7 @@
 {|cellpadding="2"
 !width="50"|Property
 !width="50"|Type
-!width="250"|Superclass
+!width="225"|Superclass
 !width="225"|Description
 |-
 |None||runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
