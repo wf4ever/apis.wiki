@@ -191,3 +191,116 @@ S: HTTP/1.1 201 Created
 S: Location: http://example.com/runner/default/1337/
 ```
 </pre>
+The returned location refers to a research object representing the run.
+
+The client MAY provide the <code>Slug</code>: header to suggest a name to include in the created run, which the service MAY support. The service SHOULD ensure the returned run URI is unique, even if multiple POSTs submit the same workflow URL.
+
+The service SHOULD attempt to retrieve the provided workflow definition before responding to the request.
+
+The service SHOULD NOT start running the workflow immediately, but wait for the client to modify its status. (See below).
+
+The service SHOULD fail with <code>502 Bad Gateway</code> if it is unable to retrieve the submitted workflow definition due to network issues or HTTP errors (including 404), or <code>504 Gateway Timeout</code> if the request for the definition timed out. The service SHOULD include an error message in the response body to indicate the nature of this failure.
+
+The service SHOULD fail with <code>501 Not Implemented</code> if the service did successfully retrieve the workflow definition, but the underlying workflow server does not support its format. The server MAY include an error message in the response body to indicate supported workflow definition formats and/or media types.
+
+===Retrieve run===
+A workflow run is represented as a ''research object'', thus retrieving it will redirect to a manifest listing its constituent resources.
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/1337/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner/default/1337/manifest
+
+C: GET http://example.com/runner/default/1337/manifest HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @base <http://example.com/runner/default/1337/> .
+S: @prefix ro: <http://purl.org/wf4ever/ro#> .
+S: @prefix ore: <http://www.openarchives.org/ore/> .
+S: # ..
+S: <http://example.com/runner/default/1337/> a ro:ResearchObject ;
+S:     ore:aggregates <workflow>, <status> .
+S: # ...
+```
+</pre>
+The manifest MUST include Workflow Runner specific extensions to indicate the corresponding Workflow Runner API specific resources that are supported by the service. These are declared in the namespace http://purl.org/wf4ever/runner# (prefix <code>runner</code>: below) and associated with the research object, which MUST be of the type <code>runner:WorkflowRun</code>.
+<pre>
+```HTTP
+@prefix runner: <http://purl.org/wf4ever/runner#> .
+@prefix wfdesc: <http://purl.org/wf4ever/wfdesc#> .
+@prefix wf4ever: <http://purl.org/wf4ever/wf4ever#> .
+@base <http://example.com/runner/default/1337/> .
+# ..
+<> a runner:WorkflowRun, ro:ResearchObject, wf4ever:WorkflowResearchObject ;
+    ore:aggregates <workflow>, <status>, <inputs>, <outputs>, <logs> ;
+    runner:workflow <workflow> ;
+    runner:status <status> ;
+    runner:inputs <inputs> ;
+    runner:outputs <outputs> ;
+    runner:logs <logs> .
+
+<workflow> a runner:Workflow, ro:Resource .
+<status> a runner:Status, ro:Resource .
+<inputs> a runner:Inputs, ro:Folder ;
+    ore:isDescribedBy <inputs/> .
+<outputs> a runner:Outputs, ro:Folder ;
+    ore:isDescribedBy <outputs/> .
+<logs> a runner:Logs, ro:Folder ;
+    ore:isDescribedBy <logs/> .
+
+# ... proxies, annotations et al.
+```
+</pre>
+Supported properties and types:
+
+{| class="wikitable"
+! style="font-weight: bold;" | Property
+! style="font-weight: bold;" | Type
+! style="font-weight: bold;" | Superclass
+! style="font-weight: bold;" | Description
+|-
+| 
+| runner:WorkflowRun
+| wf4ever:WorkflowResearchObject
+| A research object that represents a particular workflow run
+|-
+| runner:workflow
+| runner:Workflow
+| wfdesc:Workflow
+| (Required) The main workflow to run, such as uploaded on RO creation
+|-
+| runner:status
+| runner:Status
+| ro:Resource
+| (Required) The status of the workflow, such as 'Running' or 'Finished'
+|-
+| runner:inputs
+| runner:Inputs
+| ro:Folder
+| List of required workflow inputs, if any
+|-
+| runner:outputs
+| runner:Outputs
+| ro:Folder
+| List of (expected or actual) workflow outputs, if any
+|-
+| runner:logs
+| runner:Logs
+| ro:Folder
+| List of logs, such as stdout, if any
+|-
+| runner:provenance
+| runner:Provenance
+| ro:Folder
+| List of provenance related resources, if any
+|-
+| runner:workingDirectory
+| runner:WorkingDirectory
+| ro:Folder
+| List of working directory and its files, if any
+|}
