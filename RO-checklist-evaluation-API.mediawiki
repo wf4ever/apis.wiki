@@ -14,18 +14,18 @@ where:
 For example:
 
   ro evaluate checklist -d /workspace/myro -l all /workspace/minim.rdf "creation" myro/wfoutput.dat
-might evaluate the RO at /workspace/myro using the minim model in file /workspace/minim.rdf.
+might evaluate the RO at /workspace/myro using the minim model in file <code>/workspace/minim.rdf</code>.
 
 The Web API is intended to provide remote access to the above functionality using simple HTTP requests.
 
 Research Objects and other data are provided as web resources, and indicated in the API using their URIs.
 
-API usage
+==API usage==
 
 Suppose we have:
 
-A checklist evaluation service accessible at <http://service.example.org/evaluate/checklist>
-An RO with URI <http://sandbox.example.org/ROs/myro>
+*A checklist evaluation service accessible at <http://service.example.org/evaluate/checklist>
+*An RO with URI <http://sandbox.example.org/ROs/myro>
 A MINIM minimum information model description (containing checklist definitions including one for repeatability) at <http://another.example.com/minim/repeatable.rdf>
 The checklist definition in the MINIM model for repeatability is associated with the purpose keyword "repeatable".
 Note: there is an example of a simple minim model at https://github.com/wf4ever/ro-catalogue/blob/master/v0.1/simple-requirements/simple-requirements-minim.rdf
