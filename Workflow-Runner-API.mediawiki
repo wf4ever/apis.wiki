@@ -322,7 +322,6 @@ The manifest SHOULD include an annotation on the native <code>runner:Workflow</c
 </pre>
 <blockquote>
 <sub> :white_check_mark: '''The Research Object model intends to move from using AO to the unified Open Annotation Model, where the above annotation is better rendered as:</sub>
-</blockquote>
 <pre>
 ```HTTP
 @prefix oa: <http://www.w3.org/ns/openannotation/core/> .
@@ -334,3 +333,4 @@ The manifest SHOULD include an annotation on the native <code>runner:Workflow</c
     oa:hasTarget <workflow> .
 ```
 </pre>
+</blockquote>
