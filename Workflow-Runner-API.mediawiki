@@ -334,3 +334,24 @@ The manifest SHOULD include an annotation on the native <code>runner:Workflow</c
 ```
 </pre>
 </blockquote>
+Retrieving the wfdesc:
+<pre>
+```HTTP,XML
+C: GET http://example.com/runner/default/1337/workflow.wfdesc HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @base <http://ns.taverna.org.uk/2010/workflowBundle/8781d5f4-d0ba-48a8-a1d1-14281bd8a917/workflow/Hello_World/> .
+S: @prefix wfdesc: <http://purl.org/wf4ever/wfdesc#> .
+S: @prefix wf4ever: <http://purl.org/wf4ever/wf4ever#> .
+S: @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+S: <> a wfdesc:Workflow , wfdesc:Description , wfdesc:Process ;
+S:	rdfs:label "Hello_World" ;
+S:	wfdesc:hasOutput <out/greeting> ;
+S:	wfdesc:hasSubProcess <processor/hello/> ;
+S:	wfdesc:hasDataLink <datalink?from=processor/hello/out/value&to=out/greeting> .
+S: (..)
+```
+</pre>
