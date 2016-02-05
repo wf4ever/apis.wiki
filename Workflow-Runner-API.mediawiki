@@ -116,3 +116,36 @@ The resource types are listed below. Specifically, a compliant implementation of
 | Logs
 | An ro:Folder aggregating the log files.
 |}
+
+=== Finding default workspace===
+HEAD or GET on this entry point SHOULD redirect to a workspace of workflow runs on the default server:
+<pre>
+```HTTP
+C: HEAD http://example.com/runner HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner/default/
+```
+</pre>
+The returned location MUST point to a workspace (see [#Retrieve runs in workspace] below).
+
+The service MAY return 405 Method Not Allowed if it has no default server, in which case it MUST support browsing of explicit servers (see below).
+
+===Browsing other workflow servers===
+The service MAY support browsing other workflow servers than the default, by ways of POSTing a text/uri-list specifying the service.
+<pre>
+```HTTP
+C: POST http://example.com/runner HTTP/1.1
+C: Content-Type: text/uri-list
+C:
+C: http://galaxy.example.net/server/
+
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner,galaxy=/server/
+```
+</pre>
+The returned location MUST point to a workspace of workflow runs.
+
+The service SHOULD return <code>400 Bad Request</code> if more than one URI was included, or the URI was malformed.
