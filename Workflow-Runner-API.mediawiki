@@ -482,3 +482,36 @@ S:     ore:isDescribedBy <in2/> .
 <sub> :warning: '''Expected Inputs''' </sub><br/>
 <sub>Note that the expected inputs listed might not yet exist, so a GET on <code><in1></code> above would then give a <code>404</code> until it has been uploaded with PUT.</sub><br/>
 </blockquote>
+The service MAY provide a list of expected inputs (such as in the example above). An attempt by the client to retrieve these before <code>PUT}}ing</code> them SHOULD give a <code>{{404</code> error unless they contain a default from the workflow definition.
+
+The service MAY expect nested inputs (ie. a list of values, or list of lists of values, etc). Such inputs are indicated by being a <code>ro:Folder</code> rather than <code>ro:Resource</code>.
+
+====Providing inputs====
+The client SHOULD provide inputs for all input resources:
+<pre>
+```HTTP
+C: PUT http://example.com/runner/default/1337/inputs/in1
+C: Content-Type: text/plain
+C:
+C: A textual value
+
+S: HTTP/1.1 204 No Content
+```
+</pre>
+
+The service MAY respond with <code>415 Unsupported Media Type</code> if the content type is not supported, for instance because it requires an input to be a URI or a file, as shown below.
+
+The client MAY attempt to change the state to Ready to see if the inputs provided are sufficient to run the workflow.
+
+=====Input from an URI=====
+The client MAY provide input to be retrieved from an URI:
+<pre>
+```HTTP
+C: PUT http://example.com/runner/default/1337/inputs/in1
+C: Content-Type: text/uri-list
+C:
+C: http://example.org/external.txt
+
+S: HTTP/1.1 204 No Content
+```
+</pre>
