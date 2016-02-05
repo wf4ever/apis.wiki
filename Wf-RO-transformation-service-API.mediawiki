@@ -254,3 +254,38 @@ S:    (...)
 S: }
 ```
 </pre>
+==Discussion==
+
+Questions and answers:
+
+#Question 1: A t2flow can have many workflows (right?), each with a UUID. Do we assign each UUID to a resource (wf dcterms:identifier uuid), and assign no id to the RO itself?## Yes, but one-and-only-one of them will be the 'main' workflow - and its UUID is used for making the WorkflowBundle URI
+#Question 2: WorkflowBundle#getMainWorkflow#getWorkflowIdentifier returns a URI - how is it related to the UUID, why should we use UUID not this URI?## It's constructed from the t2flow UUID. However there will be both the workflow bundle ID and the workflow ID - both URIs have the same UUID from the main workflow, but different prefix. We should use the WorkflowBundle URI (that's WorkflowBundle.getGlobalBaseURI()) as the identifier for the RO, and the individual workflow's identifier for the wfdesc (the Workflow.getWorkflowIdentfier).
+#Question 3: Is there a javadoc for the scufl2 API? I see that the WorkflowBundleIO can save to file, but I'll need something else.## Easiest in Eclipse is to click F3 to get the source code - otherwise see http://mygrid.github.com/scufl2/api/0.9/
+
+The authorization algorithm is rather weak - an access token is shared between the caller and the service. A better solution would be one of the following:
+
+* The caller sends a single-use authorization code, which is exchanged by the service for an access token. Safer but requires constant reauthorization, especially difficult for offline clients such as ro-manager
+* The service is considered trusted and has its own access token - currently not supported by RODL (actually I'm not sure that this one is better)
+
+Considerations:
+
+* The translator might behave differently for different formats, like Galaxy, SCUFL2 .wfbundle, WINGS - (arguably this could come from the Content-Type of the resource, but that might only works for single-resource workflows!)
+* The given ro might or might not exist. RODL API should support PUT to create.
+* Translation might take some time, so a status is returned
+* Cache headers tell us
+
+Comments from Piotr
+
+* Requests to the service don't need to be OAuth-authorized. This would make sense if the user had an account with the service and wanted a 3rd party application (i.e. RO Portal) to act on his behalf. What we need is to authorize the service to interact with RODL on user's behalf.
+* A typical flow to achieve the above goal would be:
+** The user makes an unsigned request to the service.
+** The service recognizes that it needs an access token, so it redirects the user to RODL User Management Application
+** The user logs in, accepts and is redirected again to the service (with the access token / authorization code).
+** The service makes a signed request to RODL.
+*Problems with the above:
+**Difficult to handle for offline clients (how should ro-manager handle a 302 response?)
+**Unless the service stores the access token for some time, requires constant user authorization.
+*I suggest to use OAuth 2.0 instead of OAuth 1.0 which is used below. OAuth 2.0 is much simpler and is supported by RODL unlike OAuth 1.0. However, it's secure only when used over HTTPS.
+*The API does not allow to send a workflow bundle as a request body, does it always have to be a web resource?
+* To cancel a job, shouldn't the request be a DELETE rather than GET?
+*What should be the service response if job parameters are incorrect? In particular, what if the workflow can't be downloaded?
