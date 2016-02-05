@@ -263,7 +263,7 @@ Supported properties and types:
 !width="225"|Superclass
 !width="225"|Description
 |-
-| ||runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
+|runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
 |-
 |runner:workflow||runner:Workflow||wfdesc:Workflow||(Required)The main workflow to run,such as uploaded on RO creation
 |-
