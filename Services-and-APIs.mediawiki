@@ -23,27 +23,27 @@ This page collects together links to the various API descriptions.
 *Code: https://github.com/wf4ever/wf-ro
 
 ==Workflow runner== 
-*API: Workflow Runner API
+*API: [[Workflow Runner API|Workflow Runner API]]
 *Service: http://sandbox.wf4ever-project.org/runner/
 *Source: https://github.com/wf4ever/workflow-runner
 
 ==Checklist ==
-*API: RO checklist evaluation API (wiki page)
+*API: [[RO checklist evaluation API (wiki page)|RO checklist evaluation API (wiki page)]]
 *Service: http://sandbox.wf4ever-project.org/roevaluate/
 *Code: https://github.com/wf4ever/ro-manager/blob/master/src/roweb/
 
 ==Stability==
-*API: Stability Evaluation API
+*API: [[Stability Evaluation API|Stability Evaluation API]]
 *Service: http://sandbox.wf4ever-project.org/decayMonitoring/rest/getStability and http://sandbox.wf4ever-project.org/decayMonitoring/rest/getAnalytics
 *Code: https://github.com/wf4ever/reliability
 
 ==Recommender Service==
-*API: Recommender Service API
+*API: [[Recommender Service API|Recommender Service API]]
 *Service: http://sandbox.wf4ever-project.org/epnoiServer/rest/recommender/
 *Code: https://github.com/wf4ever/epnoi
 
 ==Workflow Abstraction==
-*API: Workflow Indexing API
+*API: [[Workflow Indexing API|Workflow Indexing API]]
 *Service: http://sandbox.wf4ever-project.org/wfabstraction/rest/search?process= and http://sandbox.wf4ever-project.org/wfabstraction/rest/recommend?process=
 *Code: https://github.com/wf4ever/WfAbsServices
 
@@ -53,17 +53,16 @@ This page collects together links to the various API descriptions.
 * Code: [https://github.com/wf4ever/rodl]
 
 ==User Management API==
-*API: User Management API
+*API: [[User Management API|User Management API]]
 *Service: http://sandbox.wf4ever-project.org/rodl/
 *Code: https://github.com/wf4ever/rodl
 
 ==Access Control API==
-*API: Access Control API
+*API: [[Access Control API|Access Control API]]
 *Service: http://sandbox.wf4ever-project.org/rodl/
 *Code: https://github.com/wf4ever/rodl
 
 See also:
 
 *[http://www.wf4ever-project.org/wiki/display/docs/Showcase+68+-+API+definition+and+implementation]
-
 
