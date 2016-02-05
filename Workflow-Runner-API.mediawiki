@@ -257,7 +257,7 @@ The manifest MUST include Workflow Runner specific extensions to indicate the co
 ```
 </pre>
 Supported properties and types:
-{|cellpadding="2"
+{|cellpadding="1"
 !width="50"|Property
 !width="50"|Type
 !width="225"|Superclass
