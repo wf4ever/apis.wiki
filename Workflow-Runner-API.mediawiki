@@ -71,3 +71,16 @@ of working directory and its files, if any. It is a subproperty of
 | runner:workingDirectory
 | Used in the workflow run description to link the workflow run with the list of working directory and its files, if any. It is a subproperty of ore:aggregates.
 |}
+==Resources and formats==
+
+All formats are based on RDF in text/turtle and application/rdf+xml (by content negotiation) unless noted otherwise.
+
+The resource types are listed below. Specifically, a compliant implementation of the Workflow runner API SHOULD support:
+
+*Finding default workspace to redirect to the RO workspace of the default server
+*Retrieve runs in workspace to see current runs
+*Submit new run to workspace to create a new run
+*Retrieve run to view a run and its resources
+*Retrieving the workflow status to check the current status
+*Changing the workflow status to initiate running of the workflow
+*Retrieving the outputs when the workflow has status http://purl.org/wf4ever/runner#Finished
