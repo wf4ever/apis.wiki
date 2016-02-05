@@ -578,9 +578,9 @@ The service MAY expose outputs before the workflow has reached the <code>Finishe
 
 The client can retrieve outputs by following the links:
 
-C: GET http://example.com/runner/default/1337/outputs/out1 HTTP/1.1
 <pre>
 ```HTTP
+C: GET http://example.com/runner/default/1337/outputs/out1 HTTP/1.1
 S: HTTP/1.1 200 OK
 S: Content-Type: text/plain
 S:
