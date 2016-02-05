@@ -316,7 +316,7 @@ The example below demonstrates aggregating an external resource. The URI of the 
 
 A <code>application/vnd.wf4ever.proxy</code> entity is an RDF/XML expression that describes just one <code>ore:Proxy</code> resource. Other information present in the RDF is ignored. Behaviour is undefined if there is not exactly one <code>ore:Proxy</code> resource described, and a service MAY reject such a request as ill-formed. (Future proposals may accept any format of RDF, and use a separate mechanism to signal that it is intended to be interpreted as a proxy description.)
 <pre>
-```HTTP, XML
+```XML
 C: POST /ROs/ro1/ HTTP/1.1
 C: Host: example.com
 C: Content-Type: application/vnd.wf4ever.proxy
