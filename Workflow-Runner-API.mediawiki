@@ -445,3 +445,40 @@ The service MUST support the following state transitions:
 |-
 | Finished || Archived ||Archived, <code>202 Accepted</code>
 |}
+===Retrieving the inputs===
+Retrieving the folder identified using runner:inputs in the manifest:
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/1337/inputs HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 303 See Other
+S: Location: http://example.com/runner/default/1337/inputs/
+
+C: GET http://example.com/runner/default/1337/inputs/ HTTP/1.1
+C: Accept: text/turtle
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/turtle
+S:
+S: @prefix ro: <http://purl.org/wf4ever/ro#> .
+S: # ..
+S: <> a ro:Folder, runner:Inputs ;
+S:     ore:aggregates <in1>, <in2> .
+S: :in1 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <in1> ;
+S:     ro:entryName "in1" .
+S: :in2 a ro:FolderEntry ;
+S:     ore:proxyIn <> ;
+S:     ore:proxyFor <in2> ;
+S:     ro:entryName "in2" .
+S: <in1> a ro:Resource .
+S: <in2> a ro:Folder ;
+S:     ore:isDescribedBy <in2/> .
+```
+</pre>
+<blockquote>
+<sub> :warning: '''Expected Inputs''' </sub><br/>
+<sub>Note that the expected inputs listed might not yet exist, so a GET on <code><in1></code> above would then give a <code>404</code> until it has been uploaded with PUT.</sub><br/>
+</blockquote>
