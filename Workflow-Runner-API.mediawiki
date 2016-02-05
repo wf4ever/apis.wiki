@@ -157,7 +157,9 @@ The service SHOULD return <code>400 Bad Request</code> if more than one URI was 
 </blockquote>
 
 ===Retrieve runs in workspace===
- The list of server runs is represented as a RODL workspace, where each RO represents a run.
+ 
+The list of server runs is represented as a RODL workspace, where each RO represents a run.
+
 <pre>
 ```HTTP
 C: GET http://example.com/runner/default/ HTTP/1.1
