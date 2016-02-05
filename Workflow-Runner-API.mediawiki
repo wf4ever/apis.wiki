@@ -4,7 +4,7 @@
 !width="225"|Superclass
 !width="225"|Description
 |-
-|None || runner:WorkflowRun || wf4ever:WorkflowResearchObject || A research object that represents a particular workflow run
+|None||runner:WorkflowRun||wf4ever:WorkflowResearchObject||A research object that represents a particular workflow run
 |-
 | runner:workflow || runner:Workflow || wfdesc:Workflow || (Required) The main workflow to run, such as uploaded on RO creation
 |-
