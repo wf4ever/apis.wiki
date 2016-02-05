@@ -421,7 +421,7 @@ S: http://purl.org/wf4ever/runner#Queued
 </pre>
 The client MUST include one and only one of the above listed Workflow Runner statuses, but MAY also include third-party statuses.
 
-The service SHOULD ignore third-party statuses it does not support them. The service MAY throw errors if it understands the third party, but refuses to fulfill the request.
+The service SHOULD ignore third-party statuses it does not support them. The service MAY throw errors if it understands the third party, but refuses to fulfil the request.
 
 The service MUST return the current status, which MAY be different from the requested status (as in the above example).
 
@@ -432,3 +432,16 @@ If the state transition is not valid according to the current state, like from F
 If the client requests change to a state that is not supported by the service, like Cancelled, the service SHOULD fail with <code>501 Not Implemented</code>. Alternatively, the service MAY change the status to a similar status (like Finished instead of Cancelled) and return <code>200 OK</code>.
 
 The service MUST support the following state transitions:
+{|cellpadding="1"
+!width="50"|Current status
+!width="50"|Client requests
+!width="225"|Possible returns
+|-
+| Initialized || Ready ||Initialized (it was not ready), Ready, <code>501 Not Implemented</code>(service can't check readiness without running)
+|-
+| Initialized || Running ||Initialized (it was not ready), Queued, Running, Failed, Finished, Cancelled, Archived
+|-
+| Ready || Running || Queued, Running, Failed, Finished, Cancelled, Archived
+|-
+| Finished || Archived ||Archived, <code>202 Accepted</code>
+|}
