@@ -666,4 +666,4 @@ This service should preferably only allow execution by a pre-approved list of ac
 
 ==References==
 
-The first implementation of this service will interface the [[http://dev.mygrid.org.uk/wiki/display/taverna24/Taverna+Server+2.4|Taverna Server]] using its [[http://dev.mygrid.org.uk/wiki/display/taverna24/REST+API|REST API]] and will be made available on the [[http://sandbox.wf4ever-project.org/|Wf4Ever sandbox]].
+The first implementation of this service will interface the [http://dev.mygrid.org.uk/wiki/display/taverna24/Taverna+Server+2.4| Taverna Server] using its [http://dev.mygrid.org.uk/wiki/display/taverna24/REST+API| REST API] and will be made available on the [http://sandbox.wf4ever-project.org/| Wf4Ever sandbox].
