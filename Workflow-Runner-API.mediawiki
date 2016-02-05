@@ -48,3 +48,26 @@ of provenance related resources, if any. It is a subproperty of
 <code>runner:workingDirectory</code> Used in the workflow run description to link the workflow run with the list 
 of working directory and its files, if any. It is a subproperty of 
 <code>ore:aggregates</code>.
+
+{| class="wikitable"
+! style="font-weight: bold;" | Property
+! style="font-weight: bold;" | Description
+|-
+| runner:workflow
+| Used in the workflow run description to link the workflow run with the main workflow to run, such as uploaded on RO creation. It is a subproperty of ore:aggregates.
+|-
+| runner:inputs
+| Used in the workflow run description to link the workflow run with the list of required workflow inputs, if any. It is a subproperty of ore:aggregates.
+|-
+| runner:outputs
+| Used in the workflow run description to link the workflow run with the list of (expected or actual) workflow outputs, if any. It is a subproperty of ore:aggregates.
+|-
+| runner:logs
+| Used in the workflow run description to link the workflow run with the list of logs, such as stdout, if any. It is a subproperty of ore:aggregates.
+|-
+| runner:provenance
+| Used in the workflow run description to link the workflow run with the list of provenance related resources, if any. It is a subproperty of ore:aggregates.
+|-
+| runner:workingDirectory
+| Used in the workflow run description to link the workflow run with the list of working directory and its files, if any. It is a subproperty of ore:aggregates.
+|}
