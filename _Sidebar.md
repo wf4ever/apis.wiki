@@ -6,7 +6,7 @@
 * [[RO evolution API]]
 * [[Wf-RO transformation service API]]
 * [[Workflow Runner API]]
-* [[RO checklist evaluation API (wiki page)]]
+* [[RO checklist evaluation API]]
 * [[Stability Evaluation API]]
 * [[Recommender Service API]]
 * [[Workflow Indexing API]]
