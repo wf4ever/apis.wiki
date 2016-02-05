@@ -355,3 +355,20 @@ S:	wfdesc:hasDataLink <datalink?from=processor/hello/out/value&to=out/greeting> 
 S: (..)
 ```
 </pre>
+As the service might be needing to use the Wf-RO transformation service to create the wfdesc, this resource might not be available within a reasonable amount of time. The service SHOULD in this case respond with <code>504 Gateway Timeout</code>. The client MAY then try retrieving the resource again after a small delay.
+
+===Retrieving the workflow status===
+Retrieving the resource indicated with <code>runner:status</code> in the manifest MUST return the current status of the workflow run.
+<pre>
+```HTTP
+C: GET http://example.com/runner/default/1337/status HTTP/1.1
+C: Accept: text/uri-list
+
+
+S: HTTP/1.1 200 OK
+S: Content-Type: text/uri-list
+S:
+S: http://purl.org/wf4ever/runner#Initialized
+```
+</pre>
+The returned URI list MUST include one and only one of these URIs:
