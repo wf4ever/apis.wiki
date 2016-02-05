@@ -149,3 +149,9 @@ S: Location: http://example.com/runner,galaxy=/server/
 The returned location MUST point to a workspace of workflow runs.
 
 The service SHOULD return <code>400 Bad Request</code> if more than one URI was included, or the URI was malformed.
+
+<blockquote>
+<sub> :white_check_mark: '''This specification does not require any particular URI templates for the redirection. It is an implementation detail how the Workflow Runner service relates the request to the actual, underlying workflow execution service.'''</sub> <br/>
+<sub> :warning: Clients MUST ensure that the submitted URI is encoded according to RFC 3986, for instance http://example.net/fred%20and%20me/ rather than http://example.net/fred and me/.</sub> <br/>
+<sub>Servers MAY use the submitted URI as a basis for constructing the returned URL, but MUST then ensure that it is likewise properly escaped.</sub><br/>
+</blockquote>
