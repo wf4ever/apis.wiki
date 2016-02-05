@@ -6,3 +6,32 @@ __TOC__
 <sub>*Reference implementation server: https://github.com/wf4ever/wf-ro <br/></sub>
 <sub>*Reference implementation client: https://github.com/wf4ever/wf-ro-client <br/></sub>
 </blockquote>
+
+== API function overview==
+
+The Workflow Transformation API exposes a service that transforms workflows into research objects. Workflows are often complex data structures that embed data such as their sub-resources, annotations and provenance. The service described by this API creates a research object that exposes these data according to the RO model.
+
+The service API allows to create a transformation job which the client can subsequently monitor. The output of the transformation job contains a list of resources aggregated in the research object that have been created based on the workflow.
+
+==API usage ==
+
+Input:
+#t2flow workflow
+#RO identifier
+#ROSRS URI
+#OAuth access token
+
+Output:
+#HTTP Status code: 200 OK or other
+
+Service algorithm:
+
+#Extract the UUID from the workflow bundle, which is usually the same as the UUID of the main worfklow.  
+#Check if the RO exists in ROSRS:  
+#*if yes, do nothing. In the future, previous workflow versions may be deleted/preserved, together with their annotations.
+#*if no, create a new one.
+#Upload the workflow bundle to ROSRS, with the UUID as the resource identifier.
+#Generate a wfdesc description of the workflow bundle (RDF graph). This describes all workflows inside the bundle, including relations between them.
+#Upload the wfdesc description as workflow bundle annotation.
+#Generate a roevo description of the workflow bundle (RDF graph). This includes the chains of UUIDs of all workflows in the bundle.
+#Upload the roevo description as workflow bundle annotation.
