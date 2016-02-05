@@ -64,6 +64,6 @@ This page collects together links to the various API descriptions.
 
 See also:
 
-[http://www.wf4ever-project.org/wiki/display/docs/Showcase+68+-+API+definition+and+implementation]
+*[http://www.wf4ever-project.org/wiki/display/docs/Showcase+68+-+API+definition+and+implementation]
 
 
