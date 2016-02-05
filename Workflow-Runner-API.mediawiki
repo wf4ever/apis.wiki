@@ -629,3 +629,7 @@ S: <2> a ro:Resource .
 S: <3> a ro:Resource .
 ```
 </pre>
+<blockquote>
+<sub> :warning: '''Name of nested outputs'''</sub><br/>
+<sub>This specification does not put any requirements on the file names of nested output entry names (beyond them being unique within the folder). Server implementations might however have particular naming schemes such as increasing integers with gaps, including gaps for missing values.</sub><br/>
+</blockquote>
