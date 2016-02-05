@@ -641,3 +641,29 @@ S: <3> a ro:Resource .
 
 ===Retrieving the logs===
 %% To be done, folder - some standards for stdout/stderr
+
+== Cache considerations==
+
+The service SHOULD include appropriate cache control/expiry headers when such are available. For instance, if a workflow is <code>Running</code> and it is not possible to change the inputs after this state, then the Inputs resources can be given a long cache life time.
+
+Some resources are transient in their nature, such as the Status. The service SHOULD provide a cache headers for the status where appropriate, for instance if it only checks the underlying server status every 5s, then the status resource should have a similar Expiry time set.
+
+When the research object is in status Archived, then the cache headers SHOULD show a long expiration time for all resources.
+
+The service MAY expire research objects from any state after a reasonable or configured period of time (like 48 hours). The service SHOULD respond 410 Gone for requests to an expired RO or any of its resources.
+
+==Security considerations==
+
+This specification does not specify the authentication mechanism for accessing the service or the underlying workflow system. It is envisioned that a system using OAuth 2.0 with common users on both the Workflow Runner API and the underlying workflow system would provide reasonable authentication measures.
+
+The service SHOULD NOT expose workflow runs or its data that the authenticated user should not have access to.
+
+This service, by its nature, allows execution of arbitrary workflows of the supported workflow system. Depending on the workflow system, this might give the client execution rights on the underlying workflow server, which might be used to expose the data of other users of the service, in addition to be a platform for further exploits. This service might allows uploading of arbitrary data as workflows, workflow inputs and files in a working directory, which could be used by attackers for hosting unwanted content such as spam links and pornographic content. Even pre-approved workflows might in some cases be the subject of abuse if the service allows execution with arbitrary content, for instance to cause out of memory exceptions or SQL injections.
+
+Implementations should ensure that the underlying workflow server is subject to additional security constraints, such as firewalls, user isolation (sudo) and use of virtual machines with snapshot rollback. Implementations should prevent workflow executions access to any security tokens needed by the Workflow Runner Service, for instance to prevent an malign workflow from submitting additional workflow runs.
+
+This service should preferably only allow execution by a pre-approved list of accountable users, ie. users who could otherwise be given direct execution rights on the underlying execution platform, although it may allow unauthenticated execution on third-party workflow systems which authentication details are provided by the client. It is outside the scope of this specification how to provide these details to the service.
+
+==References==
+
+The first implementation of this service will interface the [[http://dev.mygrid.org.uk/wiki/display/taverna24/Taverna+Server+2.4|Taverna Server]] using its [[http://dev.mygrid.org.uk/wiki/display/taverna24/REST+API|REST API]] and will be made available on the [[http://sandbox.wf4ever-project.org/|Wf4Ever sandbox]].
