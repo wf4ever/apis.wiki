@@ -7,6 +7,8 @@
 |None || runner:WorkflowRun || wf4ever:WorkflowResearchObject || A research object that represents a particular workflow run
 |-
 | runner:workflow || runner:Workflow || wfdesc:Workflow || (Required) The main workflow to run, such as uploaded on RO creation
+|-
+| runner:status || runner:Status || ro:Resource || (Required) The status of the workflow, such as 'Running' or 'Finished'
 |}
 __TOC__
 <blockquote>
