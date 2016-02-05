@@ -35,3 +35,64 @@ Service algorithm:
 #Upload the wfdesc description as workflow bundle annotation.
 #Generate a roevo description of the workflow bundle (RDF graph). This includes the chains of UUIDs of all workflows in the bundle.
 #Upload the roevo description as workflow bundle annotation.
+
+===Create a conversion job: POST /jobs/===
+The clients sends a transformation job parameters in a POST requests, requesting all resources to be extracted to the specified folders.
+<pre>
+```HTTP
+C: POST http://example.net/translate/jobs/ HTTP/1.1
+C: Content-Type: application/json
+C:
+C: {
+C:   "resource": "http://www.example.com/workflow.t2flow",
+C:   "format": "application/vnd.taverna.t2flow+xml",
+C:   "ro": "http://www.example.org/rodl/ROs/someRO/",
+C:   "extract": {
+C:       "main": "http://www.example.org/rodl/ROs/someRO/workflows/main/",
+C:       "nested": "http://www.example.org/rodl/ROs/someRO/workflows/nested/",
+C:       "scripts": "http://www.example.org/rodl/ROs/someRO/config/scripts/",
+C:       "services": "http://www.example.org/rodl/ROs/someRO/config/web%20services/"
+C:   },
+C:   "token": ""47d5423c-b507-4e1c-7"
+C: }
+
+S: HTTP/1.1 201 Created
+S: Location: http://example.net/translate/jobs/fefe-fefefef-fefefefefefe
+```
+</pre>
+The extract key and its subkeys are optional. If no extract is given, then only the main workflow is extracted, and it will be aggregated without being added to an RO folder.
+
+How to create the conversion job in Java using <code>org.apache.commons.httpclient.methods.PostMethod</code> and Form data, here only extracting main workflow and scripts:
+<pre>
+```Java
+PostMethod method = new PostMethod(Constants.apiURL);    
+method.addParameter("resource", t2flowURI);//"https://raw.github.com/wf4ever/provenance-corpus/master/Taverna_repository/workflow_2228_version_1/amiga_conesearch_from_a_file_of_targets_positions_268018.t2flow");
+method.addParameter("format", Constants.format);//"application/vnd.taverna.t2flow+xml"
+method.addParameter("ro", roID);//"http://sandbox.wf4ever-project.org/rodl/ROs/Sample2/"
+method.addParameter("token", Constants.authToken);//"541002e2-9ff9-4cff-b85c-2b4af2c33e98"
+method.addParameter("extract_main", folder_main);//"http://sandbox.wf4ever-project.org/rodl/ROs/Sample2/workflows/main/"
+method.addParameter("extract_scripts", folder_scripts);//"http://sandbox.wf4ever-project.org/rodl/ROs/Sample2/config/scripts/"
+method.addRequestHeader("Content-Type", Constants.contentType_URLencoded);//"application/x-www-form-urlencoded"
+try{
+          int returnCode = client.executeMethod(method);
+
+          if(returnCode == HttpStatus.SC_NOT_IMPLEMENTED) {
+                System.err.println("The Post method is not implemented by this URI");            
+                method.getResponseBodyAsString();
+          }else{
+              br = new BufferedReader(new InputStreamReader(method.getResponseBodyAsStream()));
+              String readLine;        
+              while(((readLine = br.readLine()) != null)) {
+                  System.err.println(readLine);
+              }
+              System.out.println(method.getStatusText());
+              System.out.println("Location :"+method.getResponseHeader("Location").getValue());
+          }
+      } catch (Exception e) {
+          System.err.println(e);
+      } finally {
+          method.releaseConnection();
+          if(br != null) try { br.close(); } catch (Exception fe) {}
+      }
+```
+</pre>
