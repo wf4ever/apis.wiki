@@ -17,10 +17,15 @@ This page collects together links to the various API descriptions.
 *Service: http://sandbox.wf4ever-project.org/rodl/
 *https://lists.isoco.net/pipermail/wf4ever-dev/2012-June/000365.html (comments and proposal for development; u:wf4everdev, p:DEV4iso)
 
+==Workflow transformation==
+*API: [[Wf-RO transformation service API|Wf-RO transformation service API]]
+*Service [[Wf-RO transformation service|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Wf-RO+transformation+service]]
+*Code: https://github.com/wf4ever/wf-ro
+
 ==Notification API==
 * API: [[Notification API|Notification API]]
-* Service: http://sandbox.wf4ever-project.org/rodl/
-* Code: https://github.com/wf4ever/rodl
+* Service: [http://sandbox.wf4ever-project.org/rodl/]
+* Code: [https://github.com/wf4ever/rodl]
 
 
 
