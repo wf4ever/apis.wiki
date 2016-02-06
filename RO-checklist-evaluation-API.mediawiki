@@ -95,3 +95,35 @@ See also:
 
 *[http://tools.ietf.org/html/rfc6570]
 *[http://tools.ietf.org/html/rfc3986]
+
+==HTTP methods==
+
+The service description is obtained in response to an HTTP GET to a checklist evaluation service URI.
+
+The checklist evaluation service responds to an HTTP GET with the results of a checklist evaluation, using the URI defined by expanding the template provided by the service description.
+
+==Resources and formats==
+
+===Service description===
+The checklist evaluation service description is an RDF file that contains URI templates for accessing RO related services, including checklist evaluation. The RDF syntax used may be content negotiated. In the absence of content negotiation, RDF/XML should be returned.
+
+Example:
+<pre>
+```XML
+<?xml version="1.0"?>
+  <rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:roe="http://purl.org/ro/service/evaluate/"
+    >
+    <rdf:Description rdf:about="">
+      <roe:checklist>/evaluate/checklist{?RO,minim,target,purpose}</roe:checklist>
+    </rdf:Description>
+  </rdf:RDF>
+```
+</pre>
+===Research Object===
+See:
+
+* http://www.wf4ever-project.org/wiki/display/docs/RO+model
+* http://www.wf4ever-project.org/wiki/display/docs/Research+Object+Vocabulary+Specification
+* http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model
