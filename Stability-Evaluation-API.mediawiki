@@ -171,3 +171,60 @@ TODO: add link
 
 #*[[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
 #*[[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
+==Feedback/comments by GK (remove this section later)==
+Aleix,
+
+I think you're on the right lines here, but there are a few areas that might need clarifying a little.
+===Overview / usage===
+What is the time period over which stability is evaluated; how is it determined? Maybe some additional (optional) template parameters would be appropriate?
+
+I see your notion of stability is closely related to a particular minim-based checklist - roughly you measure the stability of an RO with respect to a particular checklist? If so, it might be sufficient to reference the corresponding checklist API and simply say the paramneters are as defined there. (You don't mention target, but maybe it makes sense that stability is only meaningful with respect to a complete RO?)
+
+I think what's important to capture here is a sense of how a checklist evaluation may change over time, and how that determines a notion of stability.
+
+I would expect the URI template to appear in a service document, probably with its own link relation, so that the usage would cover the essential steps; e.g.
+
+Srtarting with service URI, RO to evaluate, checklist details:
+
+# Retrieve service document
+# Extract the stability evaluation link and usethe resulting value as a URI template...
+# Retrieve evaluation result using constructed URI
+
+I think this pattern would almost identical to the checklist API, except that a different link relation is used, and (if additional parameters are used to define the time period for the evaluation) some additional values may be referenced by the template.
+
+Nit: the example given shows an RO URI that has not been %-escaped. If the RO or Minim URI contain fragment identifiers, this would cause problems with URI interprtation. For this reason, in the Checklist API, I use the URI-template form
+
+<code>Unknown macro: {...}</code>
+, which causes all URI-reserved characters to be %-escaped.
+
+===Link relation===
+You'll need a URI that relates the service document to the URI template for the stability evaluation result. Following the checklist pattern, I'd suggest:
+
+* http://purl.org/ro/service/evaluate/stability
+
+But you can choose your own if you prefer.
+
+===No mention of HTTP methods===
+You only use GET: I think it's worth stating. This keeps things relatively simple, which is good.
+
+It may be better to make the HTTP method conventions part of the resources descriptions (i.e. muy templkate may be sub-optimal) - we should see how this plays out with the RODL service APIs.
+
+===Resources and resource formats===
+There's no mention of Service Descripotion, which I think is needed. A principle of RESP APIs is that starting with just the URI of the service you can navigate links to find all the resources your application needs to access or manipulate. The service description is what you get when dereferencing the service URI - sometimes called an "API home page" or "Service document". (Other mechanisms are possible, e.g. HTTP Link header, but this seems easy enough in this case.)
+
+You mention RO as a resource, but don't provide description or reference to what it is and possible formats. I suggest using links to the RO model pages.
+
+You don't mention minim description as a resource (could just reference the checklist API description - doesn't need to be long)
+
+The key resource that your API introduces is the stability evaluation result, which you do describe.
+
+===Security considerations===
+Looks good for now. Be prepared to expand on this as and when particular security/privacy threats are identified.
+
+===Cache considerations===
+What I'd try to focus on here is how the service interacts specifically with HTTP cacheing.
+
+This is a topic that I introduced in the template because it's such a fundamental aspect of HTTP, and it is so easy to cause incorrectly cached values to be returned. But maybe this isn't something that should be part of '''every''' API description. Maybe we should (a) find a write-up on the web, or (b) add a one-off description of issues to the architecture document, then simply reference that?
+
+===References===
+Probably need references to RO.
