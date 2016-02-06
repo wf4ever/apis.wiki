@@ -83,14 +83,15 @@ See also:
 *https://github.com/wf4ever/ro-manager/blob/master/src/iaeval/Minim/minim.rdf
 ==Link relations==
 
-<http://purl.org/ro/service/evaluate/checklist>
+===http://purl.org/ro/service/evaluate/checklist===
+
 This relation is generally used used in the service description document
 
 It indicates a relation between a service description and a URI template for RO evaluation results using the described service. The URI template is is used to construct a service result URI by:
 
-applying the URI template expansion procedures with caller-supplied RO URI, minim URI, purpose and target URIs, and
-resolving the resulting URI-reference to an absolute URI using normal URI resolution rules (e.g. typically, using the service document URI as a base URI)
+#applying the URI template expansion procedures with caller-supplied RO URI, minim URI, purpose and target URIs, and
+#resolving the resulting URI-reference to an absolute URI using normal URI resolution rules (e.g. typically, using the service document URI as a base URI)
 See also:
 
-http://tools.ietf.org/html/rfc6570
-http://tools.ietf.org/html/rfc3986
+*[http://tools.ietf.org/html/rfc6570]
+*[http://tools.ietf.org/html/rfc3986]
