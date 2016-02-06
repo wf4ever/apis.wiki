@@ -93,7 +93,7 @@ In this section we will explain not only the different kinds of outputs but also
 ** '''date''': date of the snapshot (DD/MM/YYYY)
 Some information additional information:
 
-* Info about the [[http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model| RO Model]]
+* Info about the [[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
 * Info about RO Vocabulary specification
 * Information about the evaluation of the snapshots:RO checklist evaluation API
 * Information about the snapshots:RO evolution
