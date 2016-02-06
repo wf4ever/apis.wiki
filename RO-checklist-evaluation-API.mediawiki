@@ -239,7 +239,7 @@ A <code>minim:SoftwareEnvironmentRule</code> tests to see if a particular piece 
     </minim:isDerivedBy>
   </minim:Requirement>
 ```
-</pre
+</pre>
 ====Proposed Minim enhancements====
 In viewing the proposals for liveness and integrity testing, compare with the current framework used for testing that an RO aggregates a specified resource; the following rule example tests that all workflow inputs are aggregated by the evaluated RO:
 <pre>
