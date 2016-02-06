@@ -93,13 +93,14 @@ The Recommender Service provides a set of recommendations of scientific resource
 
 Where:
 
-* <code>PATH</code>:the path where the Recommender Service is deployed
-*<code>userID</code> the myExperiment id of the user.
-<itemType> the class of objects that we are interested in receiving recommendations.
-<max> the maximum number of recommendations that we want to retrieve. Recommendations are ordered by their strength, so when the max parameter is specified, the more relevant recommendations up to max are retrieved.
-API usage
+* <code>PATH</code> :the path where the Recommender Service is deployed
+* <code>userID</code> : the myExperiment id of the user.
+* <code>itemType</code> : the class of objects that we are interested in receiving recommendations.
+*<code>max</code> :the maximum number of recommendations that we want to retrieve. Recommendations are ordered by their strength, so when the max parameter is specified, the more relevant recommendations up to max are retrieved.
+===API usage===
 First the client retrieves service document:
-
+<pre>
+```HTTP
   C: GET /recommender HTTP/1.1
   C: Host: service.example.org
   C: Accept: application/xml
@@ -121,8 +122,11 @@ First the client retrieves service document:
   S:     /recommender/recommendations/contextualizedRecommendationsSet{?user,type, max}
   S:   </contextualizedRecommendationsSet>
   S: </recommender>
+```
+</pre>
 The client parses the service document, extracts the URI template for the recommender service and assembles URI for the desired recommendations set:
-
+<pre>
+```XML
   C: GET /recommender/recommendations/recommendationsSet/user/2 HTTP/1.1
   C: Host: service.example.org
   C: Accept: application/xml
@@ -159,8 +163,11 @@ The client parses the service document, extracts the URI template for the recomm
   S:
   S:   </recommendation>
   S: </recommendationsSet>
+```
+</pre>
 The client can also assemble the URI for creating the desired recommendation context for a later use of the contextualized recommender:
-
+<pre>
+```XML
   C: PUT /recommender/contexts/recommendationContext?user=http://www.myexperiment.org/user.xml?id=2
   C:                                                &resource=http://www.myexperiment.org/workflow.xml?id=16
   C:                                                &resource=http://www.myexperiment.org/workflow.xml?id=1583 HTTP/1.1
@@ -207,12 +214,14 @@ After creating the recommendation context the client can request a recommendatio
   S:     <usedTechnique>technique_group_content_based</usedTechnique>
   S:   </recommendation>
   S: </recommendationsSet>
-Link relations
+```
+</pre>
+===Link relations===
 @@describe link relations that are central to this API <filteredRecommendationSet>
 
-<recommendationsSet> The set of recommendations for the user identified as user (the integer that represents the user in myExperiment). Its cardinality may be restricted up to a number (max)
+* <code>recommendationsSet</code> :The set of recommendations for the user identified as user (the integer that represents the user in myExperiment). Its cardinality may be restricted up to a number (max)
 /recommender/recommendations/recommendationSet/user/{userId}{?max}
-<filteredRecommendationsSet> The set of recommendations for the user identified as userID of the item type itemType (i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max)
+*<code>filteredRecommendationsSet</code> :The set of recommendations for the user identified as userID of the item type itemType (i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max)
 /recommender/recommendations/recommendationSet/user/{user}/{type}{?max}
 <recommendationContext> The recommendation context must be set up in case that the user may be interested in receiving recommendations based in a group of myExperiment resources or keywords. The recommendation context is composed by the set of resources (0..N resources defined by the resource query parameter), the set of keywords (0..N keywords defined by the keyword query parameter), and the URI of the user that is associated with the context (user query param)
 /recommender/contexts/recommendationContext{?user,resource, keyword}
