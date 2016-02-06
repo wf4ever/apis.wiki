@@ -127,3 +127,69 @@ See:
 * [http://www.wf4ever-project.org/wiki/display/docs/RO+model]
 * [http://www.wf4ever-project.org/wiki/display/docs/Research+Object+Vocabulary+Specification]
 * [http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model]
+===Minim description===
+NOTE: this section describes the original Minim model structure, which is still fully supported by the software. However, the capabilities described here have been refactored and extended by a revised minim, model, which is described more fully in https://github.com/wf4ever/ro-manager/blob/develop/Minim/Minim-description.md and https://github.com/wf4ever/ro-manager/blob/develop/Minim/minim-revised.md
+
+The MINIM description contains 3 levels of description:
+
+# <code>minim:Checklist</code> associates a target and purpose (e.g. runnable RO) to a <code>minim:Model</code>
+to be evaluated.
+# <code>minim:Model</code> encodes the checklist (list of requirements) to be evaluated.
+(There is provision for MUST / SHOULD / MAY requirements in a checklist to
+cater for limited variation in levels of conformance.)
+# <code>minim:Requirement</code> is a single requirement (checklist item), which is associated with a rule for evaluating whether or not it is satisfied or not satisfied. Each rule makes reference to a "checklist primitive" function. Additional capabilities can be added (in due course) by expanding the set of available checklist primitives (e.g. see http://www.wf4ever-project.org/wiki/display/docs/RO+decay+detection+using+checklists)
+
+These 3 levels are called out in the examples that follow
+
+See:
+
+* [http://purl.org/minim/minim]
+* [https://github.com/wf4ever/ro-catalogue/blob/master/v0.1/simple-requirements/simple-requirements-minim.rdf]
+* [http://www.wf4ever-project.org/wiki/display/docs/RO+Examples]
+====Minim Checklist====
+The "checklist" (previously called "constraint") describes a mapping from target and purpose values to a particular minim:Model to be used as the basis of an evaluation. Relative URI references are resolved relative to the location of the Minim resource. In this example, the Minim resource is taken from the root directory of an RO, so "." refers to the RO itself.
+<pre>
+```HTTP
+  <minim:Checklist rdf:about="#runnable_RO">
+    <minim:forPurpose>Runnable</minim:forPurpose>
+    <minim:onResource rdf:resource="." />
+    <minim:toModel rdf:resource="#runnable_RO_model" />
+    <rdfs:comment>
+      Constraint to be satisfied if the RO is to be runnable
+    </rdfs:comment>
+  </minim:Constraint>
+```
+</pre>
+Minim Model (check item list)
+A minim model represents a list of check items to be evaluated. It enumerates of a number of requirements which may be declared at levels of MUST, SHOULD or MAY be satisfied for the model as a whole to be considered satisfied. This follows a structure for minimum information models proposed by Matthew Gamble.
+
+  <minim:Model rdf:about="#runnable_RO_model">
+    <rdfs:label>Runnable RO</rdfs:label>
+    <rdfs:comment>
+      This model defines information that must be available for the 
+      requirements Research Object to be runnable.
+    </rdfs:comment>
+    <minim:hasMustRequirement rdf:resource="#environment-software/lpod-show" />
+    <minim:hasMustRequirement rdf:resource="#environment-software/python" />
+    <minim:hasMustRequirement rdf:resource="#isPresent/workflow-instance" />
+    <minim:hasMustRequirement rdf:resource="#isPresent/workflow-inputfiles" />
+  </minim:Model>
+Minim Requirements
+Minim Requirements are evaluated using rules, which in turn invoke checklist evaluation primitives with appropriate parameters. This structure allows a relatively wide range of checklist items to be evaluated based on a relatively small number of primitive tests. The examples show the various primitives.
+
+Requirement for an RO to contain a workflow primitive
+The minim:ContentMatchRequirementRule is driven by a SPARQL query probe which is evaluated over a merge of all the RO annotations (including the RO manifest). In this case, it simply tests that the query can be satisfied. The minim:showpass and minim:showfail properties indicate strings that are used for reporting the status of the checklist evaluation.
+
+  <!-- Workflow instance must be present -->
+  <minim:Requirement rdf:about="#isPresent/workflow-instance">
+    <minim:isDerivedBy>
+      <minim:ContentMatchRequirementRule>
+        <minim:exists>
+          ?wf rdf:type wfdesc:Workflow .
+        </minim:exists>
+        <minim:showpass>Workflow instance or template found</minim:showpass>
+        <minim:showfail>No workflow instance or template found</minim:showfail>
+        <minim:derives rdf:resource="#isPresent/workflow-instance" />
+      </minim:ContentMatchRequirementRule>
+    </minim:isDerivedBy>
+  </minim:Requirement>
