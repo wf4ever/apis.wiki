@@ -1,6 +1,6 @@
 __TOC__
 ==Intro==
-==Recommender Service Architecture
+==Recommender Service Architecture==
 [[https://raw.githubusercontent.com/wf4ever/apis/master/Figures/epnoi.png]]
 ==Recommendation Algorithms==
 ===Collaborative Filtering Recommendation Algorithm===
