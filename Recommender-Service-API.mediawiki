@@ -48,3 +48,252 @@ The main disadvantage of content-based recommendation algorithms,
 *The '''new user''' handling problem, as the system stills don’t have a well-formed user’s profile. Nevertheless, this technique doesn’t rely on statistical information, just needs that the user provides a small set of keywords that represent
 
 With the inclusion of the keyword content-based recommendation algorithm addresses ('''Discoverable-Req'''); and more specially the ('''Content-Req''') and partially the ('''Cold-req''')
+==Inference Engine==
+The inference of new recommendations is made by means of the constrained spreading activation mechanism. Constrained activation techniques have been well studied in the Information Retrieval field. Initially defined by (Quillian, 1968) and (Collins and Loftus, 1975). Upon activation of a number of specific nodes, their activation is spread iteratively to adjacent nodes until some termination criterion is met. In the concrete case of the recommendation inference engine the activation equals to item recommendation with a given strength.
+
+Following the approach presented in (Crestani, 1997) we adopt a constraint approach that introduces:
+
+*Distance constraints.
+*Path constraints
+*Fan-out constraints
+The inclusion of the constrained spreading activation technique we effortlessly introduce:
+
+*Resource aggregation handling
+*Research Object evolution handling
+This knowledge-based techniques also brings the benefits of knowledge-based recommenders benefits:
+
+*No cold start problems
+*Can include features that are not present in the items (e.g. Research Object, resource, etc.)
+The inclusion of the inference engine (or more precisely, the use of the constrained activation technique) is associated with the following drawbacks:
+
+*Static behaviour. The propagation of new recommendation is constrained by the relations defined among concepts in the used ontologies.  This kind of is not easily nor usually changed.
+*Knowledge engineering required. The use of the constrained spreading activation mechanism assumes the pre-existence of a formally and explicitly defined model of the domain.
+As for the Year 1 Demonstrator the first version of the Inference Engine will be implemented and used to practically depict how Inference Engine handles the recommendation of aggregated resources. The Recommender Service will be able to make recommendations of Research Objects (myExperiment packs) taking into account the recommendations given to its possible constituent resources (i.e. worlflows and files).
+
+ The recommendations inference engine addresses the requirements (Evolution-Req) (Repurposeable-Req) (Model-Req) (Cold-Req)
+
+==Recommendations Combiner==
+Recommender systems are inherently vertical and configured to provide recommendations in a single and specific domain. We need of means for tailoring specific recommendations in terms of each research community that in the future wishes to make use of the recommender system
+
+We address this tailoring activity when we combine the recommendations obtained with different recommendation algorithms. The implementations of State of the Art hybrid recommendation systems (see (Burke, 2002) for a survey of such techniques) combination decision is usually:
+
+*Hardcoded
+*Implicit
+Therefore we initially propose:
+
+*An explicit declarative way of expressing such policies.
+*A combiner that detects when these policies are applicable and enacts them.
+The recommendations combiner module tackles the (Policy-Req) requirement.
+
+==Interface==
+===API function overview===
+The Recommender Service provides a set of recommendations of scientific resources such as myExperiment files and workflows and research papers. The recipients of such recommendations must be myExperiment users, since the data used to create them is based on user's myExperiment profile and uploaded data. The interface is a REST API that basically can be used as follows:
+<pre>
+```HTTP
+HTTP: GET PATH/recommender/recommendations/recommendationSet/user/{userId}/{itemType}{?max}
+```
+</pre>
+Where:
+
+* <code>PATH</code> the path where the Recommender Service is deployed
+<userID> the myExperiment id of the user.
+<itemType> the class of objects that we are interested in receiving recommendations.
+<max> the maximum number of recommendations that we want to retrieve. Recommendations are ordered by their strength, so when the max parameter is specified, the more relevant recommendations up to max are retrieved.
+API usage
+First the client retrieves service document:
+
+  C: GET /recommender HTTP/1.1
+  C: Host: service.example.org
+  C: Accept: application/xml
+
+  S: HTTP/1.1 200 OK
+  S: Content-Type: application/xml
+  S:
+  S: <recommender>
+  S:   <filteredRecommendationsSet>
+  S:     /recommender/recommendations/recommendationSet/user/{userId}/{itemType}{?max}
+  S:   </filteredRecommendationsSet>
+  S:   <recommendationsSet>
+  S:     /recommender/recommendations/recommendationSet/user/{userId}{?max}
+  S:   </recommendationsSet>
+  S:   <recommendationContext>
+  S:     /recommender/contexts/recommendationContext{?user,resource, keyword}
+  S:   </recommendationContext>
+  S:   <contextualizedRecommendationsSet>
+  S:     /recommender/recommendations/contextualizedRecommendationsSet{?user,type, max}
+  S:   </contextualizedRecommendationsSet>
+  S: </recommender>
+The client parses the service document, extracts the URI template for the recommender service and assembles URI for the desired recommendations set:
+
+  C: GET /recommender/recommendations/recommendationsSet/user/2 HTTP/1.1
+  C: Host: service.example.org
+  C: Accept: application/xml
+
+  S: HTTP/1.1 200 OK
+  S: Content-Type: application/xml
+  S:
+  S: <?xml version="1.0"?>
+  S: <recommendationsSet>
+  S:   <recommendation>
+  S:     <explanation>
+  S:       The workflow entitled Get names of proteins similar to RNA binding proteins (Simple example SADI workflow)
+  S:       (URI:http://www.myexperiment.org/workflow.xml?id=2127) is recommended to you since you used the following tags: sadi ,
+  S:       taverna , spreadsheet; and they partially describe its content
+  S:     </explanation>
+  S:     <itemType>
+  S:       item_type_workflow
+  S:     </itemType>
+  S:     <resource>
+  S:       http://www.myexperiment.org/workflows/2127
+  S:     </resource>
+  S:     <strength>
+  S:       5.0
+  S:     </strength>
+  S:     <title>
+  S:       Get names of proteins similar to RNA binding proteins (Simple example SADI workflow)
+  S:     </title>
+  S:     <usedTechnique>
+  S:       technique_keyword_content_based
+  S:     </usedTechnique>
+  S:   </recommendation>
+  S:
+  S:          ...
+  S:
+  S:   </recommendation>
+  S: </recommendationsSet>
+The client can also assemble the URI for creating the desired recommendation context for a later use of the contextualized recommender:
+
+  C: PUT /recommender/contexts/recommendationContext?user=http://www.myexperiment.org/user.xml?id=2
+  C:                                                &resource=http://www.myexperiment.org/workflow.xml?id=16
+  C:                                                &resource=http://www.myexperiment.org/workflow.xml?id=1583 HTTP/1.1
+  C: Host: service.example.org
+  C: Accept: application/xml
+
+  S: HTTP/1.1 200 OK
+  S: Content-Type: application/xml
+After creating the recommendation context the client can request a recommendations obtained using the provided context.
+
+  C: GET /recommender/recommendations/contextualizedRecommendationsSet?user=http://www.myexperiment.org/user.xml?id=2 HTTP/1.1
+  C: Host: service.example.org
+  C: Accept: application/xml
+
+  S: HTTP/1.1 200 OK
+  S: Content-Type: application/xml
+  S:
+  S: <?xml version="1.0"?>
+  S: <recommendationsSet>
+  S:   <recommendation>
+  S:     <explanation>
+  S:       The workflow entitled Pathways and Gene annotations for Arabidopsis affy data(URI:http://www.myexperiment.org
+  S:       /workflow.xml?id=726) is recommended to you since you selected the resources
+  S:       ([http://www.myexperiment.org/workflow.xml?id=16, http://www.myexperiment.org/workflow.xml?id=1583]) with similar components
+  S:
+  S:     </explanation>
+  S:     <itemType>item_type_workflow</itemType>
+  S:     <resource>http://www.myexperiment.org/workflows/726</resource>
+  S:     <strength>5.0</strength>
+  S:     <title>Pathways and Gene annotations for Arabidopsis affy data</title>
+  S:     <usedTechnique>technique_group_content_based</usedTechnique>
+  S:    </recommendation>
+  S:   ...
+  S:   <recommendation>
+  S:     <explanation>
+  S:        The workflow entitled KEGG pathways common to both QTL and microarray based investigations
+  S:        (URI:http://www.myexperiment.org/workflow.xml?id=13) is recommended to you since you selected the resources
+  S:        ([http://www.myexperiment.org/workflow.xml?id=16, http://www.myexperiment.org/workflow.xml?id=1583]) with
+  S:        similar components
+  S:     </explanation><itemType>item_type_workflow</itemType>
+  S:     <resource>http://www.myexperiment.org/workflows/13</resource>
+  S:     <strength>1.498285</strength>
+  S:     <title>KEGG pathways common to both QTL and microarray based investigations</title>
+  S:     <usedTechnique>technique_group_content_based</usedTechnique>
+  S:   </recommendation>
+  S: </recommendationsSet>
+Link relations
+@@describe link relations that are central to this API <filteredRecommendationSet>
+
+<recommendationsSet> The set of recommendations for the user identified as user (the integer that represents the user in myExperiment). Its cardinality may be restricted up to a number (max)
+/recommender/recommendations/recommendationSet/user/{userId}{?max}
+<filteredRecommendationsSet> The set of recommendations for the user identified as userID of the item type itemType (i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max)
+/recommender/recommendations/recommendationSet/user/{user}/{type}{?max}
+<recommendationContext> The recommendation context must be set up in case that the user may be interested in receiving recommendations based in a group of myExperiment resources or keywords. The recommendation context is composed by the set of resources (0..N resources defined by the resource query parameter), the set of keywords (0..N keywords defined by the keyword query parameter), and the URI of the user that is associated with the context (user query param)
+/recommender/contexts/recommendationContext{?user,resource, keyword}
+<contextualizedRecommendationsSet> The set of contextualized recommendations for the user identified as user (user query param) of items of a type (type query param)(i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max query param)
+/recommender/recommendations/contextualizedRecommendationsSet{?user,type, max}
+HTTP methods
+The service description is obtained in response to an HTTP GET to a Recommender Service URI.
+
+The Recommender Service responds to an HTTP GET with the results of a recommendationsSet, using the URI defined by expanding the template provided by the service description.
+
+Resources and formats
+A RecommendationsSet represents a set of recommendations for a given user
+
+<recommendationsSet>
+  <recommendation>
+  <explanation>An user oriented description on why the recommendation is made to the user</explanation>
+  <itemType>
+    [item_type_workflow|item_type_file|item_type_pack|item_type_user]
+  </itemType>
+  <resource>The URL of the recommended item</resource>
+  <strength>A real number that ranges from 0 to 5 with that represents the relevancy of the recommendation</strength>
+  <title>The title or name of the recommended item</title>
+  <usedTechnique>
+    [technique_keyword_content_based|technique_social|technique_collaborative|technique_inferred|technique_group_content_based]
+  </usedTechnique>
+</recommendation>
+...
+<recommendationsSet>
+Ther recommendationContext resource contains the group or resources and keywords that are considered in the provisioning of contextualized recommendations for a given user.
+
+<recommendationContext>
+  <resource>resource URI 0</resource>
+    ..
+  <resource>resource URI N</resource>
+
+  <keyword>keyword 0</keyword>
+    ..
+  <keyword>keyword N</keyword>
+  <userURI>The user associated with the context</userURI>
+</recommendationContext>
+Cache considerations
+The recommendationsSet that are not dependent of the user context are precalculated and cached.
+
+Security considerations
+The recommendations provided by the Recommender Service are based in publicly available data and its functionin is a read-only function. There are no privacy or unintended data modification risks.
+
+$BASEURI/wakeup
+GET This operation initializes the Recommender Service and provides a the textual information of its state.
+We will get the a message similar to this:
+
+The Recommender Service has been initialized!
+It is available at: http://localhost:8015/recommender
+------------------------------------------------
+------------------------------------------------
+It took 58.487to initialize the recommender system
+
+of recommendations 6345
+of inferred recommendations 225
+of users> 6914
+of workflows> 1759
+of files> 856
+of users with at least one rating 88
+of users that have uploaded a workflow 278
+of users with at least one favourite workflow 74
+of favourited workflows (they may be repeated) 168
+of users with at least one favourite and rating 20
+of users that have received a recommendation 608
+of items that have been recommended 1046
+of recommendations by collaborative filtering algorithm 177
+of recommendations by content based algorithm 4369
+of recommendations by social network algorithm 1799
+of users that have uploaded a file 120
+of users with at least one favourite file 6
+of favourited files (they may be repeated) 7
+of file ratings 17
+of workflow ratings 132
+of tags 3325
+of users with at least one tag 285
+of the average tag per user 0.4809083
+of the average tag per user that has tags 11.666667
+of packs 370
+[[1]|#_ftnref] http://jersey.java.net/
