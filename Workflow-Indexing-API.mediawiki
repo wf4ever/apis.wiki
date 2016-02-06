@@ -76,38 +76,47 @@ General information about the workflow abstraction in wf4ever:
 *[[Showcase workflow abstraction|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Showcase+44a+Workflow+Abstraction]]
 For other information see also:
 
-http://tools.ietf.org/html/rfc6570
-http://tools.ietf.org/html/rfc3986
-HTTP methods
+* [http://tools.ietf.org/html/rfc6570]
+* [http://tools.ietf.org/html/rfc3986]
+==HTTP methods==
 The only HTTP method available for this API is the GET method. Depending on the content negotiation (which is explained in the next point) we will get a)description of the service or b)results obtained by the invocation of the stability evaluation.
 
-Service description
- <?xml version="1.0" encoding="UTF-8"?>
+===Service description===
+ <pre>
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:roe="http://sandbox.wf4ever-project.org/wfabstraction">
    <rdf:Description rdf:about="">
       <roe:wfabstraction>/rest/search{?process[]}</roe:wfabstraction>
    </rdf:Description>
 </rdf:RDF>
+```
+</pre>
 OR
-
+<pre>
+```XML
  <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:roe="http://sandbox.wf4ever-project.org/wfabstraction">
    <rdf:Description rdf:about="">
       <roe:wfabstraction>/rest/recommend{?process[]}</roe:wfabstraction>
    </rdf:Description>
 </rdf:RDF>
-Searching inside workflows
+```
+</pre>
+===Searching inside workflows===
 The created trie structured provided for indexing purposes has been encapsulated in order to provided the next two services :
 
-Search: it receives a sequence of processes and searches for workflows that contain that sequence.
-Service_call: /wfabstraction/rest/search?process=Processor regex_value 
-Inputs: sequence of processes names (?process=text1&process=text2)   
-Output: xml or json structure providing the following info ( process_id, freq, URIs). 
-Process_id: the name of the process used in the query
-freq: How many times this process appears in other workflows.
-URIs: Uris of the workflows where it the proecces appears.
-An example of output is:
-XML
+* '''Search''': it receives a sequence of processes and searches for workflows that contain that sequence.
+*'''Service_call''': /wfabstraction/rest/search?process=Processor regex_value 
+*'''Inputs''': sequence of processes names (?process=text1&process=text2)   
+*'''Output''': xml or json structure providing the following info ( process_id, freq, URIs). 
+**'''Process_id''': the name of the process used in the query
+**'''freq''': How many times this process appears in other workflows.
+**'''URIs''': Uris of the workflows where it the proecces appears.
+* An example of output is:
+====XML====
+<pre>
+```XML
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <search>
     <process id="Processor regex_value" freq="26.0">
@@ -126,7 +135,11 @@ XML
         <uri>http://ns.taverna.org.uk/2010/workflowBundle/5cc50154-e29b-4059-b08b-9c35cb69c46b/workflow/Workflow32/</uri>
 </process>
  </search>
-JSON
+```
+</pre>
+====JSON====
+<pre>
+```JSON
  {
     "process": {
         "@freq": "30.0",
@@ -165,21 +178,30 @@ JSON
         ]
     }
 }
-Recommendation service for processes inside workflows
-Recommend: it returns the most frequent next process given a sequence of previous ones. 
-Service_call: /wfabstraction/rest/recommend?process=Processor regex_value 
-Input: sequence of processes names (?process=text1&process=text2) 
-Output: xml or json structure providing the following info ( id, prob, freq). 
-id: id of the recommended process
-prob: The probability given for the recommendation to be correct.
-freq: number of times it appears.
-An example of output is:
-XML
+```
+</pre>
+===Recommendation service for processes inside workflows===
+* '''Recommend''': it returns the most frequent next process given a sequence of previous ones. 
+* '''Service_call''': /wfabstraction/rest/recommend?process=Processor regex_value 
+* '''Input''': sequence of processes names (?process=text1&process=text2) 
+* '''Output''': xml or json structure providing the following info ( id, prob, freq). 
+** id: id of the recommended process
+** prob: The probability given for the recommendation to be correct.
+** freq: number of times it appears.
+* An example of output is:
+====XML====
+<pre>
+```XML
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <recommendation>
     <process prob="0.26923078298568726" id="Processor Split_string_into_string_list_by_regular_expression" freq="7.0"/>
 </recommendation>
-JSON
+```
+</pre>
+
+====JSON====
+<pre>
+```JSON
 {
     "process": {
         "@freq": "7.0",
@@ -187,8 +209,10 @@ JSON
         "@prob": "0.23333333432674408"
     }
 }
-Security considerations
+```
+</pre>
+==Security considerations==
 Workflow abstraction is formed by a read-only functions, so there shouldn't be any security risks of adding or deleting content. The main problem is that this service provides information about names of processes and maybe not everybody wants to make the names of tis processes available.
 
-Cache considerations
+==Cache considerations==
 No cache considerations have been taken as this service provides small amounts of information and it is no need to cache.
