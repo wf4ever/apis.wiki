@@ -97,3 +97,56 @@ Some information additional information:
 * Info about [[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
 * Information about the evaluation of the snapshots:[[RO checklist evaluation API| RO checklist evaluation API]]
 * Information about the snapshots:[[RO evolution|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution]]
+====JSON====
+Provisional json Output example:
+<pre>
+```JSON
+ {
+  "ro":"http://www.ro-examples.com/ro/fakeRO",
+  "stabilityValue":"0.8105506067403516",
+  "listElements":[
+    {
+      "uri":"http://www.ro-examples.com/ro/fakeROSnapshot1",
+      "value":"0.11102273035109067",
+      "date":"14/06/2012"
+    },
+    {
+      "uri":"http://www.ro-examples.com/ro/fakeROSnapshot2",
+      "value":"0.06829956253911362",
+      "date":"17/06/2012"
+    },
+    {
+      "uri":"http://www.ro-examples.com/ro/fakeROSnapshot1",
+      "value":"0.4898372013610631",
+      "date":"20/06/2012"
+    }
+  ]
+}
+```
+</pre>
+====XML====
+Provisional xml Output example:
+<pre>
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<itemStability>
+   <ro>http://www.ro-examples.com/ro/fakeRO</ro>
+   <stabilityValue>0.9351577967137268</stabilityValue>
+   <listElements>
+      <uri>http://www.ro-examples.com/ro/fakeROSnapshot1</uri>
+      <value>1.0</value>
+      <date>19/06/2012</date>
+   </listElements>
+   <listElements>
+      <uri>http://www.ro-examples.com/ro/fakeROSnapshot2</uri>
+      <value>0.8888888888888888</value>
+      <date>19/06/2012</date>
+   </listElements>
+   <listElements>
+      <uri>http://www.ro-examples.com/ro/fakeROSnapshot3</uri>
+      <value>0.8461538461538461</value>
+      <date>19/06/2012</date>
+   </listElements>
+</itemStability>
+```
+</pre>
