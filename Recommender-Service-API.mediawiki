@@ -88,15 +88,13 @@ The recommendations combiner module tackles the (Policy-Req) requirement.
 ==Interface==
 ===API function overview===
 The Recommender Service provides a set of recommendations of scientific resources such as myExperiment files and workflows and research papers. The recipients of such recommendations must be myExperiment users, since the data used to create them is based on user's myExperiment profile and uploaded data. The interface is a REST API that basically can be used as follows:
-<pre>
-```HTTP
-HTTP: GET PATH/recommender/recommendations/recommendationSet/user/{userId}/{itemType}{?max}
-```
-</pre>
+
+<code>HTTP: GET PATH/recommender/recommendations/recommendationSet/user/{userId}/{itemType}{?max}</code>
+
 Where:
 
-* <code>PATH</code> the path where the Recommender Service is deployed
-<userID> the myExperiment id of the user.
+* <code>PATH</code>:the path where the Recommender Service is deployed
+*<code>userID</code> the myExperiment id of the user.
 <itemType> the class of objects that we are interested in receiving recommendations.
 <max> the maximum number of recommendations that we want to retrieve. Recommendations are ordered by their strength, so when the max parameter is specified, the more relevant recommendations up to max are retrieved.
 API usage
