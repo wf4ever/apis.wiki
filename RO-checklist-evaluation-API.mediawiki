@@ -199,3 +199,78 @@ The <code>minim:ContentMatchRequirementRule</code> is driven by a SPARQL query p
   </minim:Requirement>
 ```
 </pre>
+=====Liveness testing=====
+To test for liveness of a resource, the evaluator will need to attempt to access the resource. If it is a local file, a file existence check should suffice. If it is a web resource, then a success response to an HTTP HEAD request is expected.
+<pre>
+```XML
+  <!-- Workflow descriptions must be accessible (live) -->
+  <minim:Requirement rdf:about="#workflows_accessible">
+    <minim:isDerivedBy>
+      <minim:ContentMatchRequirementRule>
+        <minim:forall>
+          ?wf rdf:type wfdesc:Workflow .
+        </minim:forall>
+        <minim:isLiveTemplate>
+          {+wf}
+        </minim:isLiveTemplate>
+        <minim:showpass>All declared workflow descriptions are accessible</minim:showpass>
+        <minim:showfail>Workflow description %(wf)s is not accessible</minim:showfail>
+        <minim:derives rdf:resource="#workflows_accessible" />
+      </minim:ContentMatchRequirementRule>
+    </minim:isDerivedBy>
+  </minim:Requirement>
+```
+</pre>
+This varies from the simple aggregation test in that the minim::aggregatesTemplate property is replaced by a minim:isLiveTemplate property.
+
+=====Software environment testing=====
+A <code>minim:SoftwareEnvironmentRule</code> tests to see if a particular piece of software is available by issuing a command and checking the response against a supplied regular expression. (This test is primarily intended for local use within RO-manager, and may be of limited use on the evaluation service as the command is issued on the host running the evaluation service, not on the host requesting the service.)
+<pre>
+```XML,HTML
+  <!-- Environment needs python -->
+  <minim:Requirement rdf:about="#environment-software/python">
+    <minim:isDerivedBy>
+      <minim:SoftwareEnvironmentRule>
+        <minim:command>python --version</minim:command>
+        <minim:response>Python 2.7</minim:response>
+        <minim:show>Installed python version %(response)s</minim:show>
+        <minim:derives rdf:resource="#environment-software/python" />
+      </minim:SoftwareEnvironmentRule>
+    </minim:isDerivedBy>
+  </minim:Requirement>
+```
+</pre
+====Proposed Minim enhancements====
+In viewing the proposals for liveness and integrity testing, compare with the current framework used for testing that an RO aggregates a specified resource; the following rule example tests that all workflow inputs are aggregated by the evaluated RO:
+<pre>
+```HTML,XML
+  <minim:ContentMatchRequirementRule>
+    <minim:forall>
+      ?wf rdf:type wfdesc:Workflow ;
+          wfdesc:hasInput [ wfdesc:hasArtifact ?if ] .
+    </minim:forall>
+    <minim:aggregatesTemplate>{+if}</minim:aggregatesTemplate>
+      :
+  </minim:ContentMatchRequirementRule>
+```
+</pre>
+=====Integrity testing=====
+In this context, "integrity testing" means checking that a resource content matches some expected (e.g. previously calculated) value.
+
+The integrity testing builds upon the liveness testing, by adding a reference to a resource with which the tested resource may be compared, by way of the <code>minim:contentMatchTemplate</code> property. Note that this property says nothing about using a hash or checksum value; the plan is that it's just the URI of a resource with which to compare. But that URI may be an ni: URI (cf. http://tools.ietf.org/html/draft-farrell-decade-ni-06), in which case, instead of trying to dereference the URI and do a byte-by-byte comparison, instead it calculates the appropriate hash function over the resource being tested and compares that with the value encoded by the ni: URI. To check for a known constant value, a data: URI (http://tools.ietf.org/html/rfc2397) can be used.
+
+This structure assumes that appropriate annotations have been created to allow a SPARQL query to discover the URI of an appropriate resource with which to match the content. If may turn out that further queries against a separate RO are needed, in which case the above structure may need to be expanded. In the example below, the annotation is a <code>roeval:contentMatch</code> property directly about the resource being integrity-checked.
+<pre>
+```HTMl, XML
+  <minim:ContentMatchRequirementRule>
+    <minim:forall>
+      ?wf rdf:type wfdesc:Workflow ;
+          wfdesc:hasInput [ wfdesc:hasArtifact ?if ] .
+      ?if roeval:contentMatch ?match .
+    </minim:forall>
+    <minim:accessTemplate>{+if}</minim:accessTemplate>
+    <minim:contentMatchTemplate>{+match}</minim:contentMatchTemplate>
+      :
+  </minim:ContentMatchRequirementRule>
+```
+</pre>
