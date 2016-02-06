@@ -32,7 +32,7 @@ Note: there is an example of a simple minim model at https://github.com/wf4ever/
 
 The checklist evaluation would then be invoked in a sequence of two HTTP operations:
 
-#Client retrieves service document:
+* Client retrieves service document:
 <pre>
 ```XML
   C: GET /evaluate/checklist HTTP/1.1
@@ -51,7 +51,7 @@ The checklist evaluation would then be invoked in a sequence of two HTTP operati
   S: </rdf:RDF>
 ```
 </pre>
-# Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result (cf. RFC6570), and issues a second HTTP GET request:
+* Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result (cf. RFC6570), and issues a second HTTP GET request:
 <pre>
 ```HTTP
   C: GET /evaluate/checklist?RO=http%3A%2F%2Fsandbox.example.org%2FROs%2Fmyro
