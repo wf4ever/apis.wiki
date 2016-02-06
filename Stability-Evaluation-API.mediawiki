@@ -150,3 +150,24 @@ Provisional xml Output example:
 </itemStability>
 ```
 </pre>
+==Security considerations==
+Stability evaluation is a read-only function, so there shouldn't be any security risks of adding or deleting content. The main problem is that this service provides information about the RO and its snapshots, and the person who is going to see the results of the service should have access permissions to it.
+
+==Cache considerations==
+Stability measurement is not supposed to change often, so it seems a good idea to have some control in order to avoid excessive use of the service and keep it efficient.
+
+If we are calling the stability evaluation service two or more times in a row we will probably get the same results each time (unless we change the minim or the purpose of the checklist), so it is not necessary to recalculate everything.
+
+TODO: add link
+
+==References==
+This API is part of the [[showcase 68|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Showcase+68+-+API+definition+and+implementation]]
+
+Is strongly related with the checklist evaluation
+
+And uses the work of RO evolution
+
+Research Object:
+
+RO Model
+RO Vocabulary specification
