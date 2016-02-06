@@ -69,3 +69,31 @@ The only HTTP method available for this API is the GET method. Depending on the 
 
 ==Resources and resource formats==
 There are several responses that can be provided by the service depending on the type content negotiation. In absence of content negotiation we will get a service description in RDF. We can also negotiate the kind of response of the service with the corresponding parameters in order to get the results in XML or in JSON.
+===Service description===
+<pre>
+```XML
+ <?xml version="1.0" ?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:roe="http://purl.org/ro/service/evaluate/stability">
+  <rdf:Description rdf:about="">
+    <roe:stability>
+      /stability/rest/getStability{?RO,minim,purpose}
+    </roe:stability>
+  </rdf:Description>
+</rdf:RDF>
+```
+</pre>
+===Outputs of the stability evaluation===
+In this section we will explain not only the different kinds of outputs but also the meaning of them. In the examples we will find the following concepts for describing the results:
+
+* '''ro''': the RO that has been evaluated (uri)
+* '''stabilityValue''': the main result of the API, the stability value (double between 0 and 1 that reflects the standard deviation of the checklist evaluation values).
+* '''listElements''': list of measured snapshots of the RO
+** uri: uri of the snapshot (uri)
+**value: result obtained by the evaluation the snapshot using the checklist (double between 0 and 1 that shows the percentage of requirements that have been satisfied)
+** date: date of the snapshot (DD/MM/YYYY)
+Some information additional information:
+
+* Info about the RO Model
+* Info about RO Vocabulary specification
+* Information about the evaluation of the snapshots:RO checklist evaluation API
+* Information about the snapshots:RO evolution
