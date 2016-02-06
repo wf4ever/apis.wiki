@@ -88,9 +88,9 @@ In this section we will explain not only the different kinds of outputs but also
 * '''ro''': the RO that has been evaluated (uri)
 * '''stabilityValue''': the main result of the API, the stability value (double between 0 and 1 that reflects the standard deviation of the checklist evaluation values).
 * '''listElements''': list of measured snapshots of the RO
-** uri: uri of the snapshot (uri)
-**value: result obtained by the evaluation the snapshot using the checklist (double between 0 and 1 that shows the percentage of requirements that have been satisfied)
-** date: date of the snapshot (DD/MM/YYYY)
+** '''uri''': uri of the snapshot (uri)
+**'''value''': result obtained by the evaluation the snapshot using the checklist (double between 0 and 1 that shows the percentage of requirements that have been satisfied)
+** '''date''': date of the snapshot (DD/MM/YYYY)
 Some information additional information:
 
 * Info about the RO Model
