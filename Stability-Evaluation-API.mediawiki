@@ -163,11 +163,11 @@ TODO: add link
 ==References==
 This API is part of the [[showcase 68|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Showcase+68+-+API+definition+and+implementation]]
 
-Is strongly related with the checklist evaluation
+Is strongly related with the [[RO checklist evaluation API|checklist evaluation]]
 
-And uses the work of RO evolution
+And uses the work of [[RO evolution|http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+evolution]]
 
 Research Object:
 
-RO Model
-RO Vocabulary specification
+* [[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
+* [[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
