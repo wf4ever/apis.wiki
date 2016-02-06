@@ -21,3 +21,30 @@ Quality dependent on large historical data set, causing:
 * The sparsity problem. The sparsity problem typically occurs in systems with large number of items in which there are plenty of items rated only by few users, and many users which rated only few. The set of items rated but just few users would unlikely be recommended, no matter how high its reputation might be. The recommender system should minimize as much as possible this specific situation. 
 
 With the inclusion of the collaborative filtering recommendation algorithm we generally address the (Discoverable-Req) but more importantly, the (Reputation-Req)
+===Keyword Content-Based Recommendation Algorithm===
+Content-based recommender systems (e.g. (Belkin and Croft, 1992), (Lang, 1995), (Schafer  et al., 1999), etc. ) make use of information retrieval and filtering techniques. A content-based recommender tries to infer users future items of interest on the basis of the features of the objects that the users rated in the past. These object features are items of interest such as keywords that define the object, a summary of its content, etc.. Content-based techniques have similar advantages to collaborative filtering approaches (without the ability of detecting cross-genre niches), and they do not exhibit the new item problem. Nonetheless, they still rely in a large historical data set.
+
+Content-based recommenders recommend items based upon:
+
+*A description of the content of the item (i.e. ROs or resources)
+*A profile of the user’s interest
+
+In the concrete case of the presented recommender system:
+
+*The user’s profile is embodied by a set of keywords that have been previously proposed by the user (and its assigned tags)
+*The RO (or resource) description, being of great importance:
+**The title and description (see  the Content-Req)
+**The tags that have been applied to the item by the user community (see the Reputation-Req) 
+For the matching we plan to use one of the best known Information Retrieval measures, the TF-IDF (Term Frecuency Inverse Document Frecuency)(Spärck, 1972)  a statistical measure which is valid to evaluate how important a word is to a document in the context of a concrete corpus.
+
+The '''advantages''' of content-based recommendation algorithms are:
+
+*No new item problem!
+
+*Solely ratings provided by the active user to build her own profile, no need for data on other users
+
+The main disadvantage of content-based recommendation algorithms,
+
+*The '''new user'' handling problem, as the system stills don’t have a well-formed user’s profile. Nevertheless, this technique doesn’t rely on statistical information, just needs that the user provides a small set of keywords that represent
+
+With the inclusion of the keyword content-based recommendation algorithm addresses ('''Discoverable-Req'''); and more specially the ('''Content-Req''') and partially the ('''Cold-req''')
