@@ -187,7 +187,7 @@ S: {
 ```
 </pre>
 
-===Create an access token.====
+====Create an access token.====
 Allowed for: admins.
 <pre>
 ```HTTP
