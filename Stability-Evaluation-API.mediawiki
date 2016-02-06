@@ -51,3 +51,21 @@ S: (result of the evaluation in json)
 S:
 ```
 </pre>
+==Link relations==
+http://purl.org/ro/service/evaluate/stability
+
+This relation is generally used used in the service description document
+
+It indicates a relation between a service description and a URI template for RO evaluation results using the described service. The URI template is is used to construct a service result URI by:
+
+# applying the URI template expansion procedures with caller-supplied RO URI, minim URI, purpose and
+# resolving the resulting URI-reference to an absolute URI using normal URI resolution rules (e.g. typically, using the service document URI as a base URI)
+See also:
+
+* [http://tools.ietf.org/html/rfc6570]
+* [http://tools.ietf.org/html/rfc3986]
+==HTTP methods==
+The only HTTP method available for this API is the GET method. Depending on the content negotiation (which is explained in the next point) we will get a)description of the servic or b)results obtained by the invocation of the stability evaluation.
+
+==Resources and resource formats==
+There are several responses that can be provided by the service depending on the type content negotiation. In absence of content negotiation we will get a service description in RDF. We can also negotiate the kind of response of the service with the corresponding parameters in order to get the results in XML or in JSON.
