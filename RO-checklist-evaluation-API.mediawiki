@@ -182,7 +182,7 @@ Minim Requirements are evaluated using rules, which in turn invoke checklist eva
 
 =====Requirement for an RO to contain a workflow primitive=====
 The <code>minim:ContentMatchRequirementRule</code> is driven by a SPARQL query probe which is evaluated over a merge of all the RO annotations (including the RO manifest). In this case, it simply tests that the query can be satisfied. The <code>minim:showpass</code> and <code>minim:showfail</code> properties indicate strings that are used for reporting the status of the checklist evaluation.
-<>pre
+<pre>
 ```XML
   <!-- Workflow instance must be present -->
   <minim:Requirement rdf:about="#isPresent/workflow-instance">
