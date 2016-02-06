@@ -14,7 +14,7 @@ For simplicity, in the first implementation permissions can be applied only to R
 
 ==API==
 ===Granting Rules===
-add new role/roles
+====add new role/roles====
 <pre>
 ```HTTP
 C: POST http://example.com/accesscontrol/permissions/ HTTP/1.1
@@ -40,7 +40,7 @@ S: }
 S:
 ```
 </pre>
-delete an existing role
+====delete an existing role====
 <pre>
 ```HTTP
 C: DELETE /accesscontrol/permissions/1/ HTTP/1.1
@@ -50,7 +50,7 @@ C: Authorization: Bearer h480djs93hd8
 S: HTTP/1.1 204 No Content
 ```
 </pre>
-query roles
+====query roles====
 <pre>
 ```HTTP
 C: GET /accesscontrol/permissions/1/ HTTP/1.1
@@ -94,7 +94,7 @@ S: ]
 </pre>
 
 ===Setting Research Object mode===
-set mode
+====set mode====
 <pre>
 ```HTTP
 C: POST http://example.com/accesscontrol/modes/ HTTP/1.1
@@ -116,7 +116,7 @@ S:   "mode": PUBLIC
 S: }
 ```
 </pre>
-query mode
+====query mode====
 <pre>
 ```HTTP
 C: GET /accesscontrol/modes/1/ HTTP/1.1
@@ -150,7 +150,7 @@ S: }
 </pre>
 
 ===Generate a permission link===
-add new role/roles
+====add new role/roles====
 <pre>
 ```HTTP
 C: POST http://example.com/accesscontrol/permissionlinks/ HTTP/1.1
@@ -177,7 +177,7 @@ S: }
 S:
 ```
 </pre>
-delete an existing permission link
+====delete an existing permission link====
 <pre>
 ```HTTP
 C: DELETE /accesscontrol/permissionlinks/1/ HTTP/1.1
@@ -187,7 +187,7 @@ C: Authorization: Bearer h480djs93hd8
 S: HTTP/1.1 204 No Content
 ```
 </pre>
-query permission links
+====query permission links====
 <pre>
 ```HTTP
 C: GET /accesscontrol/permissionlinks/1/ HTTP/1.1
