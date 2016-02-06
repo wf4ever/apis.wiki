@@ -338,3 +338,89 @@ Thus, the above example might become:
 </pre>
 A further development might allow an additional SPARQL query to be used, which is executed against a merge of the RO annotations resulting in additional variable bindings that can be referenced by the target resource template. Such might be used, for example, to locate a workflow template within the RO that uses a particular global database, which in turn might be used to test that the corresponding provenance record indicates use of an up-to-date version of that database.
 
+===Checklist evaluation results===
+Evaluation results are an RDF or JSON file containing a fully detailed description of the results of a checklist evaluation. RDF results are reported using the Minim vocabulary and requirement URIs, together with additional terms to include diagnostic and summary information.
+
+Example of RDF (Turtle syntax here):
+<pre>
+```HTTP
+PREFIX rdf:        <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX spin:       <http://spinrdf.org/sp#>
+PREFIX result:     <http://www.w3.org/2001/sw/DataAccess/tests/result-set#>
+PREFIX minim:      <http://purl.org/minim/minim#>
+<http://sandbox.example.org/ROs/myro>
+  minim:testedConstraint   <http://another.example.com/minim/repeatable.rdf#runnable-RO-constraint> ;
+  minim:testedPurpose      "Runnable" ;
+  minim:testedTarget       <http://sandbox.example.org/ROs/myro> ;
+  minim:fullySatisfies     <http://another.example.com/minim/repeatable.rdf#runnable-RO-checklist> ;
+  minim:nominallySatisfies <http://another.example.com/minim/repeatable.rdf#runnable-RO-checklist> ;
+  minim:minimallySatisfies <http://another.example.com/minim/repeatable.rdf#runnable-RO-checklist> ;
+  # minim:missingMust      ... (none)
+  # minim:missingShould    ... (none)
+  # minim:missingMay       ... (none)
+  minim:satisfied
+    [ minim:tryRule <http://another.example.com/minim/repeatable.rdf#environment-software/lpod-show> ],
+    [ minim:tryRule <http://another.example.com/minim/repeatable.rdf#environment-software/python> ],
+    [ minim:tryRule <http://another.example.com/minim/repeatable.rdf#isPresent/workflow-instance>],
+    [ minim:tryRule <http://another.example.com/minim/repeatable.rdf#isPresent/workflow-inputfiles> ;
+      result:binding [ result:variable "wf" ; result:value "http://sandbox.example.org/ROs/myro/docs/mkjson.sh" ],
+      result:binding [ result:variable "wi" ; result:value "GZZzLCkR38" ],
+      result:binding [ result:variable "if" ; result:value "http://sandbox.example.org/ROs/myro/data/UserRequirements-gen.ods" ]
+    ] .
+```
+</pre>
+These are mainly terms from the current MINIM vocabulary, with a few new ones added to provide more detailed diagnostic information about the evaluation result:
+
+* <code>minim:testedConstraint</code> is the URI of the constraint
+* <code>minim:testedTarget</code> is the URI of the target of the constraint
+* <code>minim:testedPurpose</code> is the URI of the constraint
+* <code>minim:missingMust</code> refers to a <code>minim:hasMustRequirement</code> rule for the model used that is not satisfied by the RO with corresponding variable bindings where appropriate
+* <code>minim:missingShould</code> refers to a <code>minim:hasShouldRequirement</code> rule for the model used that is not satisfied by the RO, with corresponding variable bindings where appropriate
+* <code>minim:missingMay</code> refers to a <code>minim:hasMayRequirement</code> rule for the model used that is not satisfied by the RO, with corresponding variable bindings where appropriate
+* <code>minim:satisfied</code> refers to a rule that is satisfied by the RO, with corresponding variable bindings where appropriate
+* <code>minim:tryRule</code> object is URI of a rule in the MINIM model.
+
+URIs that that appear as object values above are references to elements of the MINIM model tested, and are defined in the minim description resource. It is proposed that the result graph should also include the original minim description, so that all information needed for checklist reporting is obtainable from the result returned.
+
+@@TODO JSON format for results TBD; proposed to use something like a JSON-LD rendering of the RDF.
+
+==Cache considerations==
+
+Effective (and correct) cacheing of checklist evaluation results is desirable, as this could prevent unnecessary recalculation of results that have already been calculated. But care is needed to avoid incorrect cacheing which could result in incorrect results being returned.
+
+The result of a checklist evaluation should be cacheable, subject to cacheability of the evaluation service document, the minim description and the RO that is evaluated. The service should return cache-control headers on the evaluation result that require re-evaluation when the criteria for cacheing the various resources used are no longer satisfied (e.g. Cache-Control: max-age values returned should no greater than the minimum of the values associated with all resources used).
+
+Also note any <code>Vary:</code> headers or other <code>Cache-control:</code> values that are returned: if the corresponding headers are derived from client-supplied header field values, the checklist evaluation response should indicate this.
+
+@@Any other potential gotchas here?
+
+See also:
+
+* [http://www.mnot.net/cache_docs/]
+==Security considerations==
+
+Checklist evaluation is a read-only function, so there is no obvious risk of unintended data modification.
+
+Checklist evaluation results may expose information about the content of a Research Object. As a general rule, the results of a checklist evaluation should be provided only to agents who themselves have permission to access the RO contents. Mechanisms for implementing such access control are not described here.
+
+See also: [@@ref Wf4Ever access control mechanisms]
+
+==References==
+
+* http://tools.ietf.org/html/rfc2616
+* http://tools.ietf.org/html/rfc3986
+* http://tools.ietf.org/html/rfc6570
+* http://www.wf4ever-project.org/wiki/display/docs/RO+model
+* http://www.wf4ever-project.org/wiki/display/docs/Research+Object+Vocabulary+Specification
+* http://www.wf4ever-project.org/wiki/display/docs/Research+Object+model
+* https://github.com/wf4ever/ro-manager/blob/develop/Minim/Minim-description.md - general description of revised Minim model
+* https://github.com/wf4ever/ro-manager/blob/develop/Minim/minim-revised.md - contains details of evaluation rules introduced in the revised minim model
+* https://github.com/wf4ever/ro-manager/blob/master/src/iaeval/Minim/minim.rdf
+* http://www.mnot.net/cache_docs/
+See also:
+
+* [http://www.wf4ever-project.org/wiki/display/docs/Integrity+and+Authenticity+component]
+* [http://www.wf4ever-project.org/wiki/display/docs/RO+SRS+REST+interface+-+ver.+5]
+* [http://www.wf4ever-project.org/wiki/display/docs/Research+Objects+Digital+Library+%28including+the+ROSRS%29]
+* [http://www.wf4ever-project.org/wiki/display/docs/RO+dereferencing]
+* [...]
