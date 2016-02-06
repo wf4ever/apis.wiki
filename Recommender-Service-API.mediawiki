@@ -279,7 +279,7 @@ The recommendations provided by the Recommender Service are based in publicly av
 We will get the a message similar to this:
 
 The Recommender Service has been initialized!
-It is available at: http://localhost:8015/recommender
+It is available at: [http://localhost:8015/recommender]
 ------------------------------------------------
 ------------------------------------------------
 It took 58.487to initialize the recommender system
