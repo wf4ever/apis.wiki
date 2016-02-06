@@ -82,7 +82,8 @@ For other information see also:
 The only HTTP method available for this API is the GET method. Depending on the content negotiation (which is explained in the next point) we will get a)description of the service or b)results obtained by the invocation of the stability evaluation.
 
 ===Service description===
- <pre>
+ 
+<pre>
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:roe="http://sandbox.wf4ever-project.org/wfabstraction">
