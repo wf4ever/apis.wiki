@@ -274,3 +274,67 @@ This structure assumes that appropriate annotations have been created to allow a
   </minim:ContentMatchRequirementRule>
 ```
 </pre>
+=====Resource annotation with checksum values=====
+Integrity checking with a single RO may be achieved by adding checksum annotations to the resources that subsequently will be tested. A new RO-manager command could be provided to facilitate creation of such annotations; e.g.
+
+  ro content-hash _resource_
+which would calculate and output an appropriate ni: URI, and could be used as part of an RO command thus:
+
+  ro annotate _resource1_ _attribute-name_ `ro content-hash _resource2_`
+This flexible approach would allow a checksum to be calculated from one RO and applied as a reference for checking to another. But this combination of commands might be difficult to do in some systems (e.g. Windows), so a less flexible form of command might be offered:
+
+  ro annotate-hash _resource1_ roeval:contentMatch _resource2_
+where <code>resource1</code> would be annotated with the content hash of <code>resource2</code>, using the indicated attribute identifier.
+
+=====Comparing with a reference object or resource=====
+A proposed requirement is that contents of one RO can be compared with the content of another calibration (or reference) RO.
+
+This might be achieved by adding an annotation to an RO referring to its corresponding calibration RO. It is expected that this information might be provided by RO evolution information, but in the absence of such annotations a new, specialized annotation might be needed for this.
+
+Operationally, the comparison between ROs might be invoked in any of the following ways:
+
+*One RO contains links to its corresponding calibration RO. This would appear to be quite natural if one RO is derived from another: it's evolution trace would contain a reference to the RO from which it is derived, but would be useful only when that is the RO with which one would want to perform the comparison. This would limit the scope of ROs that could be compared to those that are explicitly related to each other. Thus, a researcher finding two independent ROs that claim to calculate a common value would not be able to simply compare those without first (copying and) modifying at least one of them.
+*References to the calibration RO are carried in the Minim description. This would limit the range of ROs with which such a Minim description might be used, and would make it harder or impossible to create truly generic checklists that compare different ROs.
+*A new RO might contain references to two other ROs to be compared.
+*The URIs of the ROs to be compared could be provided in the service invocation.
+@@TODO - define how to handle this. We need a clearer view of the use-cases to best understand which approach(es) would be most appropriate.
+
+=====Constraint references to RO and target resources=====
+Currently, the mechanisms used for defining <code>minim:Constraint</code> values contain references to the RO, which makes it difficult to use the same Minim resource with multiple ROs.
+
+Current structure:
+<pre>
+```HTML, XML
+  <rdf:Description rdf:about=".">
+    <minim:hasConstraint>
+      <minim:Constraint rdf:about="#runnable_RO">
+        <minim:forPurpose>Runnable</minim:forPurpose>
+        <minim:onResource rdf:resource="." />
+        <minim:toModel rdf:resource="#runnable_RO_model" />
+        <rdfs:comment>
+          Constraint to be satisfied if the RO is to be runnable
+        </rdfs:comment>
+      </minim:Constraint>
+    </minim:hasConstraint>
+  </rdf:Description>
+```
+</pre>
+Outline of change proposal:
+
+*Do not use the minim:hasConstraint property when selecting potential constraints; instead, query the Minim description for all resources of type minim:Constraint.
+*As an alternative to minim:onResource for selecting the target resource, also recognize a minim:onResourceTemplate parameter whose value is a string containing a URI template. The URI template is expanded with variables RoUri being the URI of the RO being evaluated, and TargetUri being the URI reference of the selected target (which defaults to the RO URI if no specific target is selected). The URI reference resulting from the expansion may be resolved to a full URI using the RO URI as a base URI.
+Thus, the above example might become:
+<pre>
+```HTML, XML
+  <minim:Constraint rdf:about="#runnable_RO">
+    <minim:forPurpose>Runnable</minim:forPurpose>
+    <minim:onResourceTemplate>{+RoUri}<minim:onResourceTemplate>
+    <minim:toModel rdf:resource="#runnable_RO_model" />
+    <rdfs:comment>
+      Constraint to be satisfied if the RO is to be runnable
+    </rdfs:comment>
+  </minim:Constraint>
+```
+</pre>
+A further development might allow an additional SPARQL query to be used, which is executed against a merge of the RO annotations resulting in additional variable bindings that can be referenced by the target resource template. Such might be used, for example, to locate a workflow template within the RO that uses a particular global database, which in turn might be used to test that the corresponding provenance record indicates use of an up-to-date version of that database.
+
