@@ -277,12 +277,11 @@ The recommendations provided by the Recommender Service are based in publicly av
 ===$BASEURI/wakeup===
 *GET This operation initializes the Recommender Service and provides a the textual information of its state.
 We will get the a message similar to this:
-
+<blockquote>
 The Recommender Service has been initialized!
-It is available at: [http://localhost:8015/recommender]
-------------------------------------------------
-------------------------------------------------
+It is available at:http://localhost:8015/recommender
 It took 58.487to initialize the recommender system
+</blockquote>
 
 of recommendations 6345
 of inferred recommendations 225
