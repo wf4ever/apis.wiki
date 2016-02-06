@@ -220,21 +220,22 @@ After creating the recommendation context the client can request a recommendatio
 @@describe link relations that are central to this API <filteredRecommendationSet>
 
 * <code>recommendationsSet</code> :The set of recommendations for the user identified as user (the integer that represents the user in myExperiment). Its cardinality may be restricted up to a number (max)
-/recommender/recommendations/recommendationSet/user/{userId}{?max}
+<pre>/recommender/recommendations/recommendationSet/user/{userId}{?max}</pre>
 *<code>filteredRecommendationsSet</code> :The set of recommendations for the user identified as userID of the item type itemType (i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max)
-/recommender/recommendations/recommendationSet/user/{user}/{type}{?max}
-<recommendationContext> The recommendation context must be set up in case that the user may be interested in receiving recommendations based in a group of myExperiment resources or keywords. The recommendation context is composed by the set of resources (0..N resources defined by the resource query parameter), the set of keywords (0..N keywords defined by the keyword query parameter), and the URI of the user that is associated with the context (user query param)
-/recommender/contexts/recommendationContext{?user,resource, keyword}
-<contextualizedRecommendationsSet> The set of contextualized recommendations for the user identified as user (user query param) of items of a type (type query param)(i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max query param)
-/recommender/recommendations/contextualizedRecommendationsSet{?user,type, max}
-HTTP methods
+<pre>/recommender/recommendations/recommendationSet/user/{user}/{type}{?max}</pre>
+*<code>recommendationContext</code> The recommendation context must be set up in case that the user may be interested in receiving recommendations based in a group of myExperiment resources or keywords. The recommendation context is composed by the set of resources (0..N resources defined by the resource query parameter), the set of keywords (0..N keywords defined by the keyword query parameter), and the URI of the user that is associated with the context (user query param)
+<pre>/recommender/contexts/recommendationContext{?user,resource, keyword}</pre>
+* <code>contextualizedRecommendationsSet</code> The set of contextualized recommendations for the user identified as user (user query param) of items of a type (type query param)(i.e.workflows, files, users, packs). Its cardinality may be restricted up to a number (max query param)
+<pre>/recommender/recommendations/contextualizedRecommendationsSet{?user,type, max}</pre>
+===HTTP methods===
 The service description is obtained in response to an HTTP GET to a Recommender Service URI.
 
 The Recommender Service responds to an HTTP GET with the results of a recommendationsSet, using the URI defined by expanding the template provided by the service description.
 
-Resources and formats
+===Resources and formats===
 A RecommendationsSet represents a set of recommendations for a given user
-
+<pre>
+```HTML
 <recommendationsSet>
   <recommendation>
   <explanation>An user oriented description on why the recommendation is made to the user</explanation>
@@ -250,8 +251,11 @@ A RecommendationsSet represents a set of recommendations for a given user
 </recommendation>
 ...
 <recommendationsSet>
+```
+</pre>
 Ther recommendationContext resource contains the group or resources and keywords that are considered in the provisioning of contextualized recommendations for a given user.
-
+<pre>
+```HTML
 <recommendationContext>
   <resource>resource URI 0</resource>
     ..
@@ -262,14 +266,16 @@ Ther recommendationContext resource contains the group or resources and keywords
   <keyword>keyword N</keyword>
   <userURI>The user associated with the context</userURI>
 </recommendationContext>
-Cache considerations
+```
+</pre>
+===Cache considerations===
 The recommendationsSet that are not dependent of the user context are precalculated and cached.
 
-Security considerations
+====Security considerations====
 The recommendations provided by the Recommender Service are based in publicly available data and its functionin is a read-only function. There are no privacy or unintended data modification risks.
 
-$BASEURI/wakeup
-GET This operation initializes the Recommender Service and provides a the textual information of its state.
+===$BASEURI/wakeup===
+*GET This operation initializes the Recommender Service and provides a the textual information of its state.
 We will get the a message similar to this:
 
 The Recommender Service has been initialized!
