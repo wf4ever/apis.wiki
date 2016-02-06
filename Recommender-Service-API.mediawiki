@@ -45,6 +45,6 @@ The '''advantages''' of content-based recommendation algorithms are:
 
 The main disadvantage of content-based recommendation algorithms,
 
-*The '''new user'' handling problem, as the system stills don’t have a well-formed user’s profile. Nevertheless, this technique doesn’t rely on statistical information, just needs that the user provides a small set of keywords that represent
+*The '''new user''' handling problem, as the system stills don’t have a well-formed user’s profile. Nevertheless, this technique doesn’t rely on statistical information, just needs that the user provides a small set of keywords that represent
 
 With the inclusion of the keyword content-based recommendation algorithm addresses ('''Discoverable-Req'''); and more specially the ('''Content-Req''') and partially the ('''Cold-req''')
