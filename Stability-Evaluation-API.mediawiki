@@ -4,23 +4,25 @@ The stability measurement consists on the evaluation of the RO along time. The i
 [[https://raw.githubusercontent.com/wf4ever/apis/master/Figures/stability%20poster.png]]
 This API will provide a global evaluation of the stability of the RO that is evaluated and a list of measurements that correspond to the snapshots of the RO. The RO that we want to measure, the minim and the purpose will be needed as inputs.
 ==API usage==
-As the usage of this API is very similar to the checklist evaluation service, and some of the concepts are reused from there, it's recommended to take a look to the [[http://www.wf4ever-project.org/wiki/display/docs/RO+checklist+evaluation+API|checklist API]] for additional information.
+As the usage of this API is very similar to the checklist evaluation service, and some of the concepts are reused from there, it's recommended to take a look to the [[RO checklist evaluation API
+ |checklist API]] for additional information.
 
 Let's suppose that we have available this different set of resources:
 
-A RO <http://www.ro-examples.com/ro/fakeRO>
-Which has different snapshots:
-<http://www.ro-examples.com/ro/fakeROSnapshot1>
-<http://www.ro-examples.com/ro/fakeROSnapshot2>
-<http://www.ro-examples.com/ro/fakeROSnapshot3>
-A MINIM minimum information model description (containing checklist definitions including one for repeatability) at <http://www.minim-examples.com/minim/Repeatability.rdf>
-A PURPOSE: The checklist definition in the MINIM model for repeatability is associated with the purpose keyword "Repeatable".
+*A '''RO''' http://www.ro-examples.com/ro/fakeRO
+** Which has different snapshots:
+***http://www.ro-examples.com/ro/fakeROSnapshot1
+***http://www.ro-examples.com/ro/fakeROSnapshot2
+***http://www.ro-examples.com/ro/fakeROSnapshot3
+* A '''MINIM''' minimum information model description (containing checklist definitions including one for repeatability) at http://www.minim-examples.com/minim/Repeatability.rdf
+*A '''PURPOSE''': The checklist definition in the MINIM model for repeatability is associated with the purpose keyword "Repeatable".
 Those will be the inputs needed for calling the webservice, as we can see in the following explanation:
 
 The stability evaluation would then be invoked in a sequence of two HTTP operations:
 
-1.Client retrieves service document:
-
+* Client retrieves service document:
+<pre>
+```XML
 C: GET /stability/rest/getStability HTTP/1.1
 C: Host: service.example.org
 C: Accept: application/rdf+xml
@@ -34,8 +36,11 @@ S: <rdf:Description rdf:about="">
 S: <roe:stability>/stability/rest/getStability{?RO,minim,purpose}</roe:stability>
 S: </rdf:Description>
 S: </rdf:RDF>
-2.Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result , and issues a second HTTP GET request:  
-
+```
+</pre>
+* Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result , and issues a second HTTP GET request:  
+<pre>
+```HTTP
 C: GET /stability/rest/getStability?RO=http://www.ro-examples.com/ro/fakeRO &minim=/minim/Repeatability.rdf &purpose=Repeatable HTTP/1.1
 C: Host: service.example.org
 C: Accept: application/json
@@ -44,3 +49,5 @@ S: Content-Type: application/json
 S:
 S: (result of the evaluation in json)
 S:
+```
+</pre>
