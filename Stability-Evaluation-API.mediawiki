@@ -95,5 +95,5 @@ Some information additional information:
 
 * Info about the [[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
 * Info about [[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
-* Information about the evaluation of the snapshots:RO checklist evaluation API
+* Information about the evaluation of the snapshots:[[RO checklist evaluation API| RO checklist evaluation API]]
 * Information about the snapshots:RO evolution
