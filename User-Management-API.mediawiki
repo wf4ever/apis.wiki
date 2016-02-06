@@ -86,9 +86,10 @@ S: {
 * myExperimentId: not defined in SCIM.
 * openId: not defined in SCIM.
 </blockquote>
-Get a user.
+====Get a user.====
 Allowed for: public.
-
+<pre>
+````HTTP
 C: GET /Users/2819c223-7f76-453a-919d-413861904646
 C: Host: example.com
 C: Accept: application/json
@@ -106,9 +107,12 @@ S: {
        "formatted":"Ms. Barbara J Jensen III"
      }
    }
-Modify a user.
+```
+</pre>
+====Modify a user.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: PUT /Users/2819c223-7f76-453a-919d-413861904646 HTTP/1.1
 C: Host: service.example.org
 C: Accept: application/json
@@ -139,23 +143,29 @@ S: {
        "formatted":"Ms. Barbara J Jensen III"
      }
    }
-Delete a user.
+```
+</pre>
+====Delete a user.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: DELETE /Users/2819c223-7f76-453a-919d-413861904646
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
-	SCIM defines a 200 OK response but 204 No Content seems more appropriate?
-Authorization management (based on OAuth 2.0)
+```
+</pre>
+<blockquote> <sub> :warning: SCIM defines a 200 OK response but 204 No Content seems more appropriate?</sub></blockquote>
+===Authorization management (based on OAuth 2.0)===
 The operations below use resources taken from the OAuth 2.0 specification [3]. In case of identifying the access token owner, the request uses also the SCIM Core Schema [2].
 
-Identify the access token owner
+====Identify the access token owner====
 Who-Am-I resource. Allows clients to check which user the access token belongs to.
 
 Allowed for: authenticated.
-
+<pre>
+```HTTP
 C: GET /whoami/
 C: Host: example.com
 C: Accept: application/json
@@ -174,9 +184,13 @@ S: {
        "formatted":"Ms. Barbara J Jensen III"
      }
    }
-Create an access token.
-Allowed for: admins.
+```
+</pre>
 
+===Create an access token.====
+Allowed for: admins.
+<pre>
+```HTTP
 C: POST /accesstokens/
 C: Host: example.com
 C: Accept: application/json
@@ -195,9 +209,12 @@ S: {
      "clientId":"61904646-7f76-453a-919d-41382819c223",
      "userId":"2819c223-7f76-453a-919d-413861904646"
    }
-Get access token details.
+```
+</pre>
+====Get access token details.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: GET /accesstokens/7f76c223-2819-4646-919d-41386190453a
 C: Host: example.com
 C: Accept: application/json
@@ -210,11 +227,14 @@ S: {
      "clientId":"61904646-7f76-453a-919d-41382819c223",
      "userId":"2819c223-7f76-453a-919d-413861904646"
    }
-Get a list of access tokens.
+```
+</pre>
+====Get a list of access tokens.====
 Query params are optional.
 
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: GET /accesstokens?clientId=61904646-7f76-453a-919d-41382819c223&userId=2819c223-7f76-453a-919d-413861904646
 C: Host: example.com
 C: Accept: application/json
@@ -226,17 +246,23 @@ S:
 S: {
      "accessTokens":["7f76c223-2819-4646-919d-41386190453a", "7f76c223-919d-4646-2819-41386190453a"]
    }
-Delete an access token.
+```
+<pre>
+====Delete an access token.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: DELETE /accesstokens/7f76c223-2819-4646-919d-41386190453a
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
-Register a new client application.
+```
+</pre>
+====Register a new client application.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: POST /clients/
 C: Host: example.com
 C: Accept: application/json
@@ -256,9 +282,12 @@ S: {
      "name":"A test app",
      "callbackURL":"http://sandbox/testapp/oauth"
    }
-Get client application details.
+```
+</pre>
+====Get client application details.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: GET /clients/7f76c223-2819-4646-919d-41386190453a
 C: Host: example.com
 C: Accept: application/json
@@ -271,9 +300,12 @@ S: {
      "name":"A test app",
      "callbackURL":"http://sandbox/testapp/oauth"
    }
-Modify client application details.
+```
+</pre>
+====Modify client application details.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: PUT /clients/7f76c223-2819-4646-919d-41386190453a
 C: Host: example.com
 C: Accept: application/json
@@ -290,24 +322,29 @@ S: {
      "name":"Another test app",
      "callbackURL":"http://sandbox/testapp/oauth"
    }
-Delete a client application.
+```
+</pre>
+====Delete a client application.====
 Allowed for: admins.
-
+<pre>
+```HTTP
 C: DELETE /clients/7f76c223-2819-4646-919d-41386190453a
 C: Host: example.com
 C: Authorization: Bearer h480djs93hd8
 
 S: HTTP/1.1 204 No Content
-Link relations
+```
+</pre>
+==Link relations==
 
 The API uses SCIM API [1] and Core Schema 1.0 [2], which uses JSON as a common format.
 
 No link relations are used in identity management. Upon creating the user, its URI is returned in the Location HTTP header. Clients will be able to discover the user URI for a given username using query params.
 
-References
+==References==
 
-[1] http://www.simplecloud.info/specs/draft-scim-api-00.html
+# http://www.simplecloud.info/specs/draft-scim-api-00.html
 
-[2] http://www.simplecloud.info/specs/draft-scim-core-schema-00.html
+# http://www.simplecloud.info/specs/draft-scim-core-schema-00.html
 
-[3] http://oauth.net/2/
+# http://oauth.net/2/
