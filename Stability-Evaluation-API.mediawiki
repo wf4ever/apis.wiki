@@ -169,5 +169,5 @@ TODO: add link
 
 # Research Object:
 
-** [[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
-** [[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
+#*[[ RO Model| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/RO+model]]
+#*[[RO Vocabulary specification| http://linkeddata4.dia.fi.upm.es:8087/wiki/display/docs/Research+Object+Vocabulary+Specification]]
