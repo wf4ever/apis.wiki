@@ -278,34 +278,34 @@ The recommendations provided by the Recommender Service are based in publicly av
 *GET This operation initializes the Recommender Service and provides a the textual information of its state.
 We will get the a message similar to this:
 <blockquote>
-The Recommender Service has been initialized!
-It is available at:http://localhost:8015/recommender
-It took 58.487to initialize the recommender system
+The Recommender Service has been initialized! <br/>
+It is available at: [http://localhost:8015/recommender] <br/>
+It took 58.487to initialize the recommender system<br/>
 </blockquote>
 
-of recommendations 6345
-of inferred recommendations 225
-of users> 6914
-of workflows> 1759
-of files> 856
-of users with at least one rating 88
-of users that have uploaded a workflow 278
-of users with at least one favourite workflow 74
-of favourited workflows (they may be repeated) 168
-of users with at least one favourite and rating 20
-of users that have received a recommendation 608
-of items that have been recommended 1046
-of recommendations by collaborative filtering algorithm 177
-of recommendations by content based algorithm 4369
-of recommendations by social network algorithm 1799
-of users that have uploaded a file 120
-of users with at least one favourite file 6
-of favourited files (they may be repeated) 7
-of file ratings 17
-of workflow ratings 132
-of tags 3325
-of users with at least one tag 285
-of the average tag per user 0.4809083
-of the average tag per user that has tags 11.666667
-of packs 370
-[[1]|#_ftnref] http://jersey.java.net/
+#of recommendations 6345
+#of inferred recommendations 225
+#of users> 6914
+#of workflows> 1759
+#of files> 856
+#of users with at least one rating 88
+#of users that have uploaded a workflow 278
+#of users with at least one favourite workflow 74
+#of favourited workflows (they may be repeated) 168
+#of users with at least one favourite and rating 20
+#of users that have received a recommendation 608
+#of items that have been recommended 1046
+#of recommendations by collaborative filtering algorithm 177
+#of recommendations by content based algorithm 4369
+#of recommendations by social network algorithm 1799
+#of users that have uploaded a file 120
+#of users with at least one favourite file 6
+#of favourited files (they may be repeated) 7
+#of file ratings 17
+#of workflow ratings 132
+#of tags 3325
+#of users with at least one tag 285
+#of the average tag per user 0.4809083
+#of the average tag per user that has tags 11.666667
+#of packs 370
+[[1]|[#_ftnref]] [http://jersey.java.net/]
