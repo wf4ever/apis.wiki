@@ -132,12 +132,12 @@ NOTE: this section describes the original Minim model structure, which is still 
 
 The MINIM description contains 3 levels of description:
 
-#<code>minim:Checklist</code> associates a target and purpose (e.g. runnable RO) to a <code>minim:Model</code>
+*<code>minim:Checklist</code> associates a target and purpose (e.g. runnable RO) to a <code>minim:Model</code>
 to be evaluated.
-#<code>minim:Model</code> encodes the checklist (list of requirements) to be evaluated.
+*<code>minim:Model</code> encodes the checklist (list of requirements) to be evaluated.
 (There is provision for MUST / SHOULD / MAY requirements in a checklist to
 cater for limited variation in levels of conformance.)
-#<code>minim:Requirement</code> is a single requirement (checklist item), which is associated with a rule for evaluating whether or not it is satisfied or not satisfied. Each rule makes reference to a "checklist primitive" function. Additional capabilities can be added (in due course) by expanding the set of available checklist primitives (e.g. see http://www.wf4ever-project.org/wiki/display/docs/RO+decay+detection+using+checklists)
+*<code>minim:Requirement</code> is a single requirement (checklist item), which is associated with a rule for evaluating whether or not it is satisfied or not satisfied. Each rule makes reference to a "checklist primitive" function. Additional capabilities can be added (in due course) by expanding the set of available checklist primitives (e.g. see http://www.wf4ever-project.org/wiki/display/docs/RO+decay+detection+using+checklists)
 
 These 3 levels are called out in the examples that follow
 
