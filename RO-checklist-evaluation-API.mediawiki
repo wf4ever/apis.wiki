@@ -149,7 +149,7 @@ See:
 ====Minim Checklist====
 The "checklist" (previously called "constraint") describes a mapping from target and purpose values to a particular minim:Model to be used as the basis of an evaluation. Relative URI references are resolved relative to the location of the Minim resource. In this example, the Minim resource is taken from the root directory of an RO, so "." refers to the RO itself.
 <pre>
-```HTTP
+```HTML
   <minim:Checklist rdf:about="#runnable_RO">
     <minim:forPurpose>Runnable</minim:forPurpose>
     <minim:onResource rdf:resource="." />
@@ -160,9 +160,10 @@ The "checklist" (previously called "constraint") describes a mapping from target
   </minim:Constraint>
 ```
 </pre>
-Minim Model (check item list)
+====Minim Model (check item list)====
 A minim model represents a list of check items to be evaluated. It enumerates of a number of requirements which may be declared at levels of MUST, SHOULD or MAY be satisfied for the model as a whole to be considered satisfied. This follows a structure for minimum information models proposed by Matthew Gamble.
-
+<pre>
+```HTML
   <minim:Model rdf:about="#runnable_RO_model">
     <rdfs:label>Runnable RO</rdfs:label>
     <rdfs:comment>
@@ -174,12 +175,15 @@ A minim model represents a list of check items to be evaluated. It enumerates of
     <minim:hasMustRequirement rdf:resource="#isPresent/workflow-instance" />
     <minim:hasMustRequirement rdf:resource="#isPresent/workflow-inputfiles" />
   </minim:Model>
-Minim Requirements
+```
+</pre>
+====Minim Requirements====
 Minim Requirements are evaluated using rules, which in turn invoke checklist evaluation primitives with appropriate parameters. This structure allows a relatively wide range of checklist items to be evaluated based on a relatively small number of primitive tests. The examples show the various primitives.
 
-Requirement for an RO to contain a workflow primitive
-The minim:ContentMatchRequirementRule is driven by a SPARQL query probe which is evaluated over a merge of all the RO annotations (including the RO manifest). In this case, it simply tests that the query can be satisfied. The minim:showpass and minim:showfail properties indicate strings that are used for reporting the status of the checklist evaluation.
-
+=====Requirement for an RO to contain a workflow primitive=====
+The <code>minim:ContentMatchRequirementRule</code> is driven by a SPARQL query probe which is evaluated over a merge of all the RO annotations (including the RO manifest). In this case, it simply tests that the query can be satisfied. The <code>minim:showpass</code> and <code>minim:showfail</code> properties indicate strings that are used for reporting the status of the checklist evaluation.
+<>pre
+```XML
   <!-- Workflow instance must be present -->
   <minim:Requirement rdf:about="#isPresent/workflow-instance">
     <minim:isDerivedBy>
@@ -193,3 +197,5 @@ The minim:ContentMatchRequirementRule is driven by a SPARQL query probe which is
       </minim:ContentMatchRequirementRule>
     </minim:isDerivedBy>
   </minim:Requirement>
+```
+</pre>
