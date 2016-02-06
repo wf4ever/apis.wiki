@@ -24,15 +24,17 @@ Research Objects and other data are provided as web resources, and indicated in 
 
 Suppose we have:
 
-*A checklist evaluation service accessible at <http://service.example.org/evaluate/checklist>
-*An RO with URI <http://sandbox.example.org/ROs/myro>
-A MINIM minimum information model description (containing checklist definitions including one for repeatability) at <http://another.example.com/minim/repeatable.rdf>
+*A checklist evaluation service accessible at http://service.example.org/evaluate/checklist
+*An RO with URI http://sandbox.example.org/ROs/myro>
+A MINIM minimum information model description (containing checklist definitions including one for repeatability) at http://another.example.com/minim/repeatable.rdf
 The checklist definition in the MINIM model for repeatability is associated with the purpose keyword "repeatable".
 Note: there is an example of a simple minim model at https://github.com/wf4ever/ro-catalogue/blob/master/v0.1/simple-requirements/simple-requirements-minim.rdf
 
 The checklist evaluation would then be invoked in a sequence of two HTTP operations:
 
-Client retrieves service document:
+#Client retrieves service document:
+<pre>
+```XML
   C: GET /evaluate/checklist HTTP/1.1
   C: Host: service.example.org
   C: Accept: application/rdf+xml
@@ -47,7 +49,11 @@ Client retrieves service document:
   S:     <roe:checklist>/evaluate/checklist{?RO,minim,target,purpose}</roe:checklist>
   S:   </rdf:Description>
   S: </rdf:RDF>
-Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result (cf. RFC6570), and issues a second HTTP GET request:
+```
+</pre>
+# Client parses the service document, extracts the URI template for the checklist evaluation service and assembles URI for the desired evaluation result (cf. RFC6570), and issues a second HTTP GET request:
+<pre>
+```HTTP
   C: GET /evaluate/checklist?RO=http%3A%2F%2Fsandbox.example.org%2FROs%2Fmyro
            &minim=http%3A%2F%2Fanother.example.com%2Fminim%2Frepeatable.rdf
            &purpose=repeatable HTTP/1.1
@@ -65,15 +71,17 @@ Client parses the service document, extracts the URI template for the checklist 
   S:     (Result of checklist evaluation)
   S:   </rdf:Description>
   S: </rdf:RDF>
+```
+</pre>
 The result from the second request is the checklist evaluation result. The URI shown above has been split over several lines for readability - the actual HTTP request must present it without whitespace. The optional target URI parameter has been omitted in this example on the assumption that the target is the Research Object itself.
 
 See also:
 
-http://tools.ietf.org/html/rfc2616
-http://tools.ietf.org/html/rfc3986
-http://tools.ietf.org/html/rfc6570
-https://github.com/wf4ever/ro-manager/blob/master/src/iaeval/Minim/minim.rdf
-Link relations
+*http://tools.ietf.org/html/rfc2616
+*http://tools.ietf.org/html/rfc3986
+*http://tools.ietf.org/html/rfc6570
+*https://github.com/wf4ever/ro-manager/blob/master/src/iaeval/Minim/minim.rdf
+==Link relations==
 
 <http://purl.org/ro/service/evaluate/checklist>
 This relation is generally used used in the service description document
