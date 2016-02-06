@@ -247,7 +247,7 @@ S: {
      "accessTokens":["7f76c223-2819-4646-919d-41386190453a", "7f76c223-919d-4646-2819-41386190453a"]
    }
 ```
-<pre>
+</pre>
 ====Delete an access token.====
 Allowed for: admins.
 <pre>
@@ -343,8 +343,8 @@ No link relations are used in identity management. Upon creating the user, its U
 
 ==References==
 
-# http://www.simplecloud.info/specs/draft-scim-api-00.html
+# [http://www.simplecloud.info/specs/draft-scim-api-00.html]
 
-# http://www.simplecloud.info/specs/draft-scim-core-schema-00.html
+# [http://www.simplecloud.info/specs/draft-scim-core-schema-00.html]
 
-# http://oauth.net/2/
+# [http://oauth.net/2/]
