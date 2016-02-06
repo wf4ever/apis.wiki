@@ -365,7 +365,7 @@ Linked data principles compliant requirement. Recommendations provided by the re
 *Include links to other URIs, so that they can discover more things
 ==JIRA Issues==
 
-<blockquote><sub> :warning: '''jiraissues: Unable to determine if sort should be enabled.'''</sub></blockquote>
+<sub> :warning: '''jiraissues: Unable to determine if sort should be enabled.'''</sub>
 ==References==
 
 * '''(Bechhofer et al., 2010a)'''  Bechhofer, S., De Roure, D., Gamble, M., Goble, C. and Buchan, I. (2010) Research Objects: Towards Exchange and Reuse of Digital Knowledge. In: The Future of the Web for Collaborative Science (FWCS 2010), April 2010, Raleigh, NC, USA.
