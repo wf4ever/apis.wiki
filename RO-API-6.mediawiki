@@ -17,9 +17,9 @@ RO API allows creating research objects and retrieving them in a number of forma
 The RO API is based heavily on the Research Object model, version 0.1 at the moment of writing. It therefore uses the Open Annotation and the Object Reuse and Exchange models. The mechanism of using proxies and annotations as gateways for aggregated resources and annotation bodies has been based on the AtomPub specification.
 
 <blockquote>
-<sub>:warning: '''Missing''' <br/>
-The following functions are missing
-* Specify RDF classes of resources that are added via API (i.e. query parameters)</sub>
+<sub>:warning: '''Missing'''</sub> <br/>
+<sub>The following functions are missing <br/>
+* Specify RDF classes of resources that are added via API (i.e. query parameters)</sub><br/>
 </blockquote>
 
 
